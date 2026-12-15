@@ -1,0 +1,59 @@
+@AGENTS.md
+
+# TeamUp — kontekst projektu
+
+Aplikacja webowa do organizowania amatorskich Gier sportowych (na start siatkówka), projekt licencjacki.
+Jeden autor, budżet zerowy (darmowe plany usług), Polska, interfejs po polsku, mobile-first.
+
+## Gdzie szukać
+- Wymagania: docs/TeamUp-dokumentacja-wymagan.md. Szukaj po kodach zamiast czytać całość:
+  HU-xx (historia użytkownika), WO-xx-y (warunek odbioru), „decyzja N”, AD-0x (diagram aktywności),
+  K1–K5 / Z1–Z6 / R1–R17 (architektura, rozdz. 4). Encje, atrybuty i tabele stanów: Słownik.
+- Ekrany (zawartość, warianty, WO, status): docs/ekrany.md, zrzuty w docs/ekrany/.
+- Wygląd: docs/design-system.md + tokeny w src/app/globals.css (@theme).
+- Model danych: supabase/migrations/ (źródło prawdy), typy w src/lib/database.types.ts.
+
+## Komendy
+- Dev: npm run dev | Build: npm run build | Lint: npm run lint | Typecheck: npx tsc --noEmit
+- Testy: npm test (Vitest), pojedynczy plik: npx vitest run <ścieżka>
+- Nowa migracja: npx supabase migration new <nazwa> → npx supabase db push
+- Po każdej migracji: npx supabase gen types typescript --linked > src/lib/database.types.ts
+
+## Architektura (nie łamać)
+- Cała logika biznesowa po stronie serwera (Server Actions / route handlers). Komponenty klienta
+  nie zapisują do bazy bezpośrednio. Wyjątek: logowanie przez Supabase Auth.
+- RLS włączony na każdej tabeli; brak polityk zapisu dla przeglądarki.
+- Zajmowanie miejsc (Zapis, awans z Listy rezerwowej) w jednej transakcji (decyzja 16);
+  ograniczenia integralności w bazie, np. jeden Zapis na Gracza na Grę (decyzja 89).
+- Zadania czasowe: Supabase Cron woła endpoint zadań w serwerze; logika zadań w kodzie, terminy w bazie.
+- Webhook Stripe: zawsze weryfikuj podpis przed zmianą statusu.
+- Zmiany w bazie tylko migracjami, nigdy ręcznie w panelu Supabase.
+- Klucz secret Supabase tylko na serwerze, nigdy z przedrostkiem NEXT_PUBLIC_.
+
+## Zakres
+- Implementujemy MVP: historie z priorytetem wysokim. Pomijamy elementy oznaczone jako
+  „druga iteracja” / system docelowy, nawet jeśli są na ekranach hi-fi.
+
+## Nazwy: Słownik → kod (kod po angielsku, teksty interfejsu po polsku)
+Encje (tabele / typy):
+Gra=Game, Seria Gier=GameSeries, Gracz=Player, Organizator=Organizer, Konto=Profile,
+Obiekt sportowy=Venue, Zapis=Signup, Wpłata=Payment, Wypłata=Payout,
+Rachunek do Wypłat=PayoutAccount, Prośba o powiadomienie=SpotAlert, Zgłoszenie=Report, Sprawa=Case.
+Pola i pojęcia:
+Cena=price, Składka=share, Nadwyżka=surplus, Okres zwrotu=refundPeriod, Tryb płatności Gry=paymentMode.
+Lista Gry=roster, Lista rezerwowa=waitlist (nie są tabelami: to Zapisy Gry w danym stanie).
+Stany Zapisu:
+Zapisany tymczasowo=pending, Zapisany na grę=confirmed,
+Zapisany tymczasowo na liście rezerwowej=waitlist_pending, Na liście rezerwowej=waitlist_confirmed,
+Wypisany=withdrawn, Usunięty=removed.
+W tekstach interfejsu używaj dokładnie terminów ze Słownika.
+
+## UI
+- Kolory, fonty, odstępy, promienie tylko z tokenów; żadnych wartości wpisanych na sztywno.
+- Najpierw komponent z src/components/ui; nowy twórz tylko, gdy go brak.
+- Mobile-first (projekt na ~390 px), dostępność WCAG 2.1 AA.
+
+## Współpraca
+- Uczę się TypeScript i Next.js. Po każdej zmianie krótko wyjaśnij, który plik za co odpowiada
+  i jak płyną dane. Przy decyzjach architektonicznych najpierw pokaż opcje i różnice, potem rekomendację.
+- Testy Vitest dla logiki biznesowej (stany, wyliczenia), nazwane kodami WO.
