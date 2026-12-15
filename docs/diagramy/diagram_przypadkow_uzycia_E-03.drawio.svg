@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1072px" height="782px" viewBox="0 0 1072 782" content="&lt;mxfile host=&quot;Electron&quot;&gt;
+  &lt;diagram name=&quot;Strona-1&quot; id=&quot;-outXHVoy0MfM0JievLd&quot;&gt;
+    &lt;mxGraphModel dx=&quot;1366&quot; dy=&quot;1586&quot; grid=&quot;1&quot; gridSize=&quot;10&quot; guides=&quot;1&quot; tooltips=&quot;1&quot; connect=&quot;1&quot; arrows=&quot;1&quot; fold=&quot;1&quot; page=&quot;1&quot; pageScale=&quot;1&quot; pageWidth=&quot;827&quot; pageHeight=&quot;1169&quot; math=&quot;0&quot; shadow=&quot;0&quot;&gt;
+      &lt;root&gt;
+        &lt;mxCell id=&quot;0&quot; /&gt;
+        &lt;mxCell id=&quot;1&quot; parent=&quot;0&quot; /&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-2&quot; parent=&quot;1&quot; style=&quot;shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=180;height=20;&quot; value=&quot;uc Epika E-03 Zapis na Grę&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;780&quot; width=&quot;1070&quot; x=&quot;110&quot; y=&quot;100&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-3&quot; parent=&quot;1&quot; style=&quot;swimlane;startSize=0;&quot; value=&quot;&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;620&quot; width=&quot;810&quot; x=&quot;340&quot; y=&quot;140&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-4&quot; parent=&quot;L0Q5X6YLbmh69Bj-LWMu-3&quot; style=&quot;text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;&quot; value=&quot;TeamUp&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;30&quot; width=&quot;60&quot; x=&quot;20&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-5&quot; parent=&quot;L0Q5X6YLbmh69Bj-LWMu-3&quot; style=&quot;ellipse;whiteSpace=wrap;html=1;shapeInside=1;&quot; value=&quot;HU-15 Zapisz się na Listę Gry&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;60&quot; width=&quot;175&quot; x=&quot;30&quot; y=&quot;30&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-9&quot; parent=&quot;L0Q5X6YLbmh69Bj-LWMu-3&quot; style=&quot;ellipse;whiteSpace=wrap;html=1;shapeInside=1;&quot; value=&quot;HU-19 Wypisz się z Listy Gry&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;60&quot; width=&quot;175&quot; x=&quot;30&quot; y=&quot;120&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-10&quot; parent=&quot;L0Q5X6YLbmh69Bj-LWMu-3&quot; style=&quot;ellipse;whiteSpace=wrap;html=1;shapeInside=1;&quot; value=&quot;HU-20 Wypisz się z Listy rezerwowej&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;60&quot; width=&quot;175&quot; x=&quot;30&quot; y=&quot;200&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-11&quot; parent=&quot;L0Q5X6YLbmh69Bj-LWMu-3&quot; style=&quot;ellipse;whiteSpace=wrap;html=1;shapeInside=1;&quot; value=&quot;HU-21 Dowiedz się o awansie na Listę Gry&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;60&quot; width=&quot;175&quot; x=&quot;30&quot; y=&quot;280&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-12&quot; parent=&quot;L0Q5X6YLbmh69Bj-LWMu-3&quot; style=&quot;ellipse;whiteSpace=wrap;html=1;shapeInside=1;&quot; value=&quot;HU-22 Dowiedz się o usunięciu z Listy Gry&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;60&quot; width=&quot;175&quot; x=&quot;30&quot; y=&quot;360&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-13&quot; edge=&quot;1&quot; parent=&quot;L0Q5X6YLbmh69Bj-LWMu-3&quot; source=&quot;L0Q5X6YLbmh69Bj-LWMu-6&quot; style=&quot;endArrow=open;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;dashed=1;fontSize=8;endFill=0;&quot; target=&quot;L0Q5X6YLbmh69Bj-LWMu-5&quot; value=&quot;&quot;&gt;
+          &lt;mxGeometry height=&quot;50&quot; relative=&quot;1&quot; width=&quot;50&quot; as=&quot;geometry&quot;&gt;
+            &lt;mxPoint x=&quot;240&quot; y=&quot;100&quot; as=&quot;sourcePoint&quot; /&gt;
+            &lt;mxPoint x=&quot;290&quot; y=&quot;50&quot; as=&quot;targetPoint&quot; /&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-14&quot; connectable=&quot;0&quot; parent=&quot;L0Q5X6YLbmh69Bj-LWMu-13&quot; style=&quot;edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontColor,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;fontSize=11;defaultLabelBackgroundColor=page;labelPadding=0 4;&quot; value=&quot;&amp;lt;span style=&amp;quot;white-space: normal;&amp;quot;&amp;gt;&amp;lt;font&amp;gt;«extend»&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; x=&quot;-0.3333&quot; y=&quot;-1&quot; as=&quot;geometry&quot;&gt;
+            &lt;mxPoint x=&quot;-6&quot; y=&quot;7&quot; as=&quot;offset&quot; /&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-15&quot; edge=&quot;1&quot; parent=&quot;L0Q5X6YLbmh69Bj-LWMu-3&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=light-dark(#000000,#BCBCBC);dashed=1;dashPattern=1 1;endArrow=none;endFill=0;&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;
+            &lt;mxPoint x=&quot;382&quot; y=&quot;24.999999999999886&quot; as=&quot;sourcePoint&quot; /&gt;
+            &lt;mxPoint x=&quot;382.32000000000005&quot; y=&quot;59.47999999999999&quot; as=&quot;targetPoint&quot; /&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-16&quot; parent=&quot;L0Q5X6YLbmh69Bj-LWMu-3&quot; style=&quot;rounded=0;whiteSpace=wrap;html=1;fontSize=13;&quot; value=&quot;&amp;lt;font style=&amp;quot;font-size: 9px;&amp;quot;&amp;gt;warunek: {brak wolnych miejsc}&amp;lt;/font&amp;gt;&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;20&quot; width=&quot;150&quot; x=&quot;300&quot; y=&quot;10&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-17&quot; edge=&quot;1&quot; parent=&quot;L0Q5X6YLbmh69Bj-LWMu-3&quot; source=&quot;L0Q5X6YLbmh69Bj-LWMu-7&quot; style=&quot;endArrow=open;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0;exitY=0;exitDx=0;exitDy=0;entryX=0.995;entryY=0.62;entryDx=0;entryDy=0;dashed=1;fontSize=8;entryPerimeter=0;endFill=0;&quot; target=&quot;L0Q5X6YLbmh69Bj-LWMu-5&quot; value=&quot;&quot;&gt;
+          &lt;mxGeometry height=&quot;50&quot; relative=&quot;1&quot; width=&quot;50&quot; as=&quot;geometry&quot;&gt;
+            &lt;mxPoint x=&quot;285&quot; y=&quot;140&quot; as=&quot;sourcePoint&quot; /&gt;
+            &lt;mxPoint x=&quot;230&quot; y=&quot;140&quot; as=&quot;targetPoint&quot; /&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-18&quot; connectable=&quot;0&quot; parent=&quot;L0Q5X6YLbmh69Bj-LWMu-17&quot; style=&quot;edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontColor,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;fontSize=11;defaultLabelBackgroundColor=page;labelPadding=0 4;&quot; value=&quot;&amp;lt;span style=&amp;quot;white-space: normal;&amp;quot;&amp;gt;«extend»&amp;lt;/span&amp;gt;&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; x=&quot;-0.3295&quot; y=&quot;-1&quot; as=&quot;geometry&quot;&gt;
+            &lt;mxPoint x=&quot;-6&quot; y=&quot;7&quot; as=&quot;offset&quot; /&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-24&quot; parent=&quot;L0Q5X6YLbmh69Bj-LWMu-3&quot; style=&quot;ellipse;whiteSpace=wrap;html=1;shapeInside=1;&quot; value=&quot;HU-23 Dowiedz się o odwołaniu Gry&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;60&quot; width=&quot;175&quot; x=&quot;30&quot; y=&quot;440&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-25&quot; parent=&quot;L0Q5X6YLbmh69Bj-LWMu-3&quot; style=&quot;ellipse;whiteSpace=wrap;html=1;shapeInside=1;&quot; value=&quot;HU-24 Dowiedz się o zmianie Informacji dodatkowych Gry&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;70&quot; width=&quot;175&quot; x=&quot;30&quot; y=&quot;520&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-45&quot; parent=&quot;L0Q5X6YLbmh69Bj-LWMu-3&quot; style=&quot;ellipse;whiteSpace=wrap;html=1;shapeInside=1;&quot; value=&quot;HU-25 Poproś o powiadomienie o wolnym miejscu&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;70&quot; width=&quot;175&quot; x=&quot;330&quot; y=&quot;220&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-6&quot; parent=&quot;L0Q5X6YLbmh69Bj-LWMu-3&quot; style=&quot;ellipse;whiteSpace=wrap;html=1;shapeInside=1;&quot; value=&quot;HU-16 Zapisz się na Listę rezerwową&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;60&quot; width=&quot;175&quot; x=&quot;541.14&quot; y=&quot;30&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-7&quot; parent=&quot;L0Q5X6YLbmh69Bj-LWMu-3&quot; style=&quot;ellipse;whiteSpace=wrap;html=1;shapeInside=1;&quot; value=&quot;HU-17 Zapisz się na konkretną Pozycję w Grze&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;60&quot; width=&quot;175&quot; x=&quot;541.14&quot; y=&quot;160&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-8&quot; parent=&quot;L0Q5X6YLbmh69Bj-LWMu-3&quot; style=&quot;ellipse;whiteSpace=wrap;html=1;shapeInside=1;&quot; value=&quot;HU-18 Zapisz się na Listę rezerwową z konkretną Pozycją&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;70&quot; width=&quot;175&quot; x=&quot;541.14&quot; y=&quot;300&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-19&quot; parent=&quot;L0Q5X6YLbmh69Bj-LWMu-3&quot; style=&quot;rounded=0;whiteSpace=wrap;html=1;&quot; value=&quot;&amp;lt;font style=&amp;quot;font-size: 8px;&amp;quot;&amp;gt;warunek: {Gra na ustawienia}&amp;lt;/font&amp;gt;&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;20&quot; width=&quot;120&quot; x=&quot;568.64&quot; y=&quot;110&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-20&quot; edge=&quot;1&quot; parent=&quot;L0Q5X6YLbmh69Bj-LWMu-3&quot; source=&quot;L0Q5X6YLbmh69Bj-LWMu-8&quot; style=&quot;endArrow=open;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;dashed=1;fontSize=8;endFill=0;&quot; target=&quot;L0Q5X6YLbmh69Bj-LWMu-7&quot; value=&quot;&quot;&gt;
+          &lt;mxGeometry height=&quot;50&quot; relative=&quot;1&quot; width=&quot;50&quot; as=&quot;geometry&quot;&gt;
+            &lt;mxPoint x=&quot;678.14&quot; y=&quot;458&quot; as=&quot;sourcePoint&quot; /&gt;
+            &lt;mxPoint x=&quot;571.14&quot; y=&quot;320&quot; as=&quot;targetPoint&quot; /&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-21&quot; connectable=&quot;0&quot; parent=&quot;L0Q5X6YLbmh69Bj-LWMu-20&quot; style=&quot;edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontColor,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;fontSize=11;defaultLabelBackgroundColor=page;labelPadding=0 4;&quot; value=&quot;&amp;lt;span style=&amp;quot;white-space: normal;&amp;quot;&amp;gt;«extend»&amp;lt;/span&amp;gt;&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; x=&quot;-0.325&quot; y=&quot;-1&quot; as=&quot;geometry&quot;&gt;
+            &lt;mxPoint x=&quot;-6&quot; y=&quot;7&quot; as=&quot;offset&quot; /&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-22&quot; parent=&quot;L0Q5X6YLbmh69Bj-LWMu-3&quot; style=&quot;rounded=0;whiteSpace=wrap;html=1;fontSize=13;&quot; value=&quot;&amp;lt;font style=&amp;quot;font-size: 9px;&amp;quot;&amp;gt;warunek: {brak wolnego miejsca na wybranej Pozycji}&amp;lt;/font&amp;gt;&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;40&quot; width=&quot;130&quot; x=&quot;661.14&quot; y=&quot;240&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-23&quot; edge=&quot;1&quot; parent=&quot;L0Q5X6YLbmh69Bj-LWMu-3&quot; source=&quot;L0Q5X6YLbmh69Bj-LWMu-22&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=light-dark(#000000,#BCBCBC);dashed=1;dashPattern=1 1;endArrow=none;endFill=0;&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; x=&quot;0.3667&quot; as=&quot;geometry&quot;&gt;
+            &lt;mxPoint x=&quot;731.14&quot; y=&quot;290&quot; as=&quot;sourcePoint&quot; /&gt;
+            &lt;mxPoint x=&quot;628.74&quot; y=&quot;259.99&quot; as=&quot;targetPoint&quot; /&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-32&quot; edge=&quot;1&quot; parent=&quot;L0Q5X6YLbmh69Bj-LWMu-3&quot; source=&quot;L0Q5X6YLbmh69Bj-LWMu-19&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=light-dark(#000000,#BCBCBC);dashed=1;dashPattern=1 1;endArrow=none;endFill=0;&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; x=&quot;-0.0434&quot; as=&quot;geometry&quot;&gt;
+            &lt;mxPoint x=&quot;401.14&quot; y=&quot;150&quot; as=&quot;sourcePoint&quot; /&gt;
+            &lt;mxPoint x=&quot;500&quot; y=&quot;150&quot; as=&quot;targetPoint&quot; /&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-46&quot; edge=&quot;1&quot; parent=&quot;L0Q5X6YLbmh69Bj-LWMu-3&quot; source=&quot;L0Q5X6YLbmh69Bj-LWMu-45&quot; style=&quot;endArrow=open;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0;exitY=0;exitDx=0;exitDy=0;entryX=0.967;entryY=0.72;entryDx=0;entryDy=0;dashed=1;fontSize=8;entryPerimeter=0;endFill=0;&quot; target=&quot;L0Q5X6YLbmh69Bj-LWMu-5&quot; value=&quot;&quot;&gt;
+          &lt;mxGeometry height=&quot;50&quot; relative=&quot;1&quot; width=&quot;50&quot; as=&quot;geometry&quot;&gt;
+            &lt;mxPoint x=&quot;583&quot; y=&quot;220&quot; as=&quot;sourcePoint&quot; /&gt;
+            &lt;mxPoint x=&quot;220&quot; y=&quot;118&quot; as=&quot;targetPoint&quot; /&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-47&quot; connectable=&quot;0&quot; parent=&quot;L0Q5X6YLbmh69Bj-LWMu-46&quot; style=&quot;edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontColor,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;fontSize=11;defaultLabelBackgroundColor=page;labelPadding=0 4;&quot; value=&quot;&amp;lt;span style=&amp;quot;white-space: normal;&amp;quot;&amp;gt;«extend»&amp;lt;/span&amp;gt;&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; x=&quot;-0.3295&quot; y=&quot;-1&quot; as=&quot;geometry&quot;&gt;
+            &lt;mxPoint x=&quot;-6&quot; y=&quot;7&quot; as=&quot;offset&quot; /&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-26&quot; parent=&quot;1&quot; style=&quot;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;labelPerimeter=1;&quot; value=&quot;Gracz&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;60&quot; width=&quot;30&quot; x=&quot;160&quot; y=&quot;450&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-27&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;L0Q5X6YLbmh69Bj-LWMu-26&quot; style=&quot;endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.3333333333333333;exitDx=0;exitDy=0;exitPerimeter=0;&quot; target=&quot;L0Q5X6YLbmh69Bj-LWMu-5&quot; value=&quot;&quot;&gt;
+          &lt;mxGeometry height=&quot;50&quot; relative=&quot;1&quot; width=&quot;50&quot; as=&quot;geometry&quot;&gt;
+            &lt;mxPoint x=&quot;208.57&quot; y=&quot;369.4200000000001&quot; as=&quot;sourcePoint&quot; /&gt;
+            &lt;mxPoint x=&quot;480&quot; y=&quot;370&quot; as=&quot;targetPoint&quot; /&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-28&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;L0Q5X6YLbmh69Bj-LWMu-9&quot; style=&quot;endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.3333333333333333;entryDx=0;entryDy=0;entryPerimeter=0;&quot; target=&quot;L0Q5X6YLbmh69Bj-LWMu-26&quot; value=&quot;&quot;&gt;
+          &lt;mxGeometry height=&quot;50&quot; relative=&quot;1&quot; width=&quot;50&quot; as=&quot;geometry&quot;&gt;
+            &lt;mxPoint x=&quot;470&quot; y=&quot;410&quot; as=&quot;sourcePoint&quot; /&gt;
+            &lt;mxPoint x=&quot;520&quot; y=&quot;360&quot; as=&quot;targetPoint&quot; /&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-29&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;L0Q5X6YLbmh69Bj-LWMu-10&quot; style=&quot;endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=1;entryY=0.3333333333333333;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;&quot; target=&quot;L0Q5X6YLbmh69Bj-LWMu-26&quot; value=&quot;&quot;&gt;
+          &lt;mxGeometry height=&quot;50&quot; relative=&quot;1&quot; width=&quot;50&quot; as=&quot;geometry&quot;&gt;
+            &lt;mxPoint x=&quot;470&quot; y=&quot;410&quot; as=&quot;sourcePoint&quot; /&gt;
+            &lt;mxPoint x=&quot;520&quot; y=&quot;360&quot; as=&quot;targetPoint&quot; /&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-30&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;L0Q5X6YLbmh69Bj-LWMu-26&quot; style=&quot;endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0.3333333333333333;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;&quot; target=&quot;L0Q5X6YLbmh69Bj-LWMu-11&quot; value=&quot;&quot;&gt;
+          &lt;mxGeometry height=&quot;50&quot; relative=&quot;1&quot; width=&quot;50&quot; as=&quot;geometry&quot;&gt;
+            &lt;mxPoint x=&quot;460&quot; y=&quot;500&quot; as=&quot;sourcePoint&quot; /&gt;
+            &lt;mxPoint x=&quot;510&quot; y=&quot;450&quot; as=&quot;targetPoint&quot; /&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-31&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;L0Q5X6YLbmh69Bj-LWMu-12&quot; style=&quot;endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=1;entryY=0.3333333333333333;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;&quot; target=&quot;L0Q5X6YLbmh69Bj-LWMu-26&quot; value=&quot;&quot;&gt;
+          &lt;mxGeometry height=&quot;50&quot; relative=&quot;1&quot; width=&quot;50&quot; as=&quot;geometry&quot;&gt;
+            &lt;mxPoint x=&quot;460&quot; y=&quot;500&quot; as=&quot;sourcePoint&quot; /&gt;
+            &lt;mxPoint x=&quot;510&quot; y=&quot;450&quot; as=&quot;targetPoint&quot; /&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-33&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;L0Q5X6YLbmh69Bj-LWMu-36&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;&quot; target=&quot;L0Q5X6YLbmh69Bj-LWMu-5&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-34&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;L0Q5X6YLbmh69Bj-LWMu-36&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;&quot; target=&quot;L0Q5X6YLbmh69Bj-LWMu-9&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-35&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;L0Q5X6YLbmh69Bj-LWMu-36&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;&quot; target=&quot;L0Q5X6YLbmh69Bj-LWMu-10&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-36&quot; parent=&quot;1&quot; style=&quot;rounded=0;whiteSpace=wrap;html=1;&quot; value=&quot;«system»&amp;lt;br&amp;gt;Operator płatności&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;50&quot; width=&quot;110&quot; x=&quot;130&quot; y=&quot;195&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-37&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;L0Q5X6YLbmh69Bj-LWMu-39&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;&quot; target=&quot;L0Q5X6YLbmh69Bj-LWMu-12&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-38&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;L0Q5X6YLbmh69Bj-LWMu-39&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;&quot; target=&quot;L0Q5X6YLbmh69Bj-LWMu-11&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-39&quot; parent=&quot;1&quot; style=&quot;rounded=0;whiteSpace=wrap;html=1;&quot; value=&quot;«system»&amp;lt;br&amp;gt;Serwis e-mail&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;50&quot; width=&quot;110&quot; x=&quot;702.5&quot; y=&quot;800&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-40&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;L0Q5X6YLbmh69Bj-LWMu-39&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.957;entryY=0.716;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;&quot; target=&quot;L0Q5X6YLbmh69Bj-LWMu-5&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-41&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;L0Q5X6YLbmh69Bj-LWMu-24&quot; style=&quot;endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=1;entryY=0.3333333333333333;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;&quot; target=&quot;L0Q5X6YLbmh69Bj-LWMu-26&quot; value=&quot;&quot;&gt;
+          &lt;mxGeometry height=&quot;50&quot; relative=&quot;1&quot; width=&quot;50&quot; as=&quot;geometry&quot;&gt;
+            &lt;mxPoint x=&quot;370&quot; y=&quot;610&quot; as=&quot;sourcePoint&quot; /&gt;
+            &lt;mxPoint x=&quot;190&quot; y=&quot;550&quot; as=&quot;targetPoint&quot; /&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-42&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;L0Q5X6YLbmh69Bj-LWMu-39&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;&quot; target=&quot;L0Q5X6YLbmh69Bj-LWMu-24&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;
+            &lt;mxPoint x=&quot;688&quot; y=&quot;800&quot; as=&quot;sourcePoint&quot; /&gt;
+            &lt;mxPoint x=&quot;580&quot; y=&quot;610&quot; as=&quot;targetPoint&quot; /&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-43&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;L0Q5X6YLbmh69Bj-LWMu-25&quot; style=&quot;endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=1;entryY=0.3333333333333333;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;&quot; target=&quot;L0Q5X6YLbmh69Bj-LWMu-26&quot; value=&quot;&quot;&gt;
+          &lt;mxGeometry height=&quot;50&quot; relative=&quot;1&quot; width=&quot;50&quot; as=&quot;geometry&quot;&gt;
+            &lt;mxPoint x=&quot;380&quot; y=&quot;660&quot; as=&quot;sourcePoint&quot; /&gt;
+            &lt;mxPoint x=&quot;200&quot; y=&quot;520&quot; as=&quot;targetPoint&quot; /&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-44&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;L0Q5X6YLbmh69Bj-LWMu-39&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;&quot; target=&quot;L0Q5X6YLbmh69Bj-LWMu-25&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;
+            &lt;mxPoint x=&quot;868&quot; y=&quot;910&quot; as=&quot;sourcePoint&quot; /&gt;
+            &lt;mxPoint x=&quot;670&quot; y=&quot;730&quot; as=&quot;targetPoint&quot; /&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;L0Q5X6YLbmh69Bj-LWMu-48&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;L0Q5X6YLbmh69Bj-LWMu-39&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;&quot; target=&quot;L0Q5X6YLbmh69Bj-LWMu-45&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;
+            &lt;mxPoint x=&quot;848&quot; y=&quot;975&quot; as=&quot;sourcePoint&quot; /&gt;
+            &lt;mxPoint x=&quot;650&quot; y=&quot;790&quot; as=&quot;targetPoint&quot; /&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;uc-war-25&quot; parent=&quot;L0Q5X6YLbmh69Bj-LWMu-3&quot; style=&quot;rounded=0;whiteSpace=wrap;html=1;fontSize=13;&quot; value=&quot;&amp;lt;font style=&amp;quot;font-size: 9px;&amp;quot;&amp;gt;warunek: {brak wolnych miejsc}&amp;lt;/font&amp;gt;&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;20&quot; width=&quot;150&quot; x=&quot;362&quot; y=&quot;188&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;uc-war-25-l&quot; edge=&quot;1&quot; parent=&quot;L0Q5X6YLbmh69Bj-LWMu-3&quot; source=&quot;uc-war-25&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;strokeColor=light-dark(#000000,#BCBCBC);dashed=1;dashPattern=1 1;endArrow=none;endFill=0;&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;
+            &lt;mxPoint x=&quot;336.8&quot; y=&quot;211.4&quot; as=&quot;targetPoint&quot; /&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+      &lt;/root&gt;
+    &lt;/mxGraphModel&gt;
+  &lt;/diagram&gt;
+&lt;/mxfile&gt;">
+<rect width="100%" height="100%" fill="#fff"/>
+<g transform="translate(-109.0,-99.0)" stroke-width="1">
+<rect x="110.0" y="100.0" width="1070.0" height="780.0" fill="none" stroke="#000"/>
+<path d="M 110.0 100.0 L 290.0 100.0 L 290.0 105.0 L 280.0 120.0 L 110.0 120.0 Z" fill="#fff" stroke="#000"/>
+<text x="195.0" y="114.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">uc Epika E-03 Zapis na Grę</text>
+<rect x="340.0" y="140.0" width="810.0" height="620.0" fill="none" stroke="#000"/>
+<text x="390.0" y="158.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">TeamUp</text>
+<ellipse cx="457.5" cy="200.0" rx="87.5" ry="30.0" fill="#fff" stroke="#000"/>
+<text x="457.5" y="195.8" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">HU-15 Zapisz się na Listę</text>
+<text x="457.5" y="210.2" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">Gry</text>
+<ellipse cx="457.5" cy="290.0" rx="87.5" ry="30.0" fill="#fff" stroke="#000"/>
+<text x="457.5" y="285.8" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">HU-19 Wypisz się z Listy</text>
+<text x="457.5" y="300.2" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">Gry</text>
+<ellipse cx="457.5" cy="370.0" rx="87.5" ry="30.0" fill="#fff" stroke="#000"/>
+<text x="457.5" y="365.8" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">HU-20 Wypisz się z Listy</text>
+<text x="457.5" y="380.2" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">rezerwowej</text>
+<ellipse cx="457.5" cy="450.0" rx="87.5" ry="30.0" fill="#fff" stroke="#000"/>
+<text x="457.5" y="445.8" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">HU-21 Dowiedz się o</text>
+<text x="457.5" y="460.2" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">awansie na Listę Gry</text>
+<ellipse cx="457.5" cy="530.0" rx="87.5" ry="30.0" fill="#fff" stroke="#000"/>
+<text x="457.5" y="525.8" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">HU-22 Dowiedz się o</text>
+<text x="457.5" y="540.2" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">usunięciu z Listy Gry</text>
+<path d="M 881.14 200.00 L 545.00 200.00" fill="none" stroke="#000" stroke-dasharray="3 3"/>
+<path d="M 553.83 195.31 L 545.00 200.00 L 553.83 204.69" fill="none" stroke="#000"/>
+<rect x="736.4" y="199.4" width="53.3" height="15.2" fill="#fff"/>
+<text x="763.1" y="210.8" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle">«extend»</text>
+<path d="M 722.00 165.00 L 722.32 199.48" fill="none" stroke="#000" stroke-dasharray="1 1"/>
+<rect x="640.0" y="150.0" width="150.0" height="20.0" fill="#fff" stroke="#000"/>
+<text x="715.0" y="162.2" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">warunek: {brak wolnych miejsc}</text>
+<path d="M 906.77 308.79 L 544.12 207.20" fill="none" stroke="#000" stroke-dasharray="3 3"/>
+<path d="M 553.89 205.06 L 544.12 207.20 L 551.36 214.10" fill="none" stroke="#000"/>
+<rect x="752.5" y="274.1" width="53.3" height="15.2" fill="#fff"/>
+<text x="779.2" y="285.6" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle">«extend»</text>
+<ellipse cx="457.5" cy="610.0" rx="87.5" ry="30.0" fill="#fff" stroke="#000"/>
+<text x="457.5" y="605.8" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">HU-23 Dowiedz się o</text>
+<text x="457.5" y="620.2" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">odwołaniu Gry</text>
+<ellipse cx="457.5" cy="695.0" rx="87.5" ry="35.0" fill="#fff" stroke="#000"/>
+<text x="457.5" y="683.6" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">HU-24 Dowiedz się o</text>
+<text x="457.5" y="698.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">zmianie Informacji</text>
+<text x="457.5" y="712.4" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">dodatkowych Gry</text>
+<ellipse cx="757.5" cy="395.0" rx="87.5" ry="35.0" fill="#fff" stroke="#000"/>
+<text x="757.5" y="383.6" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">HU-25 Poproś o</text>
+<text x="757.5" y="398.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">powiadomienie o wolnym</text>
+<text x="757.5" y="412.4" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">miejscu</text>
+<ellipse cx="968.64" cy="200.0" rx="87.5" ry="30.0" fill="#fff" stroke="#000"/>
+<text x="968.6" y="195.8" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">HU-16 Zapisz się na Listę</text>
+<text x="968.6" y="210.2" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">rezerwową</text>
+<ellipse cx="968.64" cy="330.0" rx="87.5" ry="30.0" fill="#fff" stroke="#000"/>
+<text x="968.6" y="325.8" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">HU-17 Zapisz się na</text>
+<text x="968.6" y="340.2" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">konkretną Pozycję w Grze</text>
+<ellipse cx="968.64" cy="475.0" rx="87.5" ry="35.0" fill="#fff" stroke="#000"/>
+<text x="968.6" y="463.6" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">HU-18 Zapisz się na Listę</text>
+<text x="968.6" y="478.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">rezerwową z konkretną</text>
+<text x="968.6" y="492.4" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">Pozycją</text>
+<rect x="908.64" y="250.0" width="120.0" height="20.0" fill="#fff" stroke="#000"/>
+<text x="968.6" y="262.0" font-family="Helvetica, Arial, sans-serif" font-size="8" text-anchor="middle">warunek: {Gra na ustawienia}</text>
+<path d="M 968.64 440.00 L 968.64 360.00" fill="none" stroke="#000" stroke-dasharray="3 3"/>
+<path d="M 973.33 368.83 L 968.64 360.00 L 963.95 368.83" fill="none" stroke="#000"/>
+<rect x="936.0" y="412.4" width="53.3" height="15.2" fill="#fff"/>
+<text x="962.6" y="423.9" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle">«extend»</text>
+<rect x="1001.14" y="380.0" width="130.0" height="40.0" fill="#fff" stroke="#000"/>
+<text x="1066.1" y="396.8" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">warunek: {brak wolnego</text>
+<text x="1066.1" y="407.6" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">miejsca na wybranej Pozycji}</text>
+<path d="M 1001.14 400.00 L 968.74 399.99" fill="none" stroke="#000" stroke-dasharray="1 1"/>
+<path d="M 908.64 260.00 L 840.00 290.00" fill="none" stroke="#000" stroke-dasharray="1 1"/>
+<path d="M 695.63 370.25 L 539.23 213.20" fill="none" stroke="#000" stroke-dasharray="3 3"/>
+<path d="M 548.78 216.14 L 539.23 213.20 L 542.13 222.77" fill="none" stroke="#000"/>
+<rect x="610.5" y="317.0" width="53.3" height="15.2" fill="#fff"/>
+<text x="637.2" y="328.4" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle">«extend»</text>
+<ellipse cx="175.0" cy="457.5" rx="7.5" ry="7.5" fill="#fff" stroke="#000"/>
+<path d="M 175.0 465.0 L 175.0 490.0 M 160.0 470.0 L 190.0 470.0 M 175.0 490.0 L 160.0 510.0 M 175.0 490.0 L 190.0 510.0" fill="none" stroke="#000"/>
+<text x="175.0" y="529.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">Gracz</text>
+<path d="M 190.00 470.00 L 370.00 200.00" fill="none" stroke="#000"/>
+<path d="M 370.00 290.00 L 190.00 470.00" fill="none" stroke="#000"/>
+<path d="M 370.00 370.00 L 190.00 470.00" fill="none" stroke="#000"/>
+<path d="M 190.00 470.00 L 370.00 450.00" fill="none" stroke="#000"/>
+<path d="M 370.00 530.00 L 190.00 470.00" fill="none" stroke="#000"/>
+<path d="M 240.00 220.00 L 370.00 200.00" fill="none" stroke="#000"/>
+<path d="M 240.00 220.00 L 370.00 290.00" fill="none" stroke="#000"/>
+<path d="M 240.00 220.00 L 370.00 370.00" fill="none" stroke="#000"/>
+<rect x="130.0" y="195.0" width="110.0" height="50.0" fill="#fff" stroke="#000"/>
+<text x="185.0" y="215.8" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">«system»</text>
+<text x="185.0" y="230.2" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">Operator płatności</text>
+<path d="M 757.50 800.00 L 545.00 530.00" fill="none" stroke="#000"/>
+<path d="M 757.50 800.00 L 545.00 450.00" fill="none" stroke="#000"/>
+<rect x="702.5" y="800.0" width="110.0" height="50.0" fill="#fff" stroke="#000"/>
+<text x="757.5" y="820.8" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">«system»</text>
+<text x="757.5" y="835.2" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">Serwis e-mail</text>
+<path d="M 757.50 800.00 L 537.48 212.96" fill="none" stroke="#000"/>
+<path d="M 370.00 610.00 L 190.00 470.00" fill="none" stroke="#000"/>
+<path d="M 757.50 800.00 L 545.00 610.00" fill="none" stroke="#000"/>
+<path d="M 370.00 695.00 L 190.00 470.00" fill="none" stroke="#000"/>
+<path d="M 757.50 800.00 L 545.00 695.00" fill="none" stroke="#000"/>
+<path d="M 757.50 800.00 L 757.50 430.00" fill="none" stroke="#000"/>
+<rect x="702.0" y="328.0" width="150.0" height="20.0" fill="#fff" stroke="#000"/>
+<text x="777.0" y="340.2" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">warunek: {brak wolnych miejsc}</text>
+<path d="M 702.00 338.00 L 676.80 351.40" fill="none" stroke="#000" stroke-dasharray="1 1"/>
+</g>
+</svg>

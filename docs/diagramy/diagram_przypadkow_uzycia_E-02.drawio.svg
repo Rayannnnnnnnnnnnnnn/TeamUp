@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="742px" height="692px" viewBox="0 0 742 692" content="&lt;mxfile host=&quot;Electron&quot;&gt;
+  &lt;diagram name=&quot;Strona-1&quot; id=&quot;WrB7mYnOZebs_1xrKFiU&quot;&gt;
+    &lt;mxGraphModel dx=&quot;954&quot; dy=&quot;1108&quot; grid=&quot;1&quot; gridSize=&quot;10&quot; guides=&quot;1&quot; tooltips=&quot;1&quot; connect=&quot;1&quot; arrows=&quot;1&quot; fold=&quot;1&quot; page=&quot;1&quot; pageScale=&quot;1&quot; pageWidth=&quot;827&quot; pageHeight=&quot;1169&quot; math=&quot;0&quot; shadow=&quot;0&quot;&gt;
+      &lt;root&gt;
+        &lt;mxCell id=&quot;0&quot; /&gt;
+        &lt;mxCell id=&quot;1&quot; parent=&quot;0&quot; /&gt;
+        &lt;mxCell id=&quot;-OkAbPeOPZltpMNqeNMo-1&quot; parent=&quot;1&quot; style=&quot;shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=320;height=20;&quot; value=&quot;uc Epika E-02 Zbiórka pieniędzy za wynajem obiektu&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;690&quot; width=&quot;740&quot; x=&quot;200&quot; y=&quot;80&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;-OkAbPeOPZltpMNqeNMo-2&quot; parent=&quot;1&quot; style=&quot;swimlane;startSize=0;&quot; value=&quot;&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;640&quot; width=&quot;290&quot; x=&quot;430&quot; y=&quot;120&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;-OkAbPeOPZltpMNqeNMo-3&quot; parent=&quot;-OkAbPeOPZltpMNqeNMo-2&quot; style=&quot;text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;&quot; value=&quot;TeamUp&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;30&quot; width=&quot;60&quot; x=&quot;20&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;-OkAbPeOPZltpMNqeNMo-4&quot; parent=&quot;-OkAbPeOPZltpMNqeNMo-2&quot; style=&quot;ellipse;whiteSpace=wrap;html=1;shapeInside=1;&quot; value=&quot;HU-08 Zobacz, kto zapłacił&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;60&quot; width=&quot;175&quot; x=&quot;57.5&quot; y=&quot;40&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;-OkAbPeOPZltpMNqeNMo-46&quot; parent=&quot;-OkAbPeOPZltpMNqeNMo-2&quot; style=&quot;ellipse;whiteSpace=wrap;html=1;shapeInside=1;&quot; value=&quot;HU-09 Dowiedz się, kiedy i jak dużą Wypłatę otrzymasz&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;70&quot; width=&quot;175&quot; x=&quot;57.5&quot; y=&quot;200&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;-OkAbPeOPZltpMNqeNMo-49&quot; parent=&quot;-OkAbPeOPZltpMNqeNMo-2&quot; style=&quot;ellipse;whiteSpace=wrap;html=1;shapeInside=1;&quot; value=&quot;HU-12 Oznacz Wpłatę jako wysłaną&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;60&quot; width=&quot;175&quot; x=&quot;57.5&quot; y=&quot;470&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;-OkAbPeOPZltpMNqeNMo-50&quot; parent=&quot;-OkAbPeOPZltpMNqeNMo-2&quot; style=&quot;ellipse;whiteSpace=wrap;html=1;shapeInside=1;&quot; value=&quot;HU-13 Dowiedz się o zwrocie Nadwyżki&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;60&quot; width=&quot;175&quot; x=&quot;57.5&quot; y=&quot;545&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;-OkAbPeOPZltpMNqeNMo-51&quot; parent=&quot;-OkAbPeOPZltpMNqeNMo-2&quot; style=&quot;ellipse;whiteSpace=wrap;html=1;shapeInside=1;&quot; value=&quot;HU-14 Włącz Rozliczenie miesięczne&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;60&quot; width=&quot;175&quot; x=&quot;57.5&quot; y=&quot;370&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;-OkAbPeOPZltpMNqeNMo-48&quot; parent=&quot;-OkAbPeOPZltpMNqeNMo-2&quot; style=&quot;ellipse;whiteSpace=wrap;html=1;shapeInside=1;&quot; value=&quot;HU-11 Potwierdź Wpłatę&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;60&quot; width=&quot;175&quot; x=&quot;57.5&quot; y=&quot;120&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;-OkAbPeOPZltpMNqeNMo-47&quot; parent=&quot;-OkAbPeOPZltpMNqeNMo-2&quot; style=&quot;ellipse;whiteSpace=wrap;html=1;shapeInside=1;&quot; value=&quot;HU-10 Podłącz Rachunek do Wypłat&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;60&quot; width=&quot;175&quot; x=&quot;57.5&quot; y=&quot;290&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;-OkAbPeOPZltpMNqeNMo-25&quot; parent=&quot;1&quot; style=&quot;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;labelPerimeter=1;&quot; value=&quot;Gracz&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;60&quot; width=&quot;30&quot; x=&quot;290&quot; y=&quot;630&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;-OkAbPeOPZltpMNqeNMo-35&quot; parent=&quot;1&quot; style=&quot;rounded=0;whiteSpace=wrap;html=1;&quot; value=&quot;«system»&amp;lt;br&amp;gt;Operator płatności&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;50&quot; width=&quot;110&quot; x=&quot;800&quot; y=&quot;490&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;-OkAbPeOPZltpMNqeNMo-38&quot; parent=&quot;1&quot; style=&quot;rounded=0;whiteSpace=wrap;html=1;&quot; value=&quot;«system»&amp;lt;br&amp;gt;Serwis e-mail&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;50&quot; width=&quot;110&quot; x=&quot;800&quot; y=&quot;290&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;-OkAbPeOPZltpMNqeNMo-39&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;-OkAbPeOPZltpMNqeNMo-35&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;&quot; target=&quot;-OkAbPeOPZltpMNqeNMo-46&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;-OkAbPeOPZltpMNqeNMo-52&quot; parent=&quot;1&quot; style=&quot;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;labelPerimeter=1;&quot; value=&quot;Organizator&quot; vertex=&quot;1&quot;&gt;
+          &lt;mxGeometry height=&quot;60&quot; width=&quot;30&quot; x=&quot;290&quot; y=&quot;330&quot; as=&quot;geometry&quot; /&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;-OkAbPeOPZltpMNqeNMo-54&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;-OkAbPeOPZltpMNqeNMo-49&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;entryX=1;entryY=0.3333333333333333;entryDx=0;entryDy=0;entryPerimeter=0;&quot; target=&quot;-OkAbPeOPZltpMNqeNMo-25&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;
+            &lt;mxPoint x=&quot;590&quot; y=&quot;705&quot; as=&quot;sourcePoint&quot; /&gt;
+            &lt;mxPoint x=&quot;580&quot; y=&quot;675&quot; as=&quot;targetPoint&quot; /&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;-OkAbPeOPZltpMNqeNMo-55&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;-OkAbPeOPZltpMNqeNMo-50&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;entryX=1;entryY=0.3333333333333333;entryDx=0;entryDy=0;entryPerimeter=0;&quot; target=&quot;-OkAbPeOPZltpMNqeNMo-25&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;
+            &lt;mxPoint x=&quot;480&quot; y=&quot;590&quot; as=&quot;sourcePoint&quot; /&gt;
+            &lt;mxPoint x=&quot;370&quot; y=&quot;625&quot; as=&quot;targetPoint&quot; /&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;-OkAbPeOPZltpMNqeNMo-56&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;-OkAbPeOPZltpMNqeNMo-4&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;entryX=1;entryY=0.3333333333333333;entryDx=0;entryDy=0;entryPerimeter=0;&quot; target=&quot;-OkAbPeOPZltpMNqeNMo-52&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;
+            &lt;mxPoint x=&quot;390&quot; y=&quot;440&quot; as=&quot;sourcePoint&quot; /&gt;
+            &lt;mxPoint x=&quot;280&quot; y=&quot;475&quot; as=&quot;targetPoint&quot; /&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;-OkAbPeOPZltpMNqeNMo-57&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;-OkAbPeOPZltpMNqeNMo-46&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;entryX=1;entryY=0.3333333333333333;entryDx=0;entryDy=0;entryPerimeter=0;&quot; target=&quot;-OkAbPeOPZltpMNqeNMo-52&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;
+            &lt;mxPoint x=&quot;560&quot; y=&quot;410&quot; as=&quot;sourcePoint&quot; /&gt;
+            &lt;mxPoint x=&quot;420&quot; y=&quot;580&quot; as=&quot;targetPoint&quot; /&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;-OkAbPeOPZltpMNqeNMo-58&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;-OkAbPeOPZltpMNqeNMo-47&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;entryX=1;entryY=0.3333333333333333;entryDx=0;entryDy=0;entryPerimeter=0;&quot; target=&quot;-OkAbPeOPZltpMNqeNMo-52&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;
+            &lt;mxPoint x=&quot;540&quot; y=&quot;420&quot; as=&quot;sourcePoint&quot; /&gt;
+            &lt;mxPoint x=&quot;400&quot; y=&quot;465&quot; as=&quot;targetPoint&quot; /&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;-OkAbPeOPZltpMNqeNMo-59&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;-OkAbPeOPZltpMNqeNMo-48&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;entryX=1;entryY=0.3333333333333333;entryDx=0;entryDy=0;entryPerimeter=0;&quot; target=&quot;-OkAbPeOPZltpMNqeNMo-52&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;
+            &lt;mxPoint x=&quot;510&quot; y=&quot;420&quot; as=&quot;sourcePoint&quot; /&gt;
+            &lt;mxPoint x=&quot;370&quot; y=&quot;465&quot; as=&quot;targetPoint&quot; /&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;-OkAbPeOPZltpMNqeNMo-60&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;-OkAbPeOPZltpMNqeNMo-51&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;entryX=1;entryY=0.3333333333333333;entryDx=0;entryDy=0;entryPerimeter=0;&quot; target=&quot;-OkAbPeOPZltpMNqeNMo-52&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;
+            &lt;mxPoint x=&quot;550&quot; y=&quot;440&quot; as=&quot;sourcePoint&quot; /&gt;
+            &lt;mxPoint x=&quot;410&quot; y=&quot;485&quot; as=&quot;targetPoint&quot; /&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;-OkAbPeOPZltpMNqeNMo-61&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;-OkAbPeOPZltpMNqeNMo-35&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;&quot; target=&quot;-OkAbPeOPZltpMNqeNMo-47&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;
+            &lt;mxPoint x=&quot;924&quot; y=&quot;490&quot; as=&quot;sourcePoint&quot; /&gt;
+            &lt;mxPoint x=&quot;760&quot; y=&quot;360&quot; as=&quot;targetPoint&quot; /&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;-OkAbPeOPZltpMNqeNMo-62&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;-OkAbPeOPZltpMNqeNMo-35&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;&quot; target=&quot;-OkAbPeOPZltpMNqeNMo-50&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;
+            &lt;mxPoint x=&quot;1054&quot; y=&quot;630&quot; as=&quot;sourcePoint&quot; /&gt;
+            &lt;mxPoint x=&quot;890&quot; y=&quot;500&quot; as=&quot;targetPoint&quot; /&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;-OkAbPeOPZltpMNqeNMo-63&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;-OkAbPeOPZltpMNqeNMo-46&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;&quot; target=&quot;-OkAbPeOPZltpMNqeNMo-38&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;
+            &lt;mxPoint x=&quot;897&quot; y=&quot;470&quot; as=&quot;sourcePoint&quot; /&gt;
+            &lt;mxPoint x=&quot;750&quot; y=&quot;340&quot; as=&quot;targetPoint&quot; /&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;-OkAbPeOPZltpMNqeNMo-64&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;-OkAbPeOPZltpMNqeNMo-48&quot; style=&quot;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;&quot; target=&quot;-OkAbPeOPZltpMNqeNMo-38&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;&gt;
+            &lt;mxPoint x=&quot;927&quot; y=&quot;420&quot; as=&quot;sourcePoint&quot; /&gt;
+            &lt;mxPoint x=&quot;780&quot; y=&quot;290&quot; as=&quot;targetPoint&quot; /&gt;
+          &lt;/mxGeometry&gt;
+        &lt;/mxCell&gt;
+      &lt;/root&gt;
+    &lt;/mxGraphModel&gt;
+  &lt;/diagram&gt;
+&lt;/mxfile&gt;">
+<rect width="100%" height="100%" fill="#fff"/>
+<g transform="translate(-199.0,-79.0)" stroke-width="1">
+<rect x="200.0" y="80.0" width="740.0" height="690.0" fill="none" stroke="#000"/>
+<path d="M 200.0 80.0 L 520.0 80.0 L 520.0 85.0 L 510.0 100.0 L 200.0 100.0 Z" fill="#fff" stroke="#000"/>
+<text x="355.0" y="94.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">uc Epika E-02 Zbiórka pieniędzy za wynajem obiektu</text>
+<rect x="430.0" y="120.0" width="290.0" height="640.0" fill="none" stroke="#000"/>
+<text x="480.0" y="138.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">TeamUp</text>
+<ellipse cx="575.0" cy="190.0" rx="87.5" ry="30.0" fill="#fff" stroke="#000"/>
+<text x="575.0" y="185.8" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">HU-08 Zobacz, kto</text>
+<text x="575.0" y="200.2" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">zapłacił</text>
+<ellipse cx="575.0" cy="355.0" rx="87.5" ry="35.0" fill="#fff" stroke="#000"/>
+<text x="575.0" y="343.6" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">HU-09 Dowiedz się, kiedy</text>
+<text x="575.0" y="358.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">i jak dużą Wypłatę</text>
+<text x="575.0" y="372.4" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">otrzymasz</text>
+<ellipse cx="575.0" cy="620.0" rx="87.5" ry="30.0" fill="#fff" stroke="#000"/>
+<text x="575.0" y="615.8" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">HU-12 Oznacz Wpłatę</text>
+<text x="575.0" y="630.2" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">jako wysłaną</text>
+<ellipse cx="575.0" cy="695.0" rx="87.5" ry="30.0" fill="#fff" stroke="#000"/>
+<text x="575.0" y="690.8" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">HU-13 Dowiedz się o</text>
+<text x="575.0" y="705.2" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">zwrocie Nadwyżki</text>
+<ellipse cx="575.0" cy="520.0" rx="87.5" ry="30.0" fill="#fff" stroke="#000"/>
+<text x="575.0" y="515.8" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">HU-14 Włącz Rozliczenie</text>
+<text x="575.0" y="530.2" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">miesięczne</text>
+<ellipse cx="575.0" cy="270.0" rx="87.5" ry="30.0" fill="#fff" stroke="#000"/>
+<text x="575.0" y="273.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">HU-11 Potwierdź Wpłatę</text>
+<ellipse cx="575.0" cy="440.0" rx="87.5" ry="30.0" fill="#fff" stroke="#000"/>
+<text x="575.0" y="435.8" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">HU-10 Podłącz Rachunek</text>
+<text x="575.0" y="450.2" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">do Wypłat</text>
+<ellipse cx="305.0" cy="637.5" rx="7.5" ry="7.5" fill="#fff" stroke="#000"/>
+<path d="M 305.0 645.0 L 305.0 670.0 M 290.0 650.0 L 320.0 650.0 M 305.0 670.0 L 290.0 690.0 M 305.0 670.0 L 320.0 690.0" fill="none" stroke="#000"/>
+<text x="305.0" y="709.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">Gracz</text>
+<rect x="800.0" y="490.0" width="110.0" height="50.0" fill="#fff" stroke="#000"/>
+<text x="855.0" y="510.8" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">«system»</text>
+<text x="855.0" y="525.2" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">Operator płatności</text>
+<rect x="800.0" y="290.0" width="110.0" height="50.0" fill="#fff" stroke="#000"/>
+<text x="855.0" y="310.8" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">«system»</text>
+<text x="855.0" y="325.2" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">Serwis e-mail</text>
+<path d="M 800.00 515.00 L 662.50 355.00" fill="none" stroke="#000"/>
+<ellipse cx="305.0" cy="337.5" rx="7.5" ry="7.5" fill="#fff" stroke="#000"/>
+<path d="M 305.0 345.0 L 305.0 370.0 M 290.0 350.0 L 320.0 350.0 M 305.0 370.0 L 290.0 390.0 M 305.0 370.0 L 320.0 390.0" fill="none" stroke="#000"/>
+<text x="305.0" y="409.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">Organizator</text>
+<path d="M 487.50 620.00 L 320.00 650.00" fill="none" stroke="#000"/>
+<path d="M 487.50 695.00 L 320.00 650.00" fill="none" stroke="#000"/>
+<path d="M 487.50 190.00 L 320.00 350.00" fill="none" stroke="#000"/>
+<path d="M 487.50 355.00 L 320.00 350.00" fill="none" stroke="#000"/>
+<path d="M 487.50 440.00 L 320.00 350.00" fill="none" stroke="#000"/>
+<path d="M 487.50 270.00 L 320.00 350.00" fill="none" stroke="#000"/>
+<path d="M 487.50 520.00 L 320.00 350.00" fill="none" stroke="#000"/>
+<path d="M 800.00 515.00 L 662.50 440.00" fill="none" stroke="#000"/>
+<path d="M 800.00 515.00 L 662.50 695.00" fill="none" stroke="#000"/>
+<path d="M 662.50 355.00 L 800.00 315.00" fill="none" stroke="#000"/>
+<path d="M 662.50 270.00 L 800.00 315.00" fill="none" stroke="#000"/>
+</g>
+</svg>
