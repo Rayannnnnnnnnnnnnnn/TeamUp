@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+/*
+ * TeamUp – tokeny design systemu v2 (artefakt „TeamUp – design system v2”, stan 16.12.2026).
+ * Motyw przełącza atrybut data-theme na <html>. MVP startuje w ciemnym (data-theme="dark").
+ * Zasada: kolory, fonty, promienie, cienie i rozmycia TYLKO z tych zmiennych.
+ * Odstępy: skala Tailwinda = space-N z design systemu (p-1 = 4px, p-2 = 8px, p-3 = 12px,
+ * p-4 = 16px, p-5 = 20px, p-6 = 24px); nazwane wysokości i paddingi niżej w --spacing-*.
+ */
+
+/* ---------- Motyw ciemny (domyślny) ---------- */
+:root,
+[data-theme="dark"] {
+  --bg: #0B0E10;
+  --surface-card: #171C20;
+  --surface-field: #1D2328;
+  --field-border: #1D2328;
+  --hairline: #2C3338;
+  --group-border: #3A444B;
+  --text: #F3F4F4;
+  --text-secondary: #C6CCD0;
+  --text-muted: #A0A8AE;
+  --banner-top: #1F6F70;
+  --banner-mid: #1A5A5C;
+  --banner-bottom: #173F44;
+  --on-banner: #F7F8F7;
+  --on-banner-muted: #D6EEEC;
+  --accent: #F2647F;
+  --accent-text: #FF7896;
+  --teal: #2A9394;
+  --selected-top: #23797A;
+  --selected-bottom: #1E6869;
+  --slot-empty: #3E7E80;
+  --primary-top: #F4F8F5;
+  --primary-mid: #EDF3EF;
+  --primary-end: #F6E3E8;
+  --on-primary: #1E2428;
+  --glass-bar: rgba(23, 28, 32, 0.70);
+  --glass-card: rgba(14, 18, 21, 0.55);
+  --glass-fill: rgba(255, 255, 255, 0.10);
+  --overlay: rgba(5, 7, 8, 0.50);
+  --focus: #FF4F7B;
+
+  --shadow-primary-value: inset 0 1px 0 #ffffff, inset -12px -10px 20px -12px rgba(242, 100, 127, 0.3), 0 10px 26px rgba(0, 0, 0, 0.35), 6px 8px 24px -8px rgba(242, 100, 127, 0.22);
+  --shadow-card-value: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-popover-value: 0 6px 16px rgba(0, 0, 0, 0.18);
+  --shadow-sheet-value: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 30px rgba(0, 0, 0, 0.25);
+
+  color-scheme: dark;
+}
+
+/* ---------- Motyw jasny (gotowy na później) ---------- */
+[data-theme="light"] {
+  --bg: #F3F3F1;
+  --surface-card: #FFFFFF;
+  --surface-field: #FFFFFF;
+  --field-border: #E2E5E8;
+  --hairline: #E2E0DA;
+  --group-border: #D3D0C8;
+  --text: #1D2327;
+  --text-secondary: #3E484F;
+  --text-muted: #5E6870;
+  --banner-top: #1F6F70;
+  --banner-mid: #1A5A5C;
+  --banner-bottom: #173F44;
+  --on-banner: #F7F8F7;
+  --on-banner-muted: #D3EDEA;
+  --accent: #E2506F;
+  --accent-text: #C92C59;
+  --teal: #2B989A;
+  --selected-top: #278486;
+  --selected-bottom: #237A7C;
+  --slot-empty: #8FB5B6;
+  --primary-top: #F4F8F5;
+  --primary-mid: #EDF3EF;
+  --primary-end: #F6E3E8;
+  --on-primary: #1D2327;
+  --glass-bar: rgba(243, 243, 241, 0.72);
+  --glass-card: rgba(255, 255, 255, 0.72);
+  --glass-fill: rgba(255, 255, 255, 0.10);
+  --overlay: rgba(20, 25, 28, 0.30);
+  --focus: #C92C59;
+
+  --shadow-primary-value: inset 0 1px 0 #ffffff, inset -12px -10px 20px -12px rgba(226, 80, 111, 0.3), 0 10px 26px rgba(0, 0, 0, 0.35), 6px 8px 24px -8px rgba(226, 80, 111, 0.22);
+  --shadow-card-value: 0 1px 3px rgba(20, 30, 35, 0.08), 0 10px 28px rgba(20, 30, 35, 0.10);
+  --shadow-popover-value: 0 1px 2px rgba(20, 30, 35, 0.05), 0 4px 12px rgba(20, 30, 35, 0.05);
+  --shadow-sheet-value: 0 1px 3px rgba(20, 30, 35, 0.08), 0 10px 28px rgba(20, 30, 35, 0.12);
+
+  color-scheme: light;
+}
+
+/* ---------- Wyłączenie domyślnej palety Tailwinda: zostają tylko kolory z tokenów ---------- */
+@theme {
+  --color-*: initial;
+}
+
+/* ---------- Tokeny jako klasy Tailwinda (bg-bg, text-text-muted, border-hairline, rounded-pill…) ---------- */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface-card: var(--surface-card);
+  --color-surface-field: var(--surface-field);
+  --color-field-border: var(--field-border);
+  --color-hairline: var(--hairline);
+  --color-group-border: var(--group-border);
+  --color-text: var(--text);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-banner-top: var(--banner-top);
+  --color-banner-mid: var(--banner-mid);
+  --color-banner-bottom: var(--banner-bottom);
+  --color-on-banner: var(--on-banner);
+  --color-on-banner-muted: var(--on-banner-muted);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-teal: var(--teal);
+  --color-selected-top: var(--selected-top);
+  --color-selected-bottom: var(--selected-bottom);
+  --color-slot-empty: var(--slot-empty);
+  --color-on-primary: var(--on-primary);
+  --color-glass-bar: var(--glass-bar);
+  --color-glass-card: var(--glass-card);
+  --color-glass-fill: var(--glass-fill);
+  --color-overlay: var(--overlay);
+  --color-focus: var(--focus);
+
+  /* Fonty: zmienne ustawia next/font w layout.tsx (patrz docs/design-system.md) */
+  --font-display: var(--font-onest), system-ui, sans-serif;
+  --font-sans: var(--font-instrument-sans), system-ui, sans-serif;
+  --font-clock: var(--font-soniano), sans-serif;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+
+  --shadow-primary: var(--shadow-primary-value);
+  --shadow-glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --shadow-card: var(--shadow-card-value);
+  --shadow-popover: var(--shadow-popover-value);
+  --shadow-sheet: var(--shadow-sheet-value);
+
+  --blur-bar: 14px;
+  --blur-sheet: 18px;
+  --blur-glass-btn: 12px;
+
+  --spacing-block-top: 26px;
+  --spacing-block-bottom: 28px;
+  --spacing-banner-pad-top: 82px;
+  --spacing-touch-min: 44px;
+  --spacing-field-h: 52px;
+  --spacing-button-h: 54px;
+  --spacing-topbar-h: 60px;
+  --spacing-ball-zone: 108px;
+}
+
+/* ---------- Style tekstu z design systemu: jedna klasa = font + rozmiar + interlinia + grubość ---------- */
+@utility type-clock-xl { font-family: var(--font-clock); font-size: 80px; line-height: 1; font-weight: 400; letter-spacing: 0.4px; }
+@utility type-clock-lg { font-family: var(--font-clock); font-size: 64px; line-height: 1; font-weight: 400; letter-spacing: 0.4px; }
+@utility type-counter  { font-family: var(--font-clock); font-size: 24px; line-height: 1; font-weight: 400; letter-spacing: 0.4px; }
+@utility type-title    { font-family: var(--font-display); font-size: 28px; line-height: 1.15; font-weight: 500; }
+@utility type-state    { font-family: var(--font-display); font-size: 24px; line-height: 1.2; font-weight: 500; }
+@utility type-logo     { font-family: var(--font-display); font-size: 20px; line-height: 1; font-weight: 700; }
+@utility type-section  { font-family: var(--font-sans); font-size: 22px; line-height: 1.2; font-weight: 600; }
+@utility type-price    { font-family: var(--font-sans); font-size: 28px; line-height: 1.1; font-weight: 600; font-variant-numeric: tabular-nums; }
+@utility type-value    { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 600; }
+@utility type-body     { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 400; }
+@utility type-body-sm  { font-family: var(--font-sans); font-size: 15px; line-height: 1.45; font-weight: 400; }
+@utility type-secondary { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; }
+@utility type-label    { font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 500; }
+@utility type-helper   { font-family: var(--font-sans); font-size: 13px; line-height: 1.45; font-weight: 400; }
+@utility type-button   { font-family: var(--font-sans); font-size: 17px; line-height: 1; font-weight: 700; }
+@utility type-button-sm { font-family: var(--font-sans); font-size: 16px; line-height: 1; font-weight: 600; }
+
+/* ---------- Gradienty (tylko te trzy; formularze są płaskie) ---------- */
+@utility bg-banner   { background: linear-gradient(180deg, var(--banner-top) 0%, var(--banner-mid) 45%, var(--banner-bottom) 100%); }
+@utility bg-primary  { background: linear-gradient(155deg, var(--primary-top) 0%, var(--primary-mid) 50%, var(--primary-end) 100%); }
+@utility bg-selected { background: linear-gradient(180deg, var(--selected-top), var(--selected-bottom)); }
+
+/* ---------- Podstawy ---------- */
+@layer base {
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--text-muted);
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

@@ -1,0 +1,319 @@
+# TeamUp – ekrany
+
+Źródło: arkusz „TeamUp – lista ekranów MVP” (stan 16.12.2026) i kanwa „TeamUp – Ekrany” (hi-fi).
+Każdy ekran ma kod (SG, DG, MG, LG). Szukaj po kodzie albo po WO.
+
+- **MVP** = priorytet wysoki. Ekrany z priorytetem średnim są zaprojektowane, ale w MVP ich nie implementujemy.
+- **Hi-fi**: plik HTML w `docs/ekrany/` (motyw ciemny, szerokość 390 px). To wzorzec wyglądu,
+  nie kod do skopiowania: style są wpisane na sztywno, więc przy implementacji zamieniaj
+  wartości na tokeny i komponenty z `docs/design-system.md` (tabela „hex → token” na końcu tamtego pliku).
+  Teksty w plikach (np. „Hala Wisła”, „Rayan organizuje”) to dane przykładowe.
+- **Status**: Hi-fi (gotowy projekt), Zweryfikowane (ustalone bez hi-fi – projektuj według design systemu),
+  Do weryfikacji (zawartość ustalona, wygląd do zaprojektowania przy implementacji).
+- Błędy walidacji, stany ładowania i puste pola to warianty komponentów, nie osobne ekrany.
+
+## Spis
+
+| Kod | Ekran | Wariant | MVP | Status | Hi-fi |
+|---|---|---|---|---|---|
+| SG-01 | Strona Gry | osoba niezapisana, są wolne miejsca | tak | Hi-fi | strona-gry_01_bazowy.html |
+| SG-02 | Strona Gry | Gra pełna | tak | Hi-fi | strona-gry_02_pelna.html |
+| SG-03 | Strona Gry | Zapis: imię, e-mail, sposób płatności | tak | Hi-fi | strona-gry_03_zapis-dane.html |
+| SG-04 | Strona Gry | Zapis: kod z e-maila | tak | Hi-fi | strona-gry_04_zapis-kod.html |
+| SG-05 | Strona Gry | Zapis wygasł | tak | Hi-fi | strona-gry_05_zapis-wygasl.html |
+| SG-06 | Strona Gry | na Liście Gry, BLIK: Do zapłaty | tak | Hi-fi | strona-gry_06_blik-do-zaplaty.html |
+| SG-07 | Strona Gry | na Liście Gry, BLIK: Czeka na potwierdzenie | tak | Hi-fi | strona-gry_07_blik-czeka.html |
+| SG-08 | Strona Gry | na Liście Gry, BLIK: Niepotwierdzona | tak | Hi-fi | strona-gry_08_blik-niepotwierdzona.html |
+| SG-09 | Strona Gry | na Liście Gry, BLIK: Potwierdzona | tak | Hi-fi | strona-gry_09_blik-potwierdzona.html |
+| SG-10 | Strona Gry | na Liście Gry, gotówka | tak | Hi-fi | strona-gry_10_gotowka.html |
+| SG-11 | Strona Gry | na Liście rezerwowej | tak | Hi-fi | strona-gry_11_rezerwa.html |
+| SG-12 | Strona Gry | wypisany | tak | Hi-fi | strona-gry_12_wypisany.html |
+| SG-13 | Strona Gry | usunięty przez Organizatora | tak | Hi-fi | strona-gry_13_usuniety.html |
+| SG-14 | Strona Gry | Gra odwołana | tak | Hi-fi | strona-gry_14_odwolana.html |
+| SG-15 | Strona Gry | Gra rozpoczęta lub zakończona (osoba niezapisana) | tak | Hi-fi | strona-gry_15_zakonczona.html |
+| SG-16 | Strona Gry | w przeglądarce Messengera / Facebooka | tak | Zweryfikowane | – |
+| DG-01 | Dodaj Grę | krok 1: gdzie, kiedy i dla kogo | tak | Hi-fi | dodaj-gre_01_krok1.html |
+| DG-02 | Dodaj Grę | krok 2: miejsca i koszty | tak | Hi-fi | dodaj-gre_02_krok2.html |
+| DG-03 | Dodaj Grę | krok 3: płatność poza serwisem | tak | Hi-fi | dodaj-gre_03_krok3-poza-serwisem.html |
+| DG-04 | Dodaj Grę | krok 3: płatność online | nie | Hi-fi | dodaj-gre_04_krok3-online.html |
+| DG-05 | Dodaj Grę | krok 3 online: brak Konta / Rachunku do Wypłat | nie | Hi-fi | dodaj-gre_05_…bez-konta, _06_…brak-rachunku, _07_…stripe |
+| DG-06 | Dodaj Grę | krok 3 online: Rachunek w weryfikacji | nie | Hi-fi | dodaj-gre_08_krok3-online-weryfikacja.html |
+| DG-07 | Dodaj Grę | krok 4: informacje dodatkowe | tak | Hi-fi | dodaj-gre_09_krok4.html |
+| DG-08 | Dodaj Grę | krok 5: podsumowanie | tak | Hi-fi | dodaj-gre_10_krok5-podsumowanie.html |
+| DG-09 | Dodaj Grę | krok 5: założenie Konta przy Utwórz Grę | tak | Hi-fi | dodaj-gre_11_krok5-bez-konta.html, dodaj-gre_12_krok5-kod.html |
+| DG-10 | Dodaj Grę | Gra utworzona: link i treść posta | tak | Hi-fi | dodaj-gre_13_gra-utworzona.html |
+| DG-11 | Dodaj Grę | blokada tworzenia Gier | tak | Zweryfikowane | – |
+| DG-12 | Dodaj Grę | okno: porzucenie formularza | tak | Zweryfikowane | – |
+| MG-01 | Moje Gry | Gram: nadchodzące i minione | tak | Do weryfikacji | – |
+| MG-02 | Moje Gry | Gram: brak Gier | tak | Do weryfikacji | – |
+| MG-03 | Moje Gry | Organizuję: widok Gier | tak | Do weryfikacji | – |
+| MG-04 | Moje Gry | Organizuję: brak Gier | tak | Do weryfikacji | – |
+| MG-05 | Moje Gry | Organizuję: widok Serii Gier | tak | Do weryfikacji | – |
+| MG-06 | Moje Gry | Seria Gier: szczegóły | tak | Do weryfikacji | – |
+| MG-07 | Moje Gry | okno: wyłączenie Serii Gier | tak | Do weryfikacji | – |
+| MG-08 | Moje Gry | niezalogowany | tak | Do weryfikacji | – |
+| LG-01 | Logowanie | podanie e-maila | tak | Do weryfikacji | – |
+| LG-02 | Logowanie | kod z e-maila | tak | Do weryfikacji | – |
+| LG-03 | Logowanie | e-mail bez Konta: założenie Konta | tak | Do weryfikacji | – |
+
+---
+
+## Strona Gry
+
+### SG-01 Wariant bazowy: osoba niezapisana, są wolne miejsca
+**Kto:** osoba z linkiem albo z Katalogu Gier (zalogowana lub nie). **WO:** WO-05-4, WO-05-5, WO-05-6, WO-01-3, WO-01-4, WO-01-11, WO-01-12, WO-12-2, WO-30-1, WO-30-2.
+
+**Widzi:** termin (data, godzina rozpoczęcia i zakończenia), Obiekt sportowy, poziom, Rodzaj składu, Cenę (przy minimum Graczy z informacją, że może spaść; Cenę dla posiadaczy karty Multisport, jeśli ustawiona), Okres zwrotu, dopuszczone sposoby płatności, Informacje dodatkowe (jeśli są), kto organizuje, liczbę zapisanych i limit miejsc (z miejscem Organizatora, gdy gra), minimum Graczy (jeśli ustawione). Bez imion Graczy i bez danych do przelewu.
+**Robi:** Zapisz się, Zgłoś Grę (wymaga zalogowania), wyjście ze Strony Gry.
+
+**Uwagi:**
+- Poza MVP: rozbicie Ceny na Składkę i prowizję (płatność online, WO-01-5). Bez podglądu Konta Organizatora (decyzja 166).
+- Zablokowane Konto: zapis niemożliwy, przy próbie informacja o blokadzie (WO-34-4) – stan przycisku.
+- Wyjście: z serwisu – powrót do poprzedniego ekranu; z linku – strona główna TeamUp.
+- Godzina zakończenia pod zegarem jako „do 21:00”; karta Multisport, sposoby płatności i Okres zwrotu w jednej ramce (PriceBlock).
+
+### SG-02 Gra pełna
+**Kto:** jak SG-01. **WO:** WO-16-8, WO-16-9, WO-25-1, WO-25-2.
+
+Jak SG-01, ale **widzi** liczbę osób na Liście rezerwowej zamiast wolnych miejsc; przed zapisem Okres zwrotu i informację o automatycznym awansie. **Robi:** Zapisz się na Listę rezerwową zamiast Zapisz się.
+
+**Uwagi:** „Powiadom mnie” (HU-25, dzwonek na piłce) ma priorytet średni – w MVP pomijamy. W MVP (płatność poza serwisem) rezerwowy nie płaci, więc informacja o prowizji z WO-16-8 odpada.
+
+### SG-03 Zapis: imię, e-mail i sposób płatności
+**Kto:** osoba niezalogowana. **WO:** WO-15-2, WO-15-6, WO-15-7, WO-15-8.
+
+**Widzi:** pola Imię i E-mail, wybór BLIK albo gotówka (tylko gdy Organizator dopuścił gotówkę), „Mam kartę Multisport” (tylko gdy Gra ma Cenę dla posiadaczy karty), informację o przetwarzaniu danych (RODO). **Robi:** wpisuje dane, wybiera sposób płatności, Dalej albo Wstecz.
+
+**Uwagi:** zalogowany Gracz pomija imię i e-mail (WO-15-1), ale nadal wybiera sposób płatności i kartę – ten sam arkusz z samymi wyborami. Osoba z Kontem, ale niezalogowana, zapisuje się tak samo; kod z e-maila potwierdza adres (decyzja 165).
+
+### SG-04 Zapis: potwierdzenie kodem z e-maila (2 min)
+**Kto:** osoba niezalogowana. **WO:** WO-15-2, WO-15-3, WO-15-5, WO-26-4, WO-04-5.
+
+**Widzi:** informację, że jest zapisany i miejsce jest trzymane, licznik 2 minut i co się stanie po jego upływie, pole na kod, Listę Gry z samymi liczbami (siebie jako „1 osoba w trakcie zapisu”). **Robi:** wpisuje kod, Potwierdź, Wyślij kod ponownie, Zmień e-mail.
+
+**Uwagi:** ten sam ekran przy zapisie na Listę rezerwową (WO-16-2, WO-16-3) – inny komunikat. Po upływie czasu → SG-05. Gdy Organizator odwoła Grę w trakcie: kod można dokończyć, ale zapis nie jest możliwy (WO-04-5).
+
+### SG-05 Zapis wygasł
+**Kto:** osoba niezalogowana. **WO:** WO-15-5, WO-16-5.
+
+Jak SG-01 albo SG-02 (zależnie od wolnych miejsc), ale **widzi** informację, że czas minął i miejsce zostało zwolnione. **Robi:** Zapisz się ponownie.
+
+### SG-06 Na Liście Gry, BLIK: Do zapłaty (wariant bazowy zapisanego Gracza)
+**Kto:** Gracz. **WO:** WO-26-1, WO-12-1, WO-12-3, WO-12-7, WO-19-1, WO-01-11, WO-30-1.
+
+Jak SG-01, ale **widzi** imiona Graczy z Listy Gry (Organizator, gdy gra, bez statusu Wpłaty) z uproszczonym statusem Wpłaty innych („Do zapłaty” albo „Potwierdzona”); swój pełny status Wpłaty; kwotę i dane do przelewu (numer do BLIK-a). **Robi:** BLIK wysłany; zmiana sposobu płatności na gotówkę (gdy dopuszczona, do rozpoczęcia Gry); Wypisz się zamiast Zapisz się; Zgłoś Gracza obok Zgłoś Grę.
+
+**Uwagi:**
+- Inni Gracze widzą tylko „Do zapłaty” albo „Potwierdzona”; „Czeka na potwierdzenie”, „Niepotwierdzona” i gotówka są dla nich „Do zapłaty”.
+- Wypisz się: przed potwierdzeniem pokazać skutki (Okres zwrotu) – AD-03.
+- Bez Terminu wpłaty (decyzja 151): Gracz płaci do rozpoczęcia Gry albo na miejscu.
+- W interfejsie przycisk „BLIK wysłany” (w dokumentacji „Wysłałem”).
+
+### SG-07 Na Liście Gry, BLIK: Czeka na potwierdzenie
+**Kto:** Gracz. **WO:** WO-12-4, WO-12-8.
+
+Jak SG-06, ale status „Czeka na potwierdzenie”. **Robi:** Cofnij „BLIK wysłany”; bez zmiany sposobu płatności.
+
+### SG-08 Na Liście Gry, BLIK: Niepotwierdzona
+**Kto:** Gracz. **WO:** WO-12-5, WO-12-8.
+
+Jak SG-06, ale status „Niepotwierdzona” z informacją, że Organizator nie otrzymał przelewu. **Robi:** ponownie BLIK wysłany; bez zmiany sposobu płatności.
+
+**Uwagi:** Gracz dostaje też e-mail o niepotwierdzonej Wpłacie (WO-11-2).
+
+### SG-09 Na Liście Gry, BLIK: Potwierdzona
+**Kto:** Gracz. **WO:** WO-11-1, WO-12-8.
+
+Jak SG-06, ale status „Potwierdzona”; bez „BLIK wysłany” i bez zmiany sposobu płatności.
+
+### SG-10 Na Liście Gry, gotówka
+**Kto:** Gracz. **WO:** WO-12-6, WO-12-7.
+
+Jak SG-06, ale **widzi** sposób płatności „gotówka” i informację, że rozliczy się z Organizatorem na miejscu; status zostaje „Do zapłaty” do końca Gry; bez danych do przelewu. **Robi:** bez „BLIK wysłany”; zmiana na BLIK (na tych samych warunkach co w SG-06) – wtedy pojawiają się dane do przelewu.
+
+### SG-11 Na Liście rezerwowej
+**Kto:** Gracz. **WO:** WO-26-2, WO-16-9, WO-12-2, WO-20-1, WO-20-2.
+
+Jak SG-01, ale **widzi** imiona Graczy z Listy rezerwowej i ich kolejność, swoje miejsce w kolejce; z Listy Gry tylko liczbę zapisanych; bez statusu Wpłaty i danych do przelewu. **Robi:** Wypisz się z Listy rezerwowej; Zgłoś Gracza obok Zgłoś Grę.
+
+**Uwagi:** wypisanie z rezerwy zawsze bez kosztów (WO-20-3, decyzja 18) – prostszy komunikat. Po awansie Gracz przechodzi do SG-06 i dostaje e-mail (HU-21).
+
+### SG-12 Wypisany
+**Kto:** Gracz. **WO:** WO-26-5, WO-19-5, WO-27-7.
+
+Jak SG-01 albo SG-02, ale **widzi** informację, że się wypisał; status swojej Wpłaty, jeśli była potwierdzona („Do zwrotu” po wypisaniu w Okresie zwrotu, inaczej „Potwierdzona”). **Robi:** może zapisać się ponownie.
+
+**Uwagi:** przy płatności poza serwisem „Do zwrotu” jest statusem końcowym („Zwrócona” tylko online). Otwarte: co z Wpłatą przy ponownym zapisie (decyzja 89 – ustalić przed płatnością online).
+
+### SG-13 Usunięty przez Organizatora
+**Kto:** Gracz. **WO:** WO-06-7, WO-06-4, WO-26-5, WO-27-6.
+
+Jak SG-01 albo SG-02, ale **widzi** informację, że Organizator usunął go z tej Gry, z powodem (jeśli podany); status Wpłaty „Do zwrotu”, jeśli była potwierdzona. **Robi:** bez Zapisz się i bez zapisu na Listę rezerwową.
+
+**Uwagi:** powód usunięcia widać na Stronie Gry i w e-mailu (WO-22-2).
+
+### SG-14 Gra odwołana
+**Kto:** każdy z linkiem. **WO:** WO-04-6, WO-04-3, WO-04-11, WO-27-5.
+
+Jak SG-01, ale **widzi** informację, że Gra została odwołana, z powodem (jeśli podany); zapisany Gracz – swój status Wpłaty („Do zwrotu” przy potwierdzonym BLIK-u, „Do zapłaty” przy gotówce). **Robi:** bez zapisu, wypisania i udostępniania.
+
+### SG-15 Gra rozpoczęta lub zakończona (osoba niezapisana)
+**Kto:** osoba niezapisana z linkiem. **WO:** brak (propozycja).
+
+Jak SG-01, ale **widzi** tylko informacje o Grze, Organizatora i oznaczenie „rozpoczęta” albo „zakończona” (decyzja 155); bez Ceny, liczby zapisanych i Informacji dodatkowych. **Robi:** bez zapisu.
+
+**Uwagi:** zapisany Gracz po rozpoczęciu widzi swój wariant (SG-06…SG-11) z oznaczeniem „rozpoczęta”/„zakończona”, bez Wypisz się; przy BLIK-u może nadal zaznaczyć „BLIK wysłany” (WO-11-5). „Zakończona” nie przesądza, że Gra się odbyła (decyzja 155).
+
+### SG-16 Otwarta w przeglądarce Messengera / Facebooka
+**Kto:** każdy z linkiem. **WO:** WO-05-7.
+
+Jak odpowiedni wariant w zwykłej przeglądarce, ale bez logowania przez Google (Google blokuje przeglądarki wbudowane). **Robi:** zapis i logowanie kodem z e-maila.
+
+**Uwagi:** przeglądarka Messengera nie dzieli sesji ze zwykłą – Gracz może musieć wpisać kod drugi raz.
+
+---
+
+## Dodaj Grę
+
+Kroki 1–5 są dostępne bez Konta; Konto powstaje dopiero przy Utwórz Grę. Bez zapisywania szkicu w MVP.
+
+### DG-01 Krok 1: Gdzie, kiedy i dla kogo
+**Kto:** Organizator (także bez Konta). **WO:** WO-01-1, WO-01-2, WO-01-6, WO-03-1, WO-03-2, WO-03-7, WO-03-9, HU-01 (decyzje 33, 141, 145, 155).
+
+**Widzi:** pasek postępu (krok 1 z 5); Obiekt sportowy (wyszukiwanie w bazie albo własny adres), datę, godzinę rozpoczęcia i zakończenia, poziom (nazwa opisowa, np. Średniozaawansowany, a pod nią mniejszą czcionką oznaczenie z grup na Facebooku, np. B), Rodzaj składu (mieszany, damski, męski); przycisk Seria Gier, który rozwija panel: częstotliwość (co tydzień, co ile dni albo wybrane dni tygodnia), wyprzedzenie (domyślnie 1 tydzień), dzień zakończenia (opcjonalnie), e-mail o każdej nowej Grze (domyślnie wyłączony); widoczność publiczna (domyślnie) albo prywatna. **Robi:** wypełnia pola, ustawia Serię Gier, Dalej.
+
+**Uwagi:**
+- W panelu Serii napisać, że ustawień aktywnej Serii nie da się zmienić (decyzja 128).
+- Do ustalenia: lista poziomów i ich odpowiedniki z Facebooka.
+- Widoczność ma priorytet średni (bez Katalogu Gier nie ma znaczenia) – w MVP pomijamy.
+- Przy darmowym geokodowaniu bez podpowiadania adresu w trakcie pisania (zasady OpenStreetMap).
+
+### DG-02 Krok 2: Miejsca i koszty
+**Kto:** Organizator (także bez Konta). **WO:** WO-01-3, WO-01-4, WO-01-11, WO-01-12, HU-01 (decyzje 152, 161).
+
+**Widzi:** koszt wynajmu obiektu, limit miejsc, przełącznik „Też gram” (Organizator zajmuje jedno miejsce bez Wpłaty i dzieli koszt), minimum Graczy (opcjonalnie), Cenę dla posiadaczy karty Multisport (opcjonalnie); zawsze podgląd Ceny dla Gracza liczony na bieżąco (z minimum: Cena od minimum i informacja, że może spaść). **Robi:** wpisuje kwoty i liczby, Wstecz, Dalej.
+
+**Uwagi:** informacja o prowizji operatora płatności dotyczy tylko płatności online – w MVP pomijamy. Gra na ustawienia (Pozycje) – druga iteracja (decyzja 159).
+
+### DG-03 Krok 3: Płatność i zasady – poza serwisem
+**Kto:** Organizator (także bez Konta). **WO:** WO-01-10, WO-01-7.
+
+**Widzi:** u góry przełącznik trybu płatności (poza serwisem / online); dane do przelewu (numer do BLIK-a), przełącznik „Dopuszczam gotówkę na miejscu”, Okres zwrotu (24 h, 12 h, 6 h, 3 h przed Grą albo do rozpoczęcia; domyślnie 3 h). **Robi:** wypełnia pola, Wstecz, Dalej.
+
+**Uwagi:** w MVP tylko płatność poza serwisem – przełącznik trybu ukryty albo z nieaktywnym „online”. Bez Terminu wpłaty (decyzja 151).
+
+### DG-04 Krok 3: Płatność online (poza MVP)
+**WO:** WO-09-1, WO-10-4. Płatność online jako sugerowana; zamiast danych do przelewu i gotówki – warunki Wypłaty (24 h po rozpoczęciu Gry, najpóźniej 48 h). Rachunek do Wypłat podłącza się w formularzu Stripe osadzonym w TeamUp (kolejność: Konto → Rachunek do Wypłat → płatność online).
+
+### DG-05 Krok 3 online: brak Konta albo Rachunku do Wypłat (poza MVP)
+**WO:** WO-01-8, WO-01-9, WO-10-1, WO-10-2. Informacja, że płatność online wymaga Konta i Rachunku do Wypłat; bez Konta najpierw imię, e-mail i kod (komponent jak w DG-09), potem formularz Stripe w panelu.
+
+### DG-06 Krok 3 online: Rachunek w trakcie weryfikacji (poza MVP)
+**WO:** WO-10-3. Płatność online nieaktywna do końca weryfikacji; Organizator tworzy tę Grę z płatnością poza serwisem.
+
+### DG-07 Krok 4: Informacje dodatkowe
+**Kto:** Organizator (także bez Konta). **WO:** HU-01, HU-02 (decyzja 28).
+
+**Widzi:** pola dojazd, parking, wejście na obiekt, sektor boiska, opis (wszystkie opcjonalne); informację, że tylko te dane można zmienić po utworzeniu Gry. **Robi:** wypełnia pola albo Pomiń, Wstecz, Dalej.
+
+### DG-08 Krok 5: Podsumowanie
+**Kto:** Organizator (także bez Konta). **WO:** WO-01-5 (decyzja 49).
+
+**Widzi:** podgląd Strony Gry tak, jak zobaczą ją Gracze, z pełną Ceną (z Ceną dla posiadaczy karty Multisport, jeśli ustawiona); ostrzeżenie, że danych obowiązkowych nie da się zmienić po utworzeniu. **Robi:** Edytuj przy każdej sekcji (powrót do kroku), Utwórz Grę.
+
+### DG-09 Krok 5: założenie Konta przy Utwórz Grę
+**Kto:** osoba bez Konta. **WO:** WO-01-8.
+
+Jak DG-08, ale po Utwórz Grę **widzi** pola imię i e-mail, potem pole na kod z e-maila (jak przy zapisie Gracza); dane Gry zostają zachowane. **Robi:** zakłada Konto albo loguje się; Gra powstaje po potwierdzeniu kodu.
+
+### DG-10 Gra utworzona: link i treść posta
+**Kto:** Organizator. **WO:** WO-05-1, WO-01-1, WO-01-12.
+
+**Widzi:** potwierdzenie utworzenia Gry, link do Gry, gotową treść posta (poziom, termin, Obiekt sportowy, Cena, wolne miejsca, link; Cena z kartą Multisport, jeśli ustawiona). **Robi:** Kopiuj link, Kopiuj treść posta, przejście do Strony Gry.
+
+**Uwagi:** jeden z trzech momentów „wow” – tu wolno więcej (design-system.md, Charakter).
+
+### DG-11 Blokada tworzenia Gier
+**Kto:** Organizator z blokadą. **WO:** WO-34-4, WO-34-3.
+
+Zamiast kroku 1 informacja o blokadzie (do kiedy, jeśli czasowa) i adres e-mail do odwołania. **Robi:** wychodzi.
+
+### DG-12 Okno: porzucenie formularza
+**Kto:** Organizator (także bez Konta). **WO:** brak (propozycja).
+
+Okno nad bieżącym krokiem z ostrzeżeniem, że wpisane dane przepadną. **Robi:** Zostań albo Wyjdź.
+
+---
+
+## Moje Gry
+
+### MG-01 Gram: nadchodzące i minione
+**Kto:** Gracz. **WO:** WO-27-1 … WO-27-9.
+
+**Widzi:** u góry przełącznik Gram / Organizuję (komponent Segmented); liczbę Gier, w których wziął udział; nadchodzące Gry: termin, Obiekt sportowy, Lista Gry albo Lista rezerwowa (z miejscem w kolejce), status Wpłaty i sposób płatności; pod nimi minione Gry: termin, Obiekt sportowy, kwota ostatecznie zapłacona, imiona Graczy z Listy Gry; oznaczenia Gier odwołanych, wypisanych, usuniętych i bez awansu. **Robi:** przełącza na Organizuję, wchodzi w Grę.
+
+**Uwagi:** oznaczenia Gier to warianty karty Gry, nie osobne ekrany.
+
+### MG-02 Gram: brak Gier
+**Kto:** Gracz bez żadnego Zapisu. **WO:** brak (propozycja).
+
+Zamiast listy informacja, że nie ma jeszcze Gier i że do Gry dołącza się z linku od Organizatora. **Robi:** przełącza na Organizuję.
+
+### MG-03 Organizuję: widok Gier
+**Kto:** Organizator. **WO:** WO-28-1, WO-28-2, WO-28-3.
+
+**Widzi:** przełącznik Gram / Organizuję (aktywne Organizuję); przełącznik widoków Gry / Serie Gier; przycisk Dodaj Grę; nadchodzące Gry, a pod nimi historię wszystkich Gier od najnowszej: termin, Obiekt sportowy, liczba zapisanych i limit miejsc, oznaczenie: zaplanowana, rozpoczęta, zakończona albo odwołana (decyzja 155). **Robi:** wchodzi w Grę (panel Gry Organizatora), Dodaj Grę, przełącza na Serie Gier albo Gram.
+
+**Uwagi:** dwa poziomy przełączników – sprawdzić, czy nie mylą.
+
+### MG-04 Organizuję: brak Gier
+**Kto:** osoba, która nie prowadzi żadnej Gry. **WO:** WO-28-8.
+
+Zamiast listy informacja, że nie prowadzi jeszcze żadnej Gry, i wyraźny przycisk Dodaj Grę.
+
+### MG-05 Organizuję: widok Serii Gier
+**Kto:** Organizator. **WO:** WO-28-5, WO-28-7, WO-03-6.
+
+Zamiast Gier lista Serii: częstotliwość, Obiekt sportowy, data następnej Gry, oznaczenie aktywna albo wyłączona; przy aktywnej Serii przycisk Wyłącz (otwiera MG-07). **Robi:** wchodzi w szczegóły Serii, wyłącza Serię, przełącza na Gry.
+
+### MG-06 Seria Gier: szczegóły
+**Kto:** Organizator. **WO:** WO-28-6, WO-28-7, WO-03-5, WO-03-8.
+
+**Widzi:** ustawienia Serii (częstotliwość, wyprzedzenie, dzień zakończenia, e-maile o nowych Grach) z informacją, że nie da się ich zmienić; listę Gier z Serii z terminem i liczbą zapisanych; Wyłącz Serię (przy aktywnej). **Robi:** wchodzi w Grę z Serii, wyłącza Serię, wraca.
+
+**Uwagi:** wyłączona Seria – bez przycisku Wyłącz, z informacją, że nową Serię można włączyć z dowolnej Gry (decyzja 128).
+
+### MG-07 Okno: wyłączenie Serii Gier
+**Kto:** Organizator. **WO:** WO-03-5.
+
+Okno: „Czy na pewno chcesz wyłączyć Serię?”, informacja, że nie da się tego cofnąć, utworzone Gry zostają i nie są odwoływane, a kolejne nie powstaną. **Robi:** Wyłącz Serię albo Anuluj.
+
+**Uwagi:** zasada gestów – suwak dla działań odwracalnych, ale wymagających uwagi (potwierdzenie Wpłaty, decyzja 117); okno z informacją o braku cofnięcia dla nieodwracalnych. Ten sam wzorzec okna: odwołanie Gry (HU-04), usunięcie Gracza (HU-06).
+
+### MG-08 Moje Gry: niezalogowany
+**Kto:** osoba niezalogowana. **WO:** decyzja 7.
+
+Informacja, że Moje Gry są dostępne po zalogowaniu, i przycisk Zaloguj się.
+
+---
+
+## Logowanie
+
+Wejścia: Moje Gry, Zgłoszenie, krok 3 online w Dodaj Grę. Hasło to druga iteracja (decyzja 7) – w MVP zawsze kod.
+
+### LG-01 Podanie e-maila
+**Kto:** osoba niezalogowana. **WO:** decyzja 7.
+
+Pole E-mail, Wyślij kod, Zaloguj przez Google (tylko w zwykłej przeglądarce; w przeglądarce Messengera przycisk ukryty).
+
+### LG-02 Kod z e-maila
+**Kto:** osoba niezalogowana. **WO:** decyzja 7.
+
+Informacja, na jaki adres wysłano kod, pole na 6-cyfrowy kod, Wyślij kod ponownie, Zmień e-mail. Po zalogowaniu powrót tam, skąd przyszedł. Błędny albo wygasły kod to stan pola.
+
+### LG-03 E-mail bez Konta: założenie Konta
+**Kto:** osoba bez Konta. **WO:** decyzje 3, 7.
+
+Po poprawnym kodzie pole Imię (jedyne brakujące dane Konta); Konto powstaje i osoba wraca tam, skąd przyszła.
+
+**Uwagi:** ekran po podaniu e-maila jest zawsze taki sam („Wysłaliśmy kod”), żeby nie zdradzać, czy adres ma Konto; o imię pytamy dopiero po kodzie.

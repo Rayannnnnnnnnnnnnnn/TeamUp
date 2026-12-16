@@ -9,7 +9,7 @@ Jeden autor, budżet zerowy (darmowe plany usług), Polska, interfejs po polsku,
 - Wymagania: docs/TeamUp-dokumentacja-wymagan.md. Szukaj po kodach zamiast czytać całość:
   HU-xx (historia użytkownika), WO-xx-y (warunek odbioru), „decyzja N”, AD-0x (diagram aktywności),
   K1–K5 / Z1–Z6 / R1–R17 (architektura, rozdz. 4). Encje, atrybuty i tabele stanów: Słownik.
-- Ekrany (zawartość, warianty, WO, status): docs/ekrany.md, zrzuty w docs/ekrany/.
+- Ekrany: docs/ekrany.md (kody SG/DG/MG/LG, zakres MVP), wzorce hi-fi HTML w docs/ekrany/ (motyw ciemny).
 - Wygląd: docs/design-system.md + tokeny w src/app/globals.css (@theme).
 - Model danych: supabase/migrations/ (źródło prawdy), typy w src/lib/database.types.ts.
 
