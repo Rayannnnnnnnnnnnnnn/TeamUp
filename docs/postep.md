@@ -8,6 +8,7 @@ Sprint 0 – w połowie.
 - E: CLAUDE.md, .claude/settings.json (blokada .env).
 - F: tokeny w globals.css, design-system.md, ekrany.md, hi-fi w docs/ekrany/, grafiki piłki.
 - G1: fonty w layout.tsx, motyw ciemny, strona /dev/tokeny.
+- „strona główna / na Vercelu (fonty i kolory z design systemu)
 
 ## Następne
 1. G2: komponenty bazowe w src/components/ui (shadcn/ui dla interaktywnych, tokeny TeamUp).
