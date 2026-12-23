@@ -1,6 +1,7 @@
 # TeamUp – model danych MVP
 
-Zatwierdzony 23.12.2026. Uzasadnienia: `docs/decyzje.md` (167–173). Po utworzeniu migracji
+Zatwierdzony 23.12.2026. Uzasadnienia: decyzje 167–173
+w dzienniku decyzji (`docs/TeamUp-dokumentacja-wymagan.md`, rozdz. 6). Po utworzeniu migracji
 źródłem prawdy jest `supabase/migrations`, a ten plik opisuje, co i dlaczego tam jest.
 
 ## Diagram ERD

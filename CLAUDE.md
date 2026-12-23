@@ -11,20 +11,25 @@ Jeden autor, budżet zerowy (darmowe plany usług), Polska, interfejs po polsku,
   K1–K5 / Z1–Z6 / R1–R17 (architektura, rozdz. 4). Encje, atrybuty i tabele stanów: Słownik.
 - Ekrany: docs/ekrany.md (kody SG/DG/MG/LG, zakres MVP), wzorce hi-fi HTML w docs/ekrany/ (motyw ciemny).
 - Wygląd: docs/design-system.md + tokeny w src/app/globals.css (@theme).
-- Model danych: supabase/migrations/ (źródło prawdy), typy w src/lib/database.types.ts.
+- Decyzje: dziennik w rozdz. 6 wymagań. Decyzje od 167 zapadły w trakcie implementacji: przeczytaj je przed pracą
+  nad logiką lub bazą. Gdy coś się różni, nowsza decyzja wygrywa ze starszą i z resztą dokumentu.
+  Nową decyzję dopisuj tam na końcu, dopiero po mojej zgodzie.
+- Model danych: docs/model-danych.md (opis), supabase/migrations/ (źródło prawdy), opis tabel dla Drizzle generowany z bazy.
 
 ## Komendy
 - Dev: npm run dev | Build: npm run build | Lint: npm run lint | Typecheck: npx tsc --noEmit
 - Testy: npm test (Vitest), pojedynczy plik: npx vitest run <ścieżka>
 - Nowa migracja: npx supabase migration new <nazwa> → npx supabase db push
-- Po każdej migracji: npx supabase gen types typescript --linked > src/lib/database.types.ts
+- Po każdej migracji: npx drizzle-kit pull (opis tabel z bazy; Drizzle dochodzi w G3)
 
 ## Architektura (nie łamać)
 - Cała logika biznesowa po stronie serwera (Server Actions / route handlers). Komponenty klienta
   nie zapisują do bazy bezpośrednio. Wyjątek: logowanie przez Supabase Auth.
+- Dane czyta i zapisuje serwer przez Drizzle; klient Supabase tylko do logowania i sesji (decyzja 167).
 - RLS włączony na każdej tabeli; brak polityk zapisu dla przeglądarki.
 - Zajmowanie miejsc (Zapis, awans z Listy rezerwowej) w jednej transakcji (decyzja 16);
-  ograniczenia integralności w bazie, np. jeden Zapis na Gracza na Grę (decyzja 89).
+  ograniczenia integralności w bazie, np. najwyżej jeden Zapis w stanie innym niż
+  withdrawn na Gracza na Grę (decyzja 168).
 - Zadania czasowe: Supabase Cron woła endpoint zadań w serwerze; logika zadań w kodzie, terminy w bazie.
 - Webhook Stripe: zawsze weryfikuj podpis przed zmianą statusu.
 - Zmiany w bazie tylko migracjami, nigdy ręcznie w panelu Supabase.

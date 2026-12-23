@@ -180,12 +180,12 @@ Kroki 1–5 są dostępne bez Konta; Konto powstaje dopiero przy Utwórz Grę. B
 ### DG-01 Krok 1: Gdzie, kiedy i dla kogo
 **Kto:** Organizator (także bez Konta). **WO:** WO-01-1, WO-01-2, WO-01-6, WO-03-1, WO-03-2, WO-03-7, WO-03-9, HU-01 (decyzje 33, 141, 145, 155).
 
-**Widzi:** pasek postępu (krok 1 z 5); Obiekt sportowy (wyszukiwanie w bazie albo własny adres), datę, godzinę rozpoczęcia i zakończenia, poziom (nazwa opisowa, np. Średniozaawansowany, a pod nią mniejszą czcionką oznaczenie z grup na Facebooku, np. B), Rodzaj składu (mieszany, damski, męski); przycisk Seria Gier, który rozwija panel: częstotliwość (co tydzień, co ile dni albo wybrane dni tygodnia), wyprzedzenie (domyślnie 1 tydzień), dzień zakończenia (opcjonalnie), e-mail o każdej nowej Grze (domyślnie wyłączony); widoczność publiczna (domyślnie) albo prywatna. **Robi:** wypełnia pola, ustawia Serię Gier, Dalej.
+**Widzi:** pasek postępu (krok 1 z 5); Obiekt sportowy (wyszukiwanie w bazie albo własny adres), datę, godzinę rozpoczęcia i zakończenia, poziom (nazwa opisowa, np. Średniozaawansowany, a pod nią mniejszą czcionką oznaczenie z grup na Facebooku, np. B), Rodzaj składu (mieszany, damski, męski); przycisk Seria Gier, który rozwija panel: dni tygodnia do wyboru, jak w budziku (decyzja 172), wyprzedzenie (domyślnie 1 tydzień), dzień zakończenia (opcjonalnie), e-mail o każdej nowej Grze (domyślnie wyłączony); widoczność publiczna (domyślnie) albo prywatna. **Robi:** wypełnia pola, ustawia Serię Gier, Dalej.
 
 **Uwagi:**
 - W panelu Serii napisać, że ustawień aktywnej Serii nie da się zmienić (decyzja 128).
-- Do ustalenia: lista poziomów i ich odpowiedniki z Facebooka.
-- Widoczność ma priorytet średni (bez Katalogu Gier nie ma znaczenia) – w MVP pomijamy.
+- Lista poziomów z hi-fi jest ostateczna; można zaznaczyć kilka (decyzja 170).
+- Widoczność ma priorytet średni, jak Katalog Gier – w MVP pomijamy (decyzja 171).
 - Przy darmowym geokodowaniu bez podpowiadania adresu w trakcie pisania (zasady OpenStreetMap).
 
 ### DG-02 Krok 2: Miejsca i koszty
