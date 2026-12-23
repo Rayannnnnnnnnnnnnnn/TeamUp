@@ -10,8 +10,9 @@ Sprint 0 – w połowie.
 - G1: fonty w layout.tsx, motyw ciemny, strona /dev/tokeny.
 - „strona główna / na Vercelu (fonty i kolory z design systemu)
 - G3: model danych MVP – migracja z RLS wgrana na teamup-dev, opis tabel dla Drizzle w src/db (npm run db:pull), ERD w docs/model-danych.md.
+- G4: połączenie Drizzle (src/db/index.ts), liczba Gier z bazy na stronie głównej, klienci Supabase do logowania i sesji (src/lib/supabase), Vitest z testami Ceny (WO-01-3, WO-01-4).
 
 ## Następne
 1. G2: komponenty bazowe w src/components/ui (shadcn/ui dla interaktywnych, tokeny TeamUp).
-2. G4: Drizzle (połączenie serwera z bazą), klient Supabase (@supabase/ssr) do logowania i sesji, Vitest, liczba Gier z bazy na stronie głównej (lokalnie i na Vercelu).
+2. Dokończenie G4: plik .env.example, sprawdzenie liczby Gier na Vercelu.
 3. H: zamknięcie sprintu.
