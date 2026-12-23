@@ -150,4 +150,3 @@ Wartości spoza tej tabeli (np. tło podpowiedzi `rgba(29,35,40,0.96)`) traktuj 
 
 - „Powiadom mnie” (HU-25, dzwonek na piłce): priorytet średni – w MVP pomijamy.
 - Znak graficzny logo – w systemie jest tylko logotyp tekstowy.
-- Lista poziomów i ich odpowiedniki z grup na Facebooku (DG-01).
