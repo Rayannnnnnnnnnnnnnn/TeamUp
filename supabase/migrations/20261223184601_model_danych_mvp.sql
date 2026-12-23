@@ -133,6 +133,10 @@ create table public.signups (
   constraint signups_expires_at_only_temporary check (
     (expires_at is not null) = (status in ('pending', 'waitlist_pending'))
   ),
+  -- Bez tej daty Gracz po cichu trafiłby na koniec kolejki
+  constraint signups_waitlisted_at_required check (
+    waitlisted_at is not null or status not in ('waitlist_pending', 'waitlist_confirmed')
+  ),
   constraint signups_withdrawn_at_required check (
     withdrawn_at is not null or status <> 'withdrawn'
   )

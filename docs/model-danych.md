@@ -98,6 +98,7 @@ Ograniczenia:
 - częściowy indeks unikalny (game_id, player_id) dla stanów innych niż withdrawn (decyzja 168);
 - player_id wymagane poza stanami pending i waitlist_pending;
 - expires_at wymagane w stanach pending i waitlist_pending;
+- waitlisted_at wymagane w stanach waitlist_pending i waitlist_confirmed;
 - withdrawn_at wymagane w stanie withdrawn.
 
 ## payments (Wpłata)
@@ -117,6 +118,8 @@ Wpłata powstaje, gdy Zapis przechodzi w stan confirmed: od razu, po kodzie albo
 - Zajęcie miejsca i awans: jedna transakcja z blokadą wiersza Gry (decyzja 16).
 - Osoba niezalogowana może już mieć aktywny Zapis na tę Grę. Po wpisaniu kodu indeks odrzuci drugi:
   serwer usuwa wtedy Zapis tymczasowy i pokazuje istniejący.
+- `previous_status` pamięta jeden krok wstecz. Gdy przy cofaniu nie wiadomo, do czego wrócić (np. Gracz cofa
+  „Wysłałem” po tym, jak Organizator cofnął swoją pomyłkę), Wpłata wraca do `to_pay`.
 - `blik_number` serwer wysyła tylko Graczom z Listy Gry i Organizatorowi.
 
 ## Poza pierwszą migracją
