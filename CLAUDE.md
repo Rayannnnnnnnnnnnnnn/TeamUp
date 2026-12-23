@@ -8,7 +8,7 @@ Jeden autor, budżet zerowy (darmowe plany usług), Polska, interfejs po polsku,
 ## Gdzie szukać
 - Wymagania: docs/TeamUp-dokumentacja-wymagan.md. Szukaj po kodach zamiast czytać całość:
   HU-xx (historia użytkownika), WO-xx-y (warunek odbioru), „decyzja N”, AD-0x (diagram aktywności),
-  K1–K5 / Z1–Z6 / R1–R17 (architektura, rozdz. 4). Encje, atrybuty i tabele stanów: Słownik.
+  K1–K5 / Z1–Z6 / R1–R17 (architektura, rozdz. 5). Encje, atrybuty i tabele stanów: Słownik.
 - Ekrany: docs/ekrany.md (kody SG/DG/MG/LG, zakres MVP), wzorce hi-fi HTML w docs/ekrany/ (motyw ciemny).
 - Wygląd: docs/design-system.md + tokeny w src/app/globals.css (@theme).
 - Decyzje: dziennik w rozdz. 6 wymagań. Decyzje od 167 zapadły w trakcie implementacji: przeczytaj je przed pracą
@@ -21,7 +21,7 @@ Jeden autor, budżet zerowy (darmowe plany usług), Polska, interfejs po polsku,
 - Testy: npm test (Vitest), pojedynczy plik: npx vitest run <ścieżka>
 - Nowa migracja: npx supabase migration new <nazwa> → próba: npx supabase db push --remote --dry-run
   → po mojej zgodzie: npx supabase db push --remote (bez --remote celuje w bazę lokalną)
-- Po każdej migracji: npm run db:pull (generuje opis tabel w src/db; tych plików nie edytuj ręcznie)
+- Po każdej migracji: npm run db:pull (generuje src/db/schema.ts i relations.ts; tych dwóch plików nie edytuj ręcznie)
 
 ## Architektura (nie łamać)
 - Cała logika biznesowa po stronie serwera (Server Actions / route handlers). Komponenty klienta
@@ -47,11 +47,11 @@ Gra=Game, Seria Gier=GameSeries, Gracz=Player, Organizator=Organizer, Konto=Prof
 Obiekt sportowy=Venue, Zapis=Signup, Wpłata=Payment, Wypłata=Payout,
 Rachunek do Wypłat=PayoutAccount, Prośba o powiadomienie=SpotAlert, Zgłoszenie=Report, Sprawa=Case.
 Pola i pojęcia:
-Cena=price, Składka=share, Nadwyżka=surplus, Okres zwrotu=refundPeriod, Tryb płatności Gry=paymentMode.
+Cena=price, Składka=share, Nadwyżka=surplus, Okres zwrotu=refundHours, Tryb płatności Gry=paymentMode.
 Lista Gry=roster, Lista rezerwowa=waitlist (nie są tabelami: to Zapisy Gry w danym stanie).
 Stany Zapisu:
-Zapisany tymczasowo=pending, Zapisany na grę=confirmed,
-Zapisany tymczasowo na liście rezerwowej=waitlist_pending, Na liście rezerwowej=waitlist_confirmed,
+Zapisany tymczasowo=pending, Zapisany na Grę=confirmed,
+Zapisany tymczasowo na Liście rezerwowej=waitlist_pending, Na Liście rezerwowej=waitlist_confirmed,
 Wypisany=withdrawn, Usunięty=removed.
 W tekstach interfejsu używaj dokładnie terminów ze Słownika.
 
