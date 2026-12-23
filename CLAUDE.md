@@ -19,8 +19,9 @@ Jeden autor, budżet zerowy (darmowe plany usług), Polska, interfejs po polsku,
 ## Komendy
 - Dev: npm run dev | Build: npm run build | Lint: npm run lint | Typecheck: npx tsc --noEmit
 - Testy: npm test (Vitest), pojedynczy plik: npx vitest run <ścieżka>
-- Nowa migracja: npx supabase migration new <nazwa> → npx supabase db push
-- Po każdej migracji: npx drizzle-kit pull (opis tabel z bazy; Drizzle dochodzi w G3)
+- Nowa migracja: npx supabase migration new <nazwa> → próba: npx supabase db push --remote --dry-run
+  → po mojej zgodzie: npx supabase db push --remote (bez --remote celuje w bazę lokalną)
+- Po każdej migracji: npm run db:pull (generuje opis tabel w src/db; tych plików nie edytuj ręcznie)
 
 ## Architektura (nie łamać)
 - Cała logika biznesowa po stronie serwera (Server Actions / route handlers). Komponenty klienta
@@ -33,6 +34,7 @@ Jeden autor, budżet zerowy (darmowe plany usług), Polska, interfejs po polsku,
 - Zadania czasowe: Supabase Cron woła endpoint zadań w serwerze; logika zadań w kodzie, terminy w bazie.
 - Webhook Stripe: zawsze weryfikuj podpis przed zmianą statusu.
 - Zmiany w bazie tylko migracjami, nigdy ręcznie w panelu Supabase.
+- Wgranej migracji nie zmieniamy: poprawka to nowa migracja. db push zawsze dopiero po mojej zgodzie.
 - Klucz secret Supabase tylko na serwerze, nigdy z przedrostkiem NEXT_PUBLIC_.
 
 ## Zakres
