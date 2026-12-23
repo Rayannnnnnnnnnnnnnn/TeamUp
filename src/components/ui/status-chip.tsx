@@ -2,7 +2,7 @@
 import {
   IconArrowBackUp,
   IconCircleCheck,
-  IconCoin,
+  IconCoins,
   IconHourglass,
   IconInfoCircle,
   type Icon,
@@ -14,7 +14,7 @@ export type PaymentStatus = (typeof paymentStatus.enumValues)[number];
 
 // Record wymusza komplet: nowy status w bazie bez wpisu tutaj zatrzyma typecheck.
 const statuses: Record<PaymentStatus, { label: string; Icon: Icon; iconColor: string }> = {
-  to_pay: { label: "Do zapłaty", Icon: IconCoin, iconColor: "text-text-muted" },
+  to_pay: { label: "Do zapłaty", Icon: IconCoins, iconColor: "text-text-muted" },
   awaiting_confirmation: { label: "Czeka na potwierdzenie", Icon: IconHourglass, iconColor: "text-text-muted" },
   confirmed: { label: "Potwierdzona", Icon: IconCircleCheck, iconColor: "text-teal" },
   not_confirmed: { label: "Niepotwierdzona", Icon: IconInfoCircle, iconColor: "text-accent" },

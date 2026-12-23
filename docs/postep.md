@@ -1,18 +1,18 @@
 # Postęp prac
 
 ## Teraz
-Sprint 0 – w połowie.
+Sprint 0 – zakończony 23.12.2026.
 
 ## Zrobione
 - A–D: Next.js 16, Supabase (teamup-dev, CLI), Vercel (https://team-up-bay.vercel.app/).
 - E: CLAUDE.md, .claude/settings.json (blokada .env).
 - F: tokeny w globals.css, design-system.md, ekrany.md, hi-fi w docs/ekrany/, grafiki piłki.
 - G1: fonty w layout.tsx, motyw ciemny, strona /dev/tokeny.
-- „strona główna / na Vercelu (fonty i kolory z design systemu)
+- Tymczasowa strona główna „/” na Vercelu (fonty i kolory z design systemu).
 - G3: model danych MVP – migracja z RLS wgrana na teamup-dev, opis tabel dla Drizzle w src/db (npm run db:pull), ERD w docs/model-danych.md.
 - G4: połączenie Drizzle (src/db/index.ts), liczba Gier z bazy na stronie głównej, klienci Supabase do logowania i sesji (src/lib/supabase), Vitest z testami Ceny (WO-01-3, WO-01-4).
 - G2: komponenty bazowe w src/components/ui (Button, TextField, Segmented, Switch, Checkbox, Sheet, StatusChip), podgląd na /dev/komponenty.
+- H: zamknięcie Sprintu 0 (usunięte pliki szablonu z public/, sprawdzony CLAUDE.md).
 
 ## Następne
-1. H: zamknięcie sprintu.
-2. Etap logowania: pole na kod z e-maila (6 cyfr; SG-04, LG-02, DG-09).
+1. Etap logowania: pole na kod z e-maila (6 cyfr; SG-04, LG-02, DG-09).

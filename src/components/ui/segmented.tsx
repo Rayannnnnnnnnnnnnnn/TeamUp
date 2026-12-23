@@ -30,6 +30,7 @@ export function Segmented<Value extends string>({
       <div className="grid auto-cols-fr grid-flow-col gap-1 rounded-md border border-hairline bg-surface-field p-1">
         {options.map((option) => (
           // Pole radio wypełnia cały segment, więc klikalny jest cały i cały dostaje obrys fokusu.
+          // size-full jest konieczne: samo inset-0 nie rozciąga pola input w przeglądarce na telefonie.
           <label key={option.value} className="relative flex min-h-touch-min cursor-pointer items-center justify-center px-1.5">
             <input
               type="radio"
@@ -37,7 +38,7 @@ export function Segmented<Value extends string>({
               value={option.value}
               {...(value === undefined ? { defaultChecked: option.value === defaultValue } : { checked: option.value === value })}
               onChange={onChange}
-              className="peer absolute inset-0 cursor-pointer appearance-none rounded-sm border border-transparent checked:border-on-banner-muted/20 checked:bg-selected checked:shadow-glass-edge"
+              className="peer absolute inset-0 m-0 size-full cursor-pointer appearance-none rounded-sm border border-transparent checked:border-on-banner-muted/20 checked:bg-selected checked:shadow-glass-edge"
             />
             <span className="pointer-events-none relative type-body-sm font-medium text-text-secondary peer-checked:font-semibold peer-checked:text-on-banner">
               {option.label}
