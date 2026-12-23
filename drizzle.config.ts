@@ -1,6 +1,6 @@
 import { defineConfig } from "drizzle-kit";
 
-// Drizzle tylko odczytuje strukturę bazy (npx drizzle-kit pull).
+// Drizzle tylko odczytuje strukturę bazy (npm run db:pull).
 // Strukturę zmieniają wyłącznie migracje w supabase/migrations (decyzja 167).
 process.loadEnvFile(".env.local");
 
