@@ -13,5 +13,5 @@ Sprint 0 – w połowie.
 ## Następne
 1. G2: komponenty bazowe w src/components/ui (shadcn/ui dla interaktywnych, tokeny TeamUp).
 2. G3: model danych MVP – migracja, RLS, typy w src/lib/database.types.ts, ERD w docs/model-danych.md.
-3. G4: klienci Supabase (@supabase/ssr), Vitest, liczba Gier z bazy na /dev/tokeny (lokalnie i na Vercelu).
+3. G4: Drizzle (połączenie serwera z bazą), klient Supabase (@supabase/ssr) do logowania i sesji, Vitest, liczba Gier z bazy na stronie głównej (lokalnie i na Vercelu).
 4. H: zamknięcie sprintu.
