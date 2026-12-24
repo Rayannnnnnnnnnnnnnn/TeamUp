@@ -5,17 +5,16 @@ import { Block } from "./block";
 type Level = (typeof gameLevel.enumValues)[number];
 type SquadType = (typeof squadType.enumValues)[number];
 
-// Nazwy z decyzji 170. Opisy ma na razie tylko B i BB, bo tylko one są na ekranach hi-fi.
-// Kolejność wpisów to kolejność poziomów od najniższego.
-const levelInfo: Record<Level, { name: string; description?: string }> = {
-  D: { name: "Nowicjusz" },
-  DD: { name: "Początkujący" },
-  C: { name: "Rekreacyjny" },
-  CC: { name: "Rekreacyjny+" },
-  B: { name: "Średniozaawansowany", description: "Gra regularnie i dobrze zna podstawy gry." },
-  BB: { name: "Średniozaawansowany+", description: "Swobodnie wykonuje wszystkie elementy gry." },
-  A: { name: "Zaawansowany" },
-  AA: { name: "Wyczynowy" },
+// Nazwy z decyzji 170, opisy z decyzji 174. Kolejność wpisów to kolejność poziomów od najniższego.
+const levelInfo: Record<Level, { name: string; description: string }> = {
+  D: { name: "Nowicjusz", description: "Dopiero zaczyna, nie ma doświadczenia w siatkówce." },
+  DD: { name: "Początkujący", description: "Ma za sobą kilka gier i wciąż uczy się podstaw." },
+  C: { name: "Rekreacyjny", description: "Gra rekreacyjnie, błędy zdarzają się często." },
+  CC: { name: "Rekreacyjny+", description: "Gra rekreacyjnie, zna podstawy i chce się rozwijać." },
+  B: { name: "Średniozaawansowany", description: "Dobrze kontroluje piłkę i atakuje, błędy zdarzają się rzadziej." },
+  BB: { name: "Średniozaawansowany+", description: "Ma doświadczenie z drużyny, szybki i mocny atak, dobrze porusza się po boisku." },
+  A: { name: "Zaawansowany", description: "Atakuje mocno, gra blokiem, zagrywa z wyskoku lub flotem. Poziom 3–6 ligi TKKF." },
+  AA: { name: "Wyczynowy", description: "Gra kombinacyjnie, na wysokim poziomie na swojej pozycji. Poziom 3 ligi lub 1–2 ligi TKKF." },
 };
 const levelOrder = Object.keys(levelInfo);
 
@@ -40,7 +39,7 @@ export function LevelBlock({ levels, squadType }: { levels: Level[]; squadType: 
           {sorted.map((level) => (
             <div key={level}>
               <dt className="inline font-semibold text-text">{level}</dt>
-              <dd className="inline"> – {[levelInfo[level].name, levelInfo[level].description].filter(Boolean).join(". ")}</dd>
+              <dd className="inline"> – {levelInfo[level].name}. {levelInfo[level].description}</dd>
             </div>
           ))}
         </dl>
