@@ -164,6 +164,7 @@
 @utility type-section  { font-family: var(--font-sans); font-size: 22px; line-height: 1.2; font-weight: 600; }
 @utility type-price    { font-family: var(--font-sans); font-size: 28px; line-height: 1.1; font-weight: 600; font-variant-numeric: tabular-nums; }
 @utility type-value    { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 600; }
+@utility type-notice   { font-family: var(--font-sans); font-size: 17px; line-height: 24px; font-weight: 600; }
 @utility type-body     { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 400; }
 @utility type-body-sm  { font-family: var(--font-sans); font-size: 15px; line-height: 1.45; font-weight: 400; }
 @utility type-secondary { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; }

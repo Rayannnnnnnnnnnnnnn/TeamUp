@@ -19,6 +19,7 @@ export async function getGamePage(id: string) {
     db
       .select({
         status: games.status,
+        cancelReason: games.cancelReason,
         startsAt: games.startsAt,
         endsAt: games.endsAt,
         levels: games.levels,
@@ -45,7 +46,7 @@ export async function getGamePage(id: string) {
     db
       .select({ status: signups.status, expiresAt: signups.expiresAt })
       .from(signups)
-      .where(and(eq(signups.gameId, id), inArray(signups.status, ["pending", "confirmed"]))),
+      .where(and(eq(signups.gameId, id), inArray(signups.status, ["pending", "confirmed", "waitlist_pending", "waitlist_confirmed"]))),
   ]);
 
   const game = gameRows[0];

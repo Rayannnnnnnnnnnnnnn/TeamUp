@@ -29,3 +29,11 @@ export function formatFreeSpots(count: number): string {
   if (form === "few") return `${count} wolne miejsca`;
   return `${count} wolnych miejsc`;
 }
+
+/** „Lista rezerwowa jest pusta”, „1 osoba na Liście rezerwowej”, „2 osoby…”, „5 osób…” */
+export function formatWaitlist(count: number): string {
+  if (count === 0) return "Lista rezerwowa jest pusta";
+  const form = plural.select(count);
+  const people = form === "one" ? "osoba" : form === "few" ? "osoby" : "osób";
+  return `${count} ${people} na Liście rezerwowej`;
+}

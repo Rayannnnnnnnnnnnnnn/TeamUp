@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { formatDay, formatFreeSpots, formatMoney, formatTime } from "./format";
+import { formatDay, formatFreeSpots, formatMoney, formatTime, formatWaitlist } from "./format";
 
 describe("Kwoty", () => {
   test("WO-01-3 i WO-01-4: grosze i twarda spacja przed „zł”", () => {
@@ -32,5 +32,16 @@ describe("Liczba wolnych miejsc słowami", () => {
     [22, "22 wolne miejsca"],
   ])("%i: %s", (count, text) => {
     expect(formatFreeSpots(count)).toBe(text);
+  });
+});
+
+describe("Lista rezerwowa słowami", () => {
+  test.each([
+    [0, "Lista rezerwowa jest pusta"],
+    [1, "1 osoba na Liście rezerwowej"],
+    [2, "2 osoby na Liście rezerwowej"],
+    [5, "5 osób na Liście rezerwowej"],
+  ])("%i: %s", (count, text) => {
+    expect(formatWaitlist(count)).toBe(text);
   });
 });

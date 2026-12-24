@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { countSpots, isSignupOpen, type SpotSignup } from "./spots";
+import { countSpots, type SpotSignup } from "./spots";
 
 const now = new Date("2026-12-31T12:00:00Z");
 const inOneMinute = new Date("2026-12-31T12:01:00Z");
@@ -9,16 +9,16 @@ const confirmed: SpotSignup = { status: "confirmed", expiresAt: null };
 
 describe("Wolne miejsca", () => {
   test("bez Zapisów wolne są wszystkie miejsca", () => {
-    expect(countSpots({ maxPlayers: 12, organizerPlays: false, signups: [], now })).toEqual({ taken: 0, free: 12 });
+    expect(countSpots({ maxPlayers: 12, organizerPlays: false, signups: [], now })).toEqual({ taken: 0, free: 12, waitlist: 0 });
   });
 
   test("WO-01-11: limit 12, Organizator gra: 11 wolnych miejsc", () => {
-    expect(countSpots({ maxPlayers: 12, organizerPlays: true, signups: [], now })).toEqual({ taken: 1, free: 11 });
+    expect(countSpots({ maxPlayers: 12, organizerPlays: true, signups: [], now })).toEqual({ taken: 1, free: 11, waitlist: 0 });
   });
 
   test("WO-05-4: Zapisy confirmed zajmują miejsca", () => {
     const signups = [confirmed, confirmed, confirmed];
-    expect(countSpots({ maxPlayers: 12, organizerPlays: true, signups, now })).toEqual({ taken: 4, free: 8 });
+    expect(countSpots({ maxPlayers: 12, organizerPlays: true, signups, now })).toEqual({ taken: 4, free: 8, waitlist: 0 });
   });
 
   test("WO-15-2: Zapis pending przed expires_at trzyma miejsce", () => {
@@ -46,20 +46,19 @@ describe("Wolne miejsca", () => {
 
   test("liczba wolnych miejsc nie spada poniżej zera", () => {
     const signups = [confirmed, confirmed];
-    expect(countSpots({ maxPlayers: 2, organizerPlays: true, signups, now })).toEqual({ taken: 3, free: 0 });
+    expect(countSpots({ maxPlayers: 2, organizerPlays: true, signups, now })).toEqual({ taken: 3, free: 0, waitlist: 0 });
   });
 });
 
-describe("Możliwość zapisu", () => {
-  const open = { status: "planned", startsAt: inOneMinute, freeSpots: 1, now } as const;
-
-  test("WO-05-4: przed rozpoczęciem i z wolnym miejscem można się zapisać", () => {
-    expect(isSignupOpen(open)).toBe(true);
-  });
-
-  test("nie można, gdy Gra jest pełna, odwołana albo rozpoczęta", () => {
-    expect(isSignupOpen({ ...open, freeSpots: 0 })).toBe(false);
-    expect(isSignupOpen({ ...open, status: "cancelled" })).toBe(false);
-    expect(isSignupOpen({ ...open, startsAt: now })).toBe(false);
+describe("Lista rezerwowa", () => {
+  test("SG-02: liczy waitlist_confirmed i waitlist_pending przed expires_at", () => {
+    const signups: SpotSignup[] = [
+      confirmed,
+      { status: "waitlist_confirmed", expiresAt: null },
+      { status: "waitlist_pending", expiresAt: inOneMinute },
+      { status: "waitlist_pending", expiresAt: minuteAgo },
+      { status: "withdrawn", expiresAt: null },
+    ];
+    expect(countSpots({ maxPlayers: 1, organizerPlays: false, signups, now })).toEqual({ taken: 1, free: 0, waitlist: 2 });
   });
 });

@@ -1,11 +1,12 @@
-import { IconUser } from "@tabler/icons-react";
-import { formatFreeSpots } from "@/lib/format";
+import { IconChevronUp, IconPlus, IconRepeat, IconUser } from "@tabler/icons-react";
+import { formatFreeSpots, formatWaitlist } from "@/lib/format";
 import { Block } from "./block";
 
-type PlayerListProps = { taken: number; free: number; maxPlayers: number; minPlayers: number | null };
+type PlayerListProps = { taken: number; free: number; waitlist: number; maxPlayers: number; minPlayers: number | null };
 
-/** Lista Gry dla osoby niezapisanej: same liczby, bez imion (WO-05-6). */
-export function PlayerList({ taken, free, maxPlayers, minPlayers }: PlayerListProps) {
+/** Lista Gry dla osoby niezapisanej: same liczby, bez imion (WO-05-6). Przy pełnej Grze także Lista rezerwowa. */
+export function PlayerList({ taken, free, waitlist, maxPlayers, minPlayers }: PlayerListProps) {
+  const isFull = free === 0;
   // Do 13 kółek mieści się w jednym rzędzie na całą szerokość; więcej łamie się na kolejne rzędy.
   const layout = maxPlayers <= 13 ? "justify-between gap-y-2" : "gap-2";
 
@@ -29,13 +30,52 @@ export function PlayerList({ taken, free, maxPlayers, minPlayers }: PlayerListPr
           <span key={`free-${i}`} className="size-6 rounded-full border-[1.5px] border-dashed border-slot-empty" />
         ))}
       </div>
+      {isFull && <WaitlistQueue count={waitlist} />}
       <div>
         <p className="type-value">{formatFreeSpots(free)}</p>
         <p className="mt-0.5 type-secondary text-text-muted">
-          {minPlayers !== null && `minimum ${minPlayers} ${minPlayers === 1 ? "Gracza" : "Graczy"} · `}
-          imiona zobaczysz po zapisie
+          {isFull ? (
+            formatWaitlist(waitlist)
+          ) : (
+            <>
+              {minPlayers !== null && `minimum ${minPlayers} ${minPlayers === 1 ? "Gracza" : "Graczy"} · `}
+              imiona zobaczysz po zapisie
+            </>
+          )}
         </p>
       </div>
+      {isFull && (
+        <div className="flex items-start gap-2.5">
+          <IconRepeat aria-hidden size={18} className="mt-px shrink-0 text-text-muted" />
+          <p className="type-secondary text-text-secondary">
+            Możesz zapisać się na Listę rezerwową. Gdy zwolni się miejsce, wskoczysz na Listę Gry automatycznie
+            i dostaniesz powiadomienie na e-mail. Płacisz dopiero po wejściu na Listę Gry.
+          </p>
+        </div>
+      )}
     </Block>
+  );
+}
+
+/** Kolejka Listy rezerwowej: numery bez imion, a na końcu wolne miejsce dla nowej osoby. */
+function WaitlistQueue({ count }: { count: number }) {
+  return (
+    // Liczbę osób podaje tekst pod kółkami, więc czytnik ekranu pomija rysunek
+    <div aria-hidden className="flex items-start gap-2.5 text-text-muted">
+      <span className="flex h-7 shrink-0 items-center gap-2.5 type-label">
+        rezerwa
+        <IconChevronUp size={16} />
+      </span>
+      <div className="flex flex-wrap gap-2">
+        {Array.from({ length: count }, (_, i) => (
+          <span key={i} className="flex size-7 items-center justify-center rounded-full bg-surface-field type-label font-semibold tabular-nums">
+            {i + 1}
+          </span>
+        ))}
+        <span className="flex size-7 items-center justify-center rounded-full border-[1.5px] border-dashed border-slot-empty">
+          <IconPlus size={14} />
+        </span>
+      </div>
+    </div>
   );
 }
