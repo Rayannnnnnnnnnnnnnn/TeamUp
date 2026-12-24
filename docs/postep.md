@@ -1,9 +1,15 @@
 # Postęp prac
 
 ## Teraz
-Sprint 0 – zakończony 23.12.2026.
+Sprint 1 (od 24.12.2026). Cel: Gracz otwiera link do Gry i zapisuje się (HU-15).
+1. Strona Gry SG-01, tylko odczyt – gotowe: /gra/[id], strona 404, skrypt scripts/dane-testowe.mjs.
+2. SG-02, SG-14, SG-15, podgląd linku do Gry i przeglądarka Messengera (WO-05-7).
+3. Logowanie kodem z e-maila.
+4. Zapis na Listę Gry.
+5. Widok zapisanego Gracza: SG-06, SG-10.
 
 ## Zrobione
+Sprint 0 – zakończony 23.12.2026:
 - A–D: Next.js 16, Supabase (teamup-dev, CLI), Vercel (https://team-up-bay.vercel.app/).
 - E: CLAUDE.md, .claude/settings.json (blokada .env).
 - F: tokeny w globals.css, design-system.md, ekrany.md, hi-fi w docs/ekrany/, grafiki piłki.

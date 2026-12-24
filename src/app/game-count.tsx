@@ -1,5 +1,6 @@
 import { connection } from "next/server";
 import { db } from "@/db";
+import { errorCode } from "@/db/error-code";
 import { games } from "@/db/schema";
 
 // Liczba Gier z bazy przy każdym wejściu. Wymaga <Suspense> w stronie, która go używa.
@@ -24,11 +25,4 @@ async function countGames(): Promise<number | null> {
     console.error("Liczba Gier: błąd bazy", errorCode(error));
     return null;
   }
-}
-
-// Drizzle opakowuje błąd sterownika, więc kod bywa dopiero w `cause`.
-function errorCode(error: unknown): string {
-  const source = error instanceof Error && error.cause ? error.cause : error;
-  if (typeof source === "object" && source !== null && "code" in source) return String(source.code);
-  return "nieznany";
 }
