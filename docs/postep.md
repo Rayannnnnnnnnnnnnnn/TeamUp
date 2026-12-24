@@ -2,7 +2,7 @@
 
 ## Teraz
 Sprint 1 (od 24.12.2026). Cel: Gracz otwiera link do Gry i zapisuje się (HU-15).
-1. Strona Gry SG-01, tylko odczyt – w trakcie.
+1. Strona Gry SG-01, tylko odczyt – gotowe: /gra/[id], strona 404, skrypt scripts/dane-testowe.mjs.
 2. SG-02, SG-14, SG-15, podgląd linku do Gry i przeglądarka Messengera (WO-05-7).
 3. Logowanie kodem z e-maila.
 4. Zapis na Listę Gry.
