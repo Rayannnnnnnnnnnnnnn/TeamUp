@@ -29,15 +29,23 @@ type Spots = {
  * Tak samo na Liście rezerwowej: waitlist_confirmed i waitlist_pending przed upływem czasu.
  */
 export function countSpots({ maxPlayers, organizerPlays, signups, now }: SpotsInput): Spots {
-  const isHeld = ({ expiresAt }: SpotSignup) => expiresAt !== null && expiresAt > now;
-  const count = (condition: (signup: SpotSignup) => boolean) => signups.filter(condition).length;
+  let taken = 0;
+  let waitlist = 0;
 
-  const taken =
-    count((signup) => signup.status === "confirmed" || (signup.status === "pending" && isHeld(signup))) +
-    (organizerPlays ? 1 : 0);
-  const waitlist = count(
-    (signup) => signup.status === "waitlist_confirmed" || (signup.status === "waitlist_pending" && isHeld(signup)),
-  );
+  if (organizerPlays) {
+    taken++;
+  }
+
+  for (const { status, expiresAt } of signups) {
+    const isHeld = expiresAt !== null && expiresAt > now;
+
+    if (status === "confirmed" || (status === "pending" && isHeld)) {
+      taken++;
+    }
+    if (status === "waitlist_confirmed" || (status === "waitlist_pending" && isHeld)) {
+      waitlist++;
+    }
+  }
 
   return { taken, free: Math.max(0, maxPlayers - taken), waitlist };
 }
