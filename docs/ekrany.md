@@ -304,12 +304,12 @@ Wejścia: Moje Gry, Zgłoszenie, krok 3 online w Dodaj Grę. Hasło to druga ite
 ### LG-01 Podanie e-maila
 **Kto:** osoba niezalogowana. **WO:** decyzja 7.
 
-Pole E-mail, Wyślij kod, Zaloguj przez Google (tylko w zwykłej przeglądarce; w przeglądarce Messengera przycisk ukryty).
+Pole E-mail, Wyślij kod. Zaloguj przez Google wchodzi po MVP (decyzja 176).
 
 ### LG-02 Kod z e-maila
 **Kto:** osoba niezalogowana. **WO:** decyzja 7.
 
-Informacja, na jaki adres wysłano kod, pole na 6-cyfrowy kod, Wyślij kod ponownie, Zmień e-mail. Po zalogowaniu powrót tam, skąd przyszedł. Błędny albo wygasły kod to stan pola.
+Informacja, na jaki adres wysłano kod, pole na 6-cyfrowy kod, Wyślij kod ponownie, Zmień e-mail. Po zalogowaniu powrót tam, skąd przyszedł. Błędny albo wygasły kod to stan pola. „Wyślij kod ponownie” działa po 60 s. Odświeżenie strony wraca do tego kroku (do godziny).
 
 ### LG-03 E-mail bez Konta: założenie Konta
 **Kto:** osoba bez Konta. **WO:** decyzje 3, 7.

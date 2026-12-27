@@ -19,7 +19,7 @@ export async function createSupabaseServerClient() {
           }
         } catch {
           // Server Component nie może zapisywać ciasteczek (Server Action i route handler mogą).
-          // Odświeżanie sesji przejmie proxy.ts, który dojdzie razem z logowaniem.
+          // To nie szkodzi: sesję odświeżył już wcześniej src/proxy.ts.
         }
       },
     },

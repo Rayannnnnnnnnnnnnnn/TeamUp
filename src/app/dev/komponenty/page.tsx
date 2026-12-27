@@ -10,6 +10,7 @@ import { Sheet } from "@/components/ui/sheet";
 import { StatusChip } from "@/components/ui/status-chip";
 import { Switch } from "@/components/ui/switch";
 import { TextField } from "@/components/ui/text-field";
+import { CodeFieldExamples } from "./code-field-examples";
 
 // Strona pomocnicza dla dewelopera: wszystkie warianty komponentów z src/components/ui.
 // Teksty są przykładowe, wzięte z hi-fi w docs/ekrany/. W produkcji zwraca 404.
@@ -72,6 +73,10 @@ export default function KomponentyPage() {
         <TextField label="Parking" name="parking" optional placeholder="np. gdzie zaparkować i czy płatny" />
         <TextField label="Jak wejść na obiekt" name="wejscie" optional multiline placeholder="np. którędy wejść, gdzie szatnia, czy trzeba się wpisać na portierni" />
         <TextField label="Pole wyłączone" name="wylaczone" defaultValue="Hala Wisła" disabled />
+      </Section>
+
+      <Section id="codefield" title="CodeField" source="SG-04, LG-02, DG-09">
+        <CodeFieldExamples />
       </Section>
 
       <Section id="segmented" title="Segmented" source="DG-01, SG-03">
