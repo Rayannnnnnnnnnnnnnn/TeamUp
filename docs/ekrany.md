@@ -301,19 +301,21 @@ Informacja, że Moje Gry są dostępne po zalogowaniu, i przycisk Zaloguj się.
 
 Wejścia: Moje Gry, Zgłoszenie, krok 3 online w Dodaj Grę. Hasło to druga iteracja (decyzja 7) – w MVP zawsze kod.
 
+**Wygląd (LG-01–LG-03):** jak arkusz z SG-03 i SG-04: wysoka piłka, szklana karta z tytułem i X, przycisk główny na piłce pod kartą. To jednak zwykła strona `/logowanie`, a nie okno dialogowe; X wraca tam, skąd osoba przyszła. Między krokami karta stoi w miejscu, zmienia się tylko jej treść. Osobnych hi-fi nie ma.
+
 ### LG-01 Podanie e-maila
 **Kto:** osoba niezalogowana. **WO:** decyzja 7.
 
-Pole E-mail, Wyślij kod, Zaloguj przez Google (tylko w zwykłej przeglądarce; w przeglądarce Messengera przycisk ukryty).
+Tytuł „Zaloguj się”, pole E-mail, Wyślij kod. Zaloguj przez Google wchodzi po MVP (decyzja 176).
 
 ### LG-02 Kod z e-maila
 **Kto:** osoba niezalogowana. **WO:** decyzja 7.
 
-Informacja, na jaki adres wysłano kod, pole na 6-cyfrowy kod, Wyślij kod ponownie, Zmień e-mail. Po zalogowaniu powrót tam, skąd przyszedł. Błędny albo wygasły kod to stan pola.
+Tytuł „Wpisz kod z e-maila”, informacja, na jaki adres wysłano kod, pole na 6-cyfrowy kod, Wyślij kod ponownie, Zmień e-mail, Potwierdź. Po zalogowaniu powrót tam, skąd przyszedł. Błędny albo wygasły kod to stan pola. Kod wysyła się sam po szóstej cyfrze (także po wklejeniu i podpowiedzi z klawiatury), a „Potwierdź” zostaje. Po błędzie kod zostaje w polu; odrzucony kod wysyła się ponownie dopiero po zmianie cyfr. „Wyślij kod ponownie” działa po 60 s. Odświeżenie strony wraca do tego kroku (do godziny). Po dobrym kodzie krok zostaje na ekranie z przyciskiem „Loguję…”, aż pojawi się imię (LG-03) albo strona, na którą osoba wraca.
 
 ### LG-03 E-mail bez Konta: założenie Konta
 **Kto:** osoba bez Konta. **WO:** decyzje 3, 7.
 
-Po poprawnym kodzie pole Imię (jedyne brakujące dane Konta); Konto powstaje i osoba wraca tam, skąd przyszła.
+Po poprawnym kodzie tytuł „Jak masz na imię?”, pole Imię (jedyne brakujące dane Konta) i Załóż Konto; Konto powstaje i osoba wraca tam, skąd przyszła.
 
 **Uwagi:** ekran po podaniu e-maila jest zawsze taki sam („Wysłaliśmy kod”), żeby nie zdradzać, czy adres ma Konto; o imię pytamy dopiero po kodzie.
