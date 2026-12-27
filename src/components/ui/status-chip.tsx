@@ -7,10 +7,7 @@ import {
   IconInfoCircle,
   type Icon,
 } from "@tabler/icons-react";
-// Sam typ: `import type` znika przy budowaniu, więc kod bazy nie trafi do przeglądarki.
-import type { paymentStatus } from "@/db/schema";
-
-export type PaymentStatus = (typeof paymentStatus.enumValues)[number];
+import type { PaymentStatus } from "@/lib/payment-view";
 
 // Record wymusza komplet: nowy status w bazie bez wpisu tutaj zatrzyma typecheck.
 const statuses: Record<PaymentStatus, { label: string; Icon: Icon; iconColor: string }> = {

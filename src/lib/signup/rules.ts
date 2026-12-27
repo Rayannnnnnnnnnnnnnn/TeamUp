@@ -1,6 +1,5 @@
 import type { paymentMethod, signupStatus } from "@/db/schema";
 import type { GameState } from "@/lib/game-state";
-import { calculatePrice } from "@/lib/price";
 
 /** Tyle trzymamy miejsce, zanim osoba wpisze kod z e-maila (WO-15-5). */
 export const HOLD_SECONDS = 120;
@@ -47,11 +46,4 @@ export function checkSignup(check: SignupCheck): Refusal | null {
   if (check.paymentMethod === "cash" && !check.cashAllowed) return "cash_not_allowed";
   if (!check.hasHold && check.free === 0) return "full";
   return null;
-}
-
-type AmountInput = Parameters<typeof calculatePrice>[0] & { multisportPrice: number | null };
-
-/** Kwota Wpłaty w groszach. Cena dla posiadaczy karty działa tylko, gdy Organizator ją podał (WO-15-8). */
-export function amountToPay(game: AmountInput, hasMultisport: boolean): number {
-  return hasMultisport && game.multisportPrice !== null ? game.multisportPrice : calculatePrice(game);
 }

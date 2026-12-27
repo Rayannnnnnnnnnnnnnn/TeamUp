@@ -2,6 +2,7 @@ import "server-only";
 import { cookies } from "next/headers";
 import { errorCode } from "@/db/error-code";
 import { getProfile } from "@/db/profiles";
+import { getRosterView } from "@/db/roster";
 import { getHold, getOwnStatus } from "@/db/signups";
 import { getSessionUser } from "@/lib/auth/session";
 import { HOLD_COOKIE } from "./hold-cookie";
@@ -14,15 +15,18 @@ export async function loadViewer(gameId: string, now: Date) {
 
   try {
     // Niezalogowana osoba bez ciasteczka, czyli większość wejść, nie pyta bazy o nic.
-    const [profile, ownStatus, hold] = await Promise.all([
+    const [profile, ownStatus, roster, hold] = await Promise.all([
       user && getProfile(user.id),
       user && getOwnStatus(gameId, user.id),
+      user && getRosterView(gameId, user.id, now),
       holdId ? getHold(gameId, holdId, now) : null,
     ]);
     return {
       userId: user?.id ?? null,
       kind: !user ? ("guest" as const) : profile ? ("player" as const) : ("nameless" as const),
       ownStatus,
+      /** Imiona i dane do przelewu: tylko dla Gracza z Listy Gry, dla pozostałych null */
+      roster,
       // Zalogowanej osobie liczy się tylko miejsce trzymane na jej e-mail.
       hold: hold && (!user || user.email.toLowerCase() === hold.email) ? hold : null,
       /** Było trzymane miejsce, ale minął jego czas (SG-05) */
