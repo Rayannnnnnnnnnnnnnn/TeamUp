@@ -9,21 +9,21 @@ const confirmed: SpotSignup = { status: "confirmed", expiresAt: null };
 
 describe("Wolne miejsca", () => {
   test("bez Zapisów wolne są wszystkie miejsca", () => {
-    expect(countSpots({ maxPlayers: 12, organizerPlays: false, signups: [], now })).toEqual({ taken: 0, free: 12, waitlist: 0 });
+    expect(countSpots({ maxPlayers: 12, organizerPlays: false, signups: [], now })).toEqual({ taken: 0, free: 12, waitlist: 0, inProgress: 0 });
   });
 
   test("WO-01-11: limit 12, Organizator gra: 11 wolnych miejsc", () => {
-    expect(countSpots({ maxPlayers: 12, organizerPlays: true, signups: [], now })).toEqual({ taken: 1, free: 11, waitlist: 0 });
+    expect(countSpots({ maxPlayers: 12, organizerPlays: true, signups: [], now })).toEqual({ taken: 1, free: 11, waitlist: 0, inProgress: 0 });
   });
 
   test("WO-05-4: Zapisy confirmed zajmują miejsca", () => {
     const signups = [confirmed, confirmed, confirmed];
-    expect(countSpots({ maxPlayers: 12, organizerPlays: true, signups, now })).toEqual({ taken: 4, free: 8, waitlist: 0 });
+    expect(countSpots({ maxPlayers: 12, organizerPlays: true, signups, now })).toEqual({ taken: 4, free: 8, waitlist: 0, inProgress: 0 });
   });
 
   test("WO-15-2: Zapis pending przed expires_at trzyma miejsce", () => {
     const signups: SpotSignup[] = [{ status: "pending", expiresAt: inOneMinute }];
-    expect(countSpots({ maxPlayers: 12, organizerPlays: false, signups, now }).free).toBe(11);
+    expect(countSpots({ maxPlayers: 12, organizerPlays: false, signups, now })).toEqual({ taken: 1, free: 11, waitlist: 0, inProgress: 1 });
   });
 
   test("WO-15-5: Zapis pending po expires_at zwalnia miejsce, także dokładnie w tej chwili", () => {
@@ -34,10 +34,8 @@ describe("Wolne miejsca", () => {
     expect(countSpots({ maxPlayers: 12, organizerPlays: false, signups, now }).free).toBe(12);
   });
 
-  test("Lista rezerwowa, wypisani i usunięci nie zajmują miejsc", () => {
+  test("wypisani i usunięci nie zajmują miejsc", () => {
     const signups: SpotSignup[] = [
-      { status: "waitlist_pending", expiresAt: inOneMinute },
-      { status: "waitlist_confirmed", expiresAt: null },
       { status: "withdrawn", expiresAt: null },
       { status: "removed", expiresAt: null },
     ];
@@ -46,7 +44,7 @@ describe("Wolne miejsca", () => {
 
   test("liczba wolnych miejsc nie spada poniżej zera", () => {
     const signups = [confirmed, confirmed];
-    expect(countSpots({ maxPlayers: 2, organizerPlays: true, signups, now })).toEqual({ taken: 3, free: 0, waitlist: 0 });
+    expect(countSpots({ maxPlayers: 2, organizerPlays: true, signups, now })).toEqual({ taken: 3, free: 0, waitlist: 0, inProgress: 0 });
   });
 });
 
@@ -59,6 +57,31 @@ describe("Lista rezerwowa", () => {
       { status: "waitlist_pending", expiresAt: minuteAgo },
       { status: "withdrawn", expiresAt: null },
     ];
-    expect(countSpots({ maxPlayers: 1, organizerPlays: false, signups, now })).toEqual({ taken: 1, free: 0, waitlist: 2 });
+    expect(countSpots({ maxPlayers: 1, organizerPlays: false, signups, now })).toEqual({ taken: 1, free: 0, waitlist: 2, inProgress: 0 });
+  });
+});
+
+describe("WO-16-6: puste miejsca należą się najpierw Liście rezerwowej", () => {
+  const spots = (taken: number, waitlist: number) =>
+    countSpots({
+      maxPlayers: 12,
+      organizerPlays: false,
+      signups: [
+        ...Array.from({ length: taken }, () => confirmed),
+        ...Array.from({ length: waitlist }, (): SpotSignup => ({ status: "waitlist_confirmed", expiresAt: null })),
+      ],
+      now,
+    });
+
+  test("zajęte 11, rezerwa 1: miejsce jest dla rezerwowego", () => {
+    expect(spots(11, 1)).toEqual({ taken: 12, free: 0, waitlist: 0, inProgress: 0 });
+  });
+
+  test("zajęte 11, rezerwa 2: jedna osoba zostaje na rezerwie", () => {
+    expect(spots(11, 2)).toEqual({ taken: 12, free: 0, waitlist: 1, inProgress: 0 });
+  });
+
+  test("zajęte 9, rezerwa 1: dla nowych osób zostają 2 miejsca", () => {
+    expect(spots(9, 1)).toEqual({ taken: 10, free: 2, waitlist: 0, inProgress: 0 });
   });
 });

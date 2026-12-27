@@ -1,9 +1,8 @@
 import "server-only";
 import { and, eq, inArray } from "drizzle-orm";
+import { isUuid } from "@/lib/uuid";
 import { db } from "./index";
 import { games, profiles, signups, venues } from "./schema";
-
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /**
  * Dane Strony Gry dla osoby niezapisanej (SG-01). null, gdy id ma zły format albo nie ma takiej Gry.
@@ -12,8 +11,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
  * (WO-12-2), a z Zapisów są tylko dane do policzenia miejsc, bez imion i e-maili (WO-05-6).
  */
 export async function getGamePage(id: string) {
-  // Na tekst, który nie jest uuid, Postgres odpowiedziałby błędem.
-  if (!UUID.test(id)) return null;
+  if (!isUuid(id)) return null;
 
   const [gameRows, signupRows] = await Promise.all([
     db
@@ -36,6 +34,7 @@ export async function getGamePage(id: string) {
         directions: games.directions,
         courtSector: games.courtSector,
         description: games.description,
+        organizerId: games.organizerId,
         organizerName: profiles.name,
         venue: { name: venues.name, address: venues.address, city: venues.city },
       })

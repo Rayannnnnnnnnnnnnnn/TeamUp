@@ -114,8 +114,13 @@ Wpłata powstaje, gdy Zapis przechodzi w stan confirmed: od razu, po kodzie albo
 
 ## O czym pamiętać przy implementacji
 
-- Wolne miejsca = limit − miejsce Organizatora (gdy gra) − Zapisy confirmed − Zapisy pending przed `expires_at`.
-- Zajęcie miejsca i awans: jedna transakcja z blokadą wiersza Gry (decyzja 16).
+- Puste miejsca = limit − miejsce Organizatora (gdy gra) − Zapisy confirmed − Zapisy pending przed `expires_at`.
+  Należą się najpierw Liście rezerwowej, a dopiero reszta to wolne miejsca dla nowych osób. Liczy to jedna funkcja
+  (`countSpots`), z której korzysta i strona, i serwer przyjmujący zapis.
+- Zajęcie miejsca i awans: jedna transakcja z blokadą wiersza Gry (decyzja 16). Każda zaczyna od `cleanUpGame`
+  w `src/db/signups.ts`, która usuwa wygasłe Zapisy tej Gry; „Zmień e-mail” też kończy się tą funkcją.
+- Czyj jest Zapis tymczasowy: ciasteczko `httpOnly` z id Zapisu, a przy potwierdzeniu także ten sam e-mail w sesji.
+- Wyścigi o miejsce sprawdza `npm run test:db` na Postgresie w Dockerze.
 - Osoba niezalogowana może już mieć aktywny Zapis na tę Grę. Po wpisaniu kodu indeks odrzuci drugi:
   serwer usuwa wtedy Zapis tymczasowy i pokazuje istniejący.
 - `previous_status` pamięta jeden krok wstecz. Gdy przy cofaniu nie wiadomo, do czego wrócić (np. Gracz cofa

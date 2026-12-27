@@ -1,12 +1,28 @@
 import { IconChevronUp, IconPlus, IconRepeat, IconUser } from "@tabler/icons-react";
-import { formatFreeSpots, formatWaitlist } from "@/lib/format";
+import { formatFreeSpots, formatInProgress, formatWaitlist } from "@/lib/format";
 import { Block } from "./block";
 
-type PlayerListProps = { taken: number; free: number; waitlist: number; maxPlayers: number; minPlayers: number | null };
+type PlayerListProps = {
+  taken: number;
+  free: number;
+  waitlist: number;
+  inProgress: number;
+  maxPlayers: number;
+  minPlayers: number | null;
+  /** Osoba jest już na liście, więc nie zachęcamy jej do zapisu */
+  signedUp: boolean;
+};
 
 /** Lista Gry dla osoby niezapisanej: same liczby, bez imion (WO-05-6). Przy pełnej Grze także Lista rezerwowa. */
-export function PlayerList({ taken, free, waitlist, maxPlayers, minPlayers }: PlayerListProps) {
+export function PlayerList({ taken, free, waitlist, inProgress, maxPlayers, minPlayers, signedUp }: PlayerListProps) {
   const isFull = free === 0;
+  const details = [
+    isFull && formatWaitlist(waitlist),
+    inProgress > 0 && formatInProgress(inProgress),
+    !isFull && minPlayers !== null && `minimum ${minPlayers} ${minPlayers === 1 ? "Gracza" : "Graczy"}`,
+    !isFull && !signedUp && inProgress === 0 && "imiona zobaczysz po zapisie",
+  ].filter(Boolean);
+
   // Do 13 kółek mieści się w jednym rzędzie na całą szerokość; więcej łamie się na kolejne rzędy.
   const layout = maxPlayers <= 13 ? "justify-between gap-y-2" : "gap-2";
 
@@ -33,18 +49,9 @@ export function PlayerList({ taken, free, waitlist, maxPlayers, minPlayers }: Pl
       {isFull && <WaitlistQueue count={waitlist} />}
       <div>
         <p className="type-value">{formatFreeSpots(free)}</p>
-        <p className="mt-0.5 type-secondary text-text-muted">
-          {isFull ? (
-            formatWaitlist(waitlist)
-          ) : (
-            <>
-              {minPlayers !== null && `minimum ${minPlayers} ${minPlayers === 1 ? "Gracza" : "Graczy"} · `}
-              imiona zobaczysz po zapisie
-            </>
-          )}
-        </p>
+        {details.length > 0 && <p className="mt-0.5 type-secondary text-text-muted">{details.join(" · ")}</p>}
       </div>
-      {isFull && (
+      {isFull && !signedUp && (
         <div className="flex items-start gap-2.5">
           <IconRepeat aria-hidden size={18} className="mt-px shrink-0 text-text-muted" />
           <p className="type-secondary text-text-secondary">

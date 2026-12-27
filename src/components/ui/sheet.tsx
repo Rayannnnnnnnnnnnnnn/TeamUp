@@ -5,23 +5,27 @@
 
 import { IconX } from "@tabler/icons-react";
 import { Dialog } from "radix-ui";
-import { useRef, type ReactNode } from "react";
+import { useRef, type ReactNode, type RefObject } from "react";
 import { SheetBall, SheetCard, sheetClasses, sheetCloseClasses } from "./sheet-surface";
 
-type SheetProps = {
-  title: string;
-  /** Krótki tekst pod tytułem, czytany po otwarciu */
-  description?: ReactNode;
-  children?: ReactNode;
-  /** Przycisk główny: stoi na piłce, pod kartą */
-  footer?: ReactNode;
+type SheetWindowProps = {
+  /** Jeden SheetStep. Podmiana kroku zmienia tylko treść karty, a okno i fokus zostają na miejscu. */
+  children: ReactNode;
+  /** Czy obecny krok ma description */
+  described?: boolean;
   /** Przycisk otwierający. Bez niego arkuszem steruje rodzic przez open i onOpenChange. */
   trigger?: ReactNode;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
+  /**
+   * Dokąd wraca fokus po zamknięciu. Potrzebne, gdy krok sam ustawia fokus w polu (autoFocus) albo arkusz
+   * otwiera się razem ze stroną: wtedy okno nie wie, co je otworzyło.
+   */
+  returnFocusRef?: RefObject<HTMLElement | null>;
 };
 
-export function Sheet({ title, description, children, footer, trigger, open, onOpenChange }: SheetProps) {
+/** Samo okno arkusza, do treści w kilku krokach (np. SG-03 → SG-04). Do jednego kroku wystarczy Sheet. */
+export function SheetWindow({ children, described = false, trigger, open, onOpenChange, returnFocusRef }: SheetWindowProps) {
   // Radix oddaje fokus tylko do swojego przycisku otwierającego. Zapamiętujemy element sami,
   // żeby po zamknięciu fokus wrócił także wtedy, gdy arkusz otworzył rodzic.
   const opener = useRef<HTMLElement | null>(null);
@@ -32,31 +36,57 @@ export function Sheet({ title, description, children, footer, trigger, open, onO
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-overlay backdrop-blur-[6px]" />
         <Dialog.Content
-          {...(description ? {} : { "aria-describedby": undefined })}
+          {...(described ? {} : { "aria-describedby": undefined })}
           onOpenAutoFocus={() => {
             opener.current = document.activeElement as HTMLElement | null;
           }}
           onCloseAutoFocus={(event) => {
             event.preventDefault();
-            opener.current?.focus();
+            (returnFocusRef?.current ?? opener.current)?.focus();
           }}
           className={`fixed inset-x-0 bottom-0 z-50 max-h-dvh ${sheetClasses}`}
         >
           <SheetBall />
-          <SheetCard
-            title={<Dialog.Title>{title}</Dialog.Title>}
-            close={
-              <Dialog.Close aria-label="Zamknij" className={sheetCloseClasses}>
-                <IconX aria-hidden size={20} />
-              </Dialog.Close>
-            }
-            description={description && <Dialog.Description>{description}</Dialog.Description>}
-            footer={footer}
-          >
-            {children}
-          </SheetCard>
+          {children}
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>
+  );
+}
+
+type SheetStepProps = {
+  title: string;
+  /** Krótki tekst pod tytułem, czytany po otwarciu */
+  description?: ReactNode;
+  children?: ReactNode;
+  /** Przycisk główny: stoi na piłce, pod kartą */
+  footer?: ReactNode;
+};
+
+/** Karta z tytułem i X oraz przycisk pod nią. Działa tylko w SheetWindow. */
+export function SheetStep({ title, description, children, footer }: SheetStepProps) {
+  return (
+    <SheetCard
+      title={<Dialog.Title>{title}</Dialog.Title>}
+      close={
+        <Dialog.Close aria-label="Zamknij" className={sheetCloseClasses}>
+          <IconX aria-hidden size={20} />
+        </Dialog.Close>
+      }
+      description={description && <Dialog.Description>{description}</Dialog.Description>}
+      footer={footer}
+    >
+      {children}
+    </SheetCard>
+  );
+}
+
+type SheetProps = SheetStepProps & Pick<SheetWindowProps, "trigger" | "open" | "onOpenChange">;
+
+export function Sheet({ trigger, open, onOpenChange, ...step }: SheetProps) {
+  return (
+    <SheetWindow trigger={trigger} open={open} onOpenChange={onOpenChange} described={Boolean(step.description)}>
+      <SheetStep {...step} />
+    </SheetWindow>
   );
 }

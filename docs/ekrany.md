@@ -84,19 +84,23 @@ Jak SG-01, ale **widzi** liczbę osób na Liście rezerwowej zamiast wolnych mie
 
 **Widzi:** pola Imię i E-mail, wybór BLIK albo gotówka (tylko gdy Organizator dopuścił gotówkę), „Mam kartę Multisport” (tylko gdy Gra ma Cenę dla posiadaczy karty), informację o przetwarzaniu danych (RODO). **Robi:** wpisuje dane, wybiera sposób płatności, Dalej albo Wstecz.
 
-**Uwagi:** zalogowany Gracz pomija imię i e-mail (WO-15-1), ale nadal wybiera sposób płatności i kartę – ten sam arkusz z samymi wyborami. Osoba z Kontem, ale niezalogowana, zapisuje się tak samo; kod z e-maila potwierdza adres (decyzja 165).
+**Uwagi:** zalogowany Gracz pomija imię i e-mail (WO-15-1), ale nadal wybiera sposób płatności i kartę – ten sam arkusz z samymi wyborami. Osoba z Kontem, ale niezalogowana, zapisuje się tak samo; kod z e-maila potwierdza adres (decyzja 165). Kto potwierdził e-mail, ale nie ma jeszcze Konta, podaje tylko imię; Konto powstaje razem z Zapisem. Zamiast hi-fi „[Informacja o przetwarzaniu danych i link do regulaminu]” jest zdanie: „Imię zobaczą Organizator i Gracze z listy, a e-mail posłuży do potwierdzenia zapisu i wiadomości o Grze.” Organizator nie zapisuje się na własną Grę (decyzja 177): zamiast przycisku widzi „To Twoja Gra”.
+
+**Odmowy:** w tym samym arkuszu, np. „Ktoś był szybszy”. O tym, że e-mail jest już zapisany albo usunięty z Gry (WO-06-7), osoba niezalogowana dowiaduje się dopiero po kodzie, żeby nikt nie sprawdził cudzego adresu.
 
 ### SG-04 Zapis: potwierdzenie kodem z e-maila (2 min)
 **Kto:** osoba niezalogowana. **WO:** WO-15-2, WO-15-3, WO-15-5, WO-26-4, WO-04-5.
 
 **Widzi:** informację, że jest zapisany i miejsce jest trzymane, licznik 2 minut i co się stanie po jego upływie, pole na kod, Listę Gry z samymi liczbami (siebie jako „1 osoba w trakcie zapisu”). **Robi:** wpisuje kod, Potwierdź, Wyślij kod ponownie, Zmień e-mail.
 
-**Uwagi:** ten sam ekran przy zapisie na Listę rezerwową (WO-16-2, WO-16-3) – inny komunikat. Po upływie czasu → SG-05. Gdy Organizator odwoła Grę w trakcie: kod można dokończyć, ale zapis nie jest możliwy (WO-04-5).
+**Uwagi:** kod wysyła się sam po szóstej cyfrze, jak w LG-02. Nowy kod nie wydłuża 2 minut. „Zmień e-mail” zwalnia miejsce i wraca do SG-03 z wpisanymi danymi. Po zamknięciu arkusza miejsce dalej czeka, a przycisk na stronie to „Potwierdź zapis”; po odświeżeniu arkusz otwiera się sam. Po kodzie strona pokazuje „Jesteś na Liście Gry” (imiona, kwota i BLIK: SG-06). Ten sam ekran przy zapisie na Listę rezerwową (WO-16-2, WO-16-3) – inny komunikat. Po upływie czasu → SG-05. Gdy Organizator odwoła Grę w trakcie: kod można dokończyć, ale zapis nie jest możliwy (WO-04-5).
 
 ### SG-05 Zapis wygasł
 **Kto:** osoba niezalogowana. **WO:** WO-15-5, WO-16-5.
 
 Jak SG-01 albo SG-02 (zależnie od wolnych miejsc), ale **widzi** informację, że czas minął i miejsce zostało zwolnione. **Robi:** Zapisz się ponownie.
+
+**Uwagi:** widać ją przez godzinę od zapisu, także po odświeżeniu i powrocie z poczty. Kto zdążył potwierdzić e-mail, ale nie zdążył z miejscem, jest już zalogowany i zapisuje się bez kodu.
 
 ### SG-06 Na Liście Gry, BLIK: Do zapłaty (wariant bazowy zapisanego Gracza)
 **Kto:** Gracz. **WO:** WO-26-1, WO-12-1, WO-12-3, WO-12-7, WO-19-1, WO-01-11, WO-30-1.

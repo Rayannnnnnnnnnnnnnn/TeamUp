@@ -19,6 +19,7 @@ Jeden autor, budżet zerowy (darmowe plany usług), Polska, interfejs po polsku,
 ## Komendy
 - Dev: npm run dev | Build: npm run build | Lint: npm run lint | Typecheck: npx tsc --noEmit
 - Testy: npm test (Vitest), pojedynczy plik: npx vitest run <ścieżka>
+- Testy na prawdziwej bazie (wyścig o miejsce): npm run test:db, wymaga włączonego Dockera
 - Nowa migracja: npx supabase migration new <nazwa> → próba: npx supabase db push --remote --dry-run
   → po mojej zgodzie: npx supabase db push --remote (bez --remote celuje w bazę lokalną)
 - Po każdej migracji: npm run db:pull (generuje src/db/schema.ts i relations.ts; tych dwóch plików nie edytuj ręcznie)
