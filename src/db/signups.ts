@@ -20,7 +20,7 @@ async function lockGame(tx: Tx, gameId: string) {
 
 /**
  * Blokuje Grę i usuwa jej wygasłe Zapisy tymczasowe (WO-15-5). Jedyne miejsce, w którym zwalnia się trzymane
- * miejsce: teraz woła ją zapis, potem także zadanie czasowe (ARCH-3), a awans z Listy rezerwowej dojdzie tutaj.
+ * miejsce: woła ją zapis i zadanie czasowe (tasks.ts), a awans z Listy rezerwowej dojdzie tutaj.
  */
 export async function cleanUpGame(tx: Tx, gameId: string) {
   const game = await lockGame(tx, gameId);
