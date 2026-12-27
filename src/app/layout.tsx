@@ -11,7 +11,7 @@ const soniano = localFont({ src: "./fonts/SonianoSansUnicode-Regular.woff2", wei
 
 // Pełny adres serwisu: podgląd linku wymaga adresów https, a w kodzie podajemy same ścieżki.
 // VERCEL_PROJECT_PRODUCTION_URL ustawia Vercel; bez niej, np. lokalnie, zostaje adres wdrożenia.
-const siteUrl = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "team-up-bay.vercel.app"}`;
+const siteUrl = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "letsteamup.pl"}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

@@ -6,20 +6,24 @@ import { getProfile } from "@/db/profiles";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 /**
- * Id osoby z potwierdzonym e-mailem albo null. getClaims sprawdza podpis i ważność tokenu,
+ * Id i e-mail osoby, która potwierdziła adres kodem, albo null. getClaims sprawdza podpis i ważność tokenu,
  * więc podrobione ciasteczko nic nie da (samo getSession by mu uwierzyło).
  * cache(): w jednym wejściu na stronę sprawdzamy to raz.
  *
  * Nie wołaj tego w try/catch: Next przerywa tu przygotowywanie strony z wyprzedzeniem i musi to zauważyć.
  */
-export const getSessionUserId = cache(async (): Promise<string | null> => {
+export const getSessionUser = cache(async (): Promise<{ id: string; email: string } | null> => {
   // Supabase porównuje ważność tokenu z zegarem, a na to Next pozwala dopiero przy prawdziwym wejściu,
   // nie wtedy, gdy przygotowuje stronę z wyprzedzeniem dla widocznego linku.
   await connection();
   const supabase = await createSupabaseServerClient();
   const { data } = await supabase.auth.getClaims();
-  return data?.claims.sub ?? null;
+  return data ? { id: data.claims.sub, email: data.claims.email ?? "" } : null;
 });
+
+export async function getSessionUserId(): Promise<string | null> {
+  return (await getSessionUser())?.id ?? null;
+}
 
 /** Konto osoby o id ze sprawdzonej sesji: null, gdy nie podała jeszcze imienia, "error" przy awarii bazy. */
 export async function loadProfile(userId: string) {

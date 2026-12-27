@@ -30,10 +30,22 @@ export function formatFreeSpots(count: number): string {
   return `${count} wolnych miejsc`;
 }
 
+function formatPeople(count: number): string {
+  const form = plural.select(count);
+  return `${count} ${form === "one" ? "osoba" : form === "few" ? "osoby" : "osób"}`;
+}
+
 /** „Lista rezerwowa jest pusta”, „1 osoba na Liście rezerwowej”, „2 osoby…”, „5 osób…” */
 export function formatWaitlist(count: number): string {
-  if (count === 0) return "Lista rezerwowa jest pusta";
-  const form = plural.select(count);
-  const people = form === "one" ? "osoba" : form === "few" ? "osoby" : "osób";
-  return `${count} ${people} na Liście rezerwowej`;
+  return count === 0 ? "Lista rezerwowa jest pusta" : `${formatPeople(count)} na Liście rezerwowej`;
+}
+
+/** „1 osoba w trakcie zapisu” (WO-15-2) */
+export function formatInProgress(count: number): string {
+  return `${formatPeople(count)} w trakcie zapisu`;
+}
+
+/** 107 sekund: „1:47” */
+export function formatCountdown(seconds: number): string {
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 }

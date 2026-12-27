@@ -13,7 +13,7 @@ const colorGroups: { role: string; tokens: string[] }[] = [
   { role: "Tekst", tokens: ["text", "text-secondary", "text-muted"] },
   {
     role: "Teal z logo",
-    tokens: ["banner-top", "banner-mid", "banner-bottom", "on-banner", "on-banner-muted", "teal", "selected-top", "selected-bottom", "slot-empty"],
+    tokens: ["banner-top", "banner-mid", "banner-bottom", "on-banner", "on-banner-muted", "teal", "selected-top", "selected-bottom", "slot-empty", "ball-base"],
   },
   { role: "Koral z logo", tokens: ["accent", "accent-text", "focus"] },
   { role: "Kreda", tokens: ["primary-top", "primary-mid", "primary-end", "on-primary"] },

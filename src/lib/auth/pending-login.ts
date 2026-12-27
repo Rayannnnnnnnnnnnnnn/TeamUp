@@ -5,7 +5,8 @@ export type PendingLogin = { email: string; sentAt: number };
 
 const KEY = "teamup-logowanie";
 const KEEP_MS = 60 * 60 * 1000;
-const RESEND_SECONDS = 60; // limit Supabase: jeden kod na minutę dla jednej osoby
+/** Co ile sekund można poprosić o kolejny kod, przy logowaniu i zapisie. Supabase musi mieć ustawione tyle samo albo mniej. */
+export const RESEND_SECONDS = 30;
 
 export function parsePendingLogin(raw: string | null): PendingLogin | null {
   if (!raw) return null;

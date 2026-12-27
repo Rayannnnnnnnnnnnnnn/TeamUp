@@ -1,11 +1,13 @@
 // Dane testowe do Strony Gry: Konto, jeden Obiekt sportowy i po jednej Grze na każdy wygląd strony.
 // Uruchomienie: node scripts/dane-testowe.mjs <id użytkownika z Supabase Auth>
-// Można uruchamiać wielokrotnie: Obiekt, Gry i Zapisy mają stałe id, więc są aktualizowane
-// (razem z terminami), a nie dodawane.
+// Można uruchamiać wielokrotnie: Obiekt i Gry mają stałe id, więc są aktualizowane (razem z terminami),
+// a nie dodawane. Zapisy i Wpłaty w tych testowych Grach skrypt za każdym razem usuwa i tworzy od nowa,
+// żeby można było jeszcze raz przećwiczyć zapis. Innych Gier nie rusza.
 import postgres from "postgres";
 
 const ID_OBIEKTU = "5b0c2f1e-7a44-4d0a-9c31-0a1b2c3d4e01";
 const ID_GRY_PELNEJ = "5b0c2f1e-7a44-4d0a-9c31-0a1b2c3d4e03";
+const ID_GRY_Z_OSTATNIM_MIEJSCEM = "5b0c2f1e-7a44-4d0a-9c31-0a1b2c3d4e08";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 // Błąd z treścią napisaną przez nas, więc można ją bezpiecznie wypisać.
@@ -40,6 +42,12 @@ const gry = (sql) => [
     id: ID_GRY_PELNEJ,
     poczatek: dzien(sql, 8, "19:30"),
     koniec: dzien(sql, 8, "21:00"),
+  },
+  {
+    opis: "Ostatnie wolne miejsce",
+    id: ID_GRY_Z_OSTATNIM_MIEJSCEM,
+    poczatek: dzien(sql, 6, "19:30"),
+    koniec: dzien(sql, 6, "21:00"),
   },
   {
     opis: "Odwołana z powodem (SG-14)",
@@ -94,7 +102,10 @@ async function zapiszDane(sql, idKonta) {
         name = excluded.name, address = excluded.address, city = excluded.city`;
 
     for (const gra of gry(tx)) await zapiszGre(tx, idKonta, gra);
-    await zapelnijGre(tx);
+    await wyczyscZapisy(tx);
+    // Organizator gra, więc do limitu 12 brakuje 11 Zapisów; kolejne dwa trafiają na Listę rezerwową.
+    await zapelnijGre(tx, ID_GRY_PELNEJ, 13);
+    await zapelnijGre(tx, ID_GRY_Z_OSTATNIM_MIEJSCEM, 10);
   });
 }
 
@@ -126,27 +137,28 @@ async function zapiszGre(tx, idKonta, { id, poczatek, koniec, stan = "planned", 
       status = excluded.status, cancel_reason = excluded.cancel_reason`;
 }
 
-// Organizator gra, więc do limitu 12 brakuje 11 Zapisów; kolejne dwa trafiają na Listę rezerwową.
-// To Zapisy tymczasowe ważne przez rok: tylko takie mogą istnieć bez Konta.
-async function zapelnijGre(tx) {
+// Tylko Zapisy i Wpłaty Gier z listy na górze pliku.
+async function wyczyscZapisy(tx) {
+  const idGier = gry(tx).map(({ id }) => id);
   await tx`
-    insert into public.signups (
-      id, game_id, name, email, expires_at, waitlisted_at, payment_method, status
-    )
+    delete from public.payments
+    where signup_id in (select id from public.signups where game_id in ${tx(idGier)})`;
+  await tx`delete from public.signups where game_id in ${tx(idGier)}`;
+}
+
+// Zapisy tymczasowe ważne przez rok: tylko takie mogą istnieć bez Konta.
+async function zapelnijGre(tx, idGry, ileOsob) {
+  await tx`
+    insert into public.signups (game_id, name, email, expires_at, waitlisted_at, payment_method, status)
     select
-      ('5b0c2f1e-7a44-4d0a-9c31-0a1b2c3d' || lpad(n::text, 4, '0'))::uuid,
-      ${ID_GRY_PELNEJ}::uuid,
+      ${idGry}::uuid,
       'Testowy Gracz ' || n,
       'gracz' || n || '@example.com',
       now() + interval '1 year',
       case when n > 11 then now() + n * interval '1 second' end,
       'blik',
       (case when n > 11 then 'waitlist_pending' else 'pending' end)::public.signup_status
-    from generate_series(1, 13) as n
-    on conflict (id) do update set
-      game_id = excluded.game_id, player_id = null, name = excluded.name, email = excluded.email,
-      expires_at = excluded.expires_at, waitlisted_at = excluded.waitlisted_at, withdrawn_at = null,
-      payment_method = excluded.payment_method, status = excluded.status`;
+    from generate_series(1, ${ileOsob}::int) as n`;
 }
 
 async function main() {

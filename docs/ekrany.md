@@ -1,7 +1,7 @@
 # TeamUp – ekrany
 
 Źródło: arkusz „TeamUp – lista ekranów MVP” (stan 16.12.2026) i kanwa „TeamUp – Ekrany” (hi-fi).
-Każdy ekran ma kod (SG, DG, MG, LG). Szukaj po kodzie albo po WO.
+Każdy ekran ma kod (SG, DG, MG, OG, LG). Szukaj po kodzie albo po WO.
 
 - **MVP** = priorytet wysoki. Ekrany z priorytetem średnim są zaprojektowane, ale w MVP ich nie implementujemy.
 - **Hi-fi**: plik HTML w `docs/ekrany/` (motyw ciemny, szerokość 390 px). To wzorzec wyglądu,
@@ -9,7 +9,8 @@ Każdy ekran ma kod (SG, DG, MG, LG). Szukaj po kodzie albo po WO.
   wartości na tokeny i komponenty z `docs/design-system.md` (tabela „hex → token” na końcu tamtego pliku).
   Teksty w plikach (np. „Hala Wisła”, „Rayan organizuje”) to dane przykładowe.
 - **Status**: Hi-fi (gotowy projekt), Zweryfikowane (ustalone bez hi-fi – projektuj według design systemu),
-  Do weryfikacji (zawartość ustalona, wygląd do zaprojektowania przy implementacji).
+  Do weryfikacji (zawartość ustalona, wygląd do zaprojektowania przy implementacji),
+  Do zaprojektowania (zawartość wypisana z historii, układ i wygląd dopiero powstaną).
 - Błędy walidacji, stany ładowania i puste pola to warianty komponentów, nie osobne ekrany.
 
 ## Spis
@@ -52,6 +53,7 @@ Każdy ekran ma kod (SG, DG, MG, LG). Szukaj po kodzie albo po WO.
 | MG-06 | Moje Gry | Seria Gier: szczegóły | tak | Do weryfikacji | – |
 | MG-07 | Moje Gry | okno: wyłączenie Serii Gier | tak | Do weryfikacji | – |
 | MG-08 | Moje Gry | niezalogowany | tak | Do weryfikacji | – |
+| OG-01 | Panel Gry Organizatora | Lista Gry, Wpłaty i działania | tak | Do zaprojektowania | – |
 | LG-01 | Logowanie | podanie e-maila | tak | Do weryfikacji | – |
 | LG-02 | Logowanie | kod z e-maila | tak | Do weryfikacji | – |
 | LG-03 | Logowanie | e-mail bez Konta: założenie Konta | tak | Do weryfikacji | – |
@@ -84,19 +86,25 @@ Jak SG-01, ale **widzi** liczbę osób na Liście rezerwowej zamiast wolnych mie
 
 **Widzi:** pola Imię i E-mail, wybór BLIK albo gotówka (tylko gdy Organizator dopuścił gotówkę), „Mam kartę Multisport” (tylko gdy Gra ma Cenę dla posiadaczy karty), informację o przetwarzaniu danych (RODO). **Robi:** wpisuje dane, wybiera sposób płatności, Dalej albo Wstecz.
 
-**Uwagi:** zalogowany Gracz pomija imię i e-mail (WO-15-1), ale nadal wybiera sposób płatności i kartę – ten sam arkusz z samymi wyborami. Osoba z Kontem, ale niezalogowana, zapisuje się tak samo; kod z e-maila potwierdza adres (decyzja 165).
+**Uwagi:** zalogowany Gracz pomija imię i e-mail (WO-15-1), ale nadal wybiera sposób płatności i kartę – ten sam arkusz z samymi wyborami. Osoba z Kontem, ale niezalogowana, zapisuje się tak samo; kod z e-maila potwierdza adres (decyzja 165). Kto potwierdził e-mail, ale nie ma jeszcze Konta, podaje tylko imię; Konto powstaje razem z Zapisem. Zamiast hi-fi „[Informacja o przetwarzaniu danych i link do regulaminu]” jest zdanie: „Imię zobaczą Organizator i Gracze z listy, a e-mail posłuży do potwierdzenia zapisu i wiadomości o Grze.” Organizator nie zapisuje się na własną Grę (decyzja 177): zamiast przycisku widzi „To Twoja Gra”.
+
+**Mieści się bez przewijania** na 390×660 (iPhone z paskami przeglądarki). Dlatego pod Imieniem nie ma podpowiedzi (to samo mówi zdanie o danych), a pod E-mailem jest jedna linia: „Wyślemy kod. Masz Konto? Wpisz ten sam e-mail.” Gdy trzeba przewijać, dół karty zanika.
+
+**Po zapisie i odmowy:** w tym samym arkuszu. Po zapisie „Jesteś na Liście Gry”, termin, miejsce i „Zobacz Grę” (tylko raz, komunikat na stronie zostaje); odmowa to np. „Ktoś był szybszy” i „Wróć do Gry”. O tym, że e-mail jest już zapisany albo usunięty z Gry (WO-06-7), osoba niezalogowana dowiaduje się dopiero po kodzie, żeby nikt nie sprawdził cudzego adresu.
 
 ### SG-04 Zapis: potwierdzenie kodem z e-maila (2 min)
 **Kto:** osoba niezalogowana. **WO:** WO-15-2, WO-15-3, WO-15-5, WO-26-4, WO-04-5.
 
 **Widzi:** informację, że jest zapisany i miejsce jest trzymane, licznik 2 minut i co się stanie po jego upływie, pole na kod, Listę Gry z samymi liczbami (siebie jako „1 osoba w trakcie zapisu”). **Robi:** wpisuje kod, Potwierdź, Wyślij kod ponownie, Zmień e-mail.
 
-**Uwagi:** ten sam ekran przy zapisie na Listę rezerwową (WO-16-2, WO-16-3) – inny komunikat. Po upływie czasu → SG-05. Gdy Organizator odwoła Grę w trakcie: kod można dokończyć, ale zapis nie jest możliwy (WO-04-5).
+**Uwagi:** kod wysyła się sam po szóstej cyfrze, jak w LG-02. Nowy kod nie wydłuża 2 minut. Na dole ramki z licznikiem jest pasek czasu w `teal`; przez ostatnie 10 s pasek i licznik są w `accent`. „Zmień e-mail” zwalnia miejsce i wraca do SG-03 z wpisanymi danymi. Po zamknięciu arkusza miejsce dalej czeka, a przycisk na stronie to „Potwierdź zapis”; po odświeżeniu arkusz otwiera się sam. Po kodzie arkusz i strona pokazują „Jesteś na Liście Gry” (imiona, kwota i BLIK: SG-06). Ten sam ekran przy zapisie na Listę rezerwową (WO-16-2, WO-16-3) – inny komunikat. Po upływie czasu → SG-05. Gdy Organizator odwoła Grę w trakcie: kod można dokończyć, ale zapis nie jest możliwy (WO-04-5).
 
 ### SG-05 Zapis wygasł
 **Kto:** osoba niezalogowana. **WO:** WO-15-5, WO-16-5.
 
 Jak SG-01 albo SG-02 (zależnie od wolnych miejsc), ale **widzi** informację, że czas minął i miejsce zostało zwolnione. **Robi:** Zapisz się ponownie.
+
+**Uwagi:** najpierw w arkuszu, raz: „Czas minął, zwolniliśmy miejsce” i „Zapisz się ponownie”, które otwiera formularz z wpisanymi danymi, a bez wolnych miejsc „Wróć do Gry”. Na stronie widać ją przez godzinę od zapisu, także po odświeżeniu i powrocie z poczty. Kto zdążył potwierdzić e-mail, ale nie zdążył z miejscem, jest już zalogowany i zapisuje się bez kodu.
 
 ### SG-06 Na Liście Gry, BLIK: Do zapłaty (wariant bazowy zapisanego Gracza)
 **Kto:** Gracz. **WO:** WO-26-1, WO-12-1, WO-12-3, WO-12-7, WO-19-1, WO-01-11, WO-30-1.
@@ -262,7 +270,7 @@ Zamiast listy informacja, że nie ma jeszcze Gier i że do Gry dołącza się z 
 ### MG-03 Organizuję: widok Gier
 **Kto:** Organizator. **WO:** WO-28-1, WO-28-2, WO-28-3.
 
-**Widzi:** przełącznik Gram / Organizuję (aktywne Organizuję); przełącznik widoków Gry / Serie Gier; przycisk Dodaj Grę; nadchodzące Gry, a pod nimi historię wszystkich Gier od najnowszej: termin, Obiekt sportowy, liczba zapisanych i limit miejsc, oznaczenie: zaplanowana, rozpoczęta, zakończona albo odwołana (decyzja 155). **Robi:** wchodzi w Grę (panel Gry Organizatora), Dodaj Grę, przełącza na Serie Gier albo Gram.
+**Widzi:** przełącznik Gram / Organizuję (aktywne Organizuję); przełącznik widoków Gry / Serie Gier; przycisk Dodaj Grę; nadchodzące Gry, a pod nimi historię wszystkich Gier od najnowszej: termin, Obiekt sportowy, liczba zapisanych i limit miejsc, oznaczenie: zaplanowana, rozpoczęta, zakończona albo odwołana (decyzja 155). **Robi:** wchodzi w Grę (panel Gry Organizatora, OG-01), Dodaj Grę, przełącza na Serie Gier albo Gram.
 
 **Uwagi:** dwa poziomy przełączników – sprawdzić, czy nie mylą.
 
@@ -297,6 +305,33 @@ Informacja, że Moje Gry są dostępne po zalogowaniu, i przycisk Zaloguj się.
 
 ---
 
+## Panel Gry Organizatora
+
+### OG-01 Panel Gry Organizatora
+**Kto:** Organizator. **Status:** Do zaprojektowania, w MVP (Sprint 2).
+**Historie (priorytet wysoki):** HU-03, HU-04, HU-05, HU-06, HU-08, HU-11, HU-28.
+**WO:** WO-28-4, WO-08-1 … WO-08-4, WO-11-1 … WO-11-8, WO-06-1, WO-06-2, WO-06-9, WO-06-10, WO-04-2, WO-04-3, WO-04-7, WO-04-9 … WO-04-11, WO-05-2, WO-03-1, WO-03-5, WO-19-1.
+
+**Widzi:**
+- termin, Obiekt sportowy, stan Gry, liczbę zapisanych i limit miejsc;
+- Graczy z Listy Gry: imię, sposób płatności i status Wpłaty (HU-08); gotówka ma status „Do zapłaty”, bo rozlicza się na miejscu;
+- Graczy z Listy rezerwowej, bez opcji usunięcia (WO-28-4, WO-06-9);
+- wypisanych i usuniętych ze statusem Wpłaty, bo od niego zależy, komu oddać pieniądze („Do zwrotu”).
+
+**Robi:**
+- potwierdza Wpłatę suwakiem albo oznacza ją jako „Niepotwierdzona”, może to cofnąć (HU-11); także bez „BLIK wysłany” od Gracza i po rozpoczęciu Gry;
+- usuwa Gracza z Listy Gry, z powodem albo bez, tylko do rozpoczęcia Gry (HU-06);
+- odwołuje Grę, z powodem albo bez, tylko do rozpoczęcia; najpierw rozstrzyga Wpłaty „Czeka na potwierdzenie”, a potem widzi, komu oddać pieniądze (HU-04);
+- kopiuje link i treść posta z aktualną liczbą wolnych miejsc (HU-05); nie przy odwołanej Grze;
+- włącza Serię Gier dla tej Gry albo ją wyłącza (HU-03).
+
+**Uwagi:**
+- Wejście z MG-03. Do ustalenia przy projektowaniu: osobny adres czy Strona Gry w wersji dla Organizatora (dziś widzi tam tylko „To Twoja Gra”).
+- Potwierdzenia według zasady gestów z MG-07: suwak dla Wpłaty, okno dla usunięcia Gracza i odwołania Gry.
+- Poza MVP (priorytet średni): edycja Informacji dodatkowych (HU-02), wiadomości o niepełnym składzie (HU-07), Wypłata (HU-09), zmiana Gry na publiczną (WO-28-9).
+
+---
+
 ## Logowanie
 
 Wejścia: Moje Gry, Zgłoszenie, krok 3 online w Dodaj Grę. Hasło to druga iteracja (decyzja 7) – w MVP zawsze kod.
@@ -311,7 +346,7 @@ Tytuł „Zaloguj się”, pole E-mail, Wyślij kod. Zaloguj przez Google wchodz
 ### LG-02 Kod z e-maila
 **Kto:** osoba niezalogowana. **WO:** decyzja 7.
 
-Tytuł „Wpisz kod z e-maila”, informacja, na jaki adres wysłano kod, pole na 6-cyfrowy kod, Wyślij kod ponownie, Zmień e-mail, Potwierdź. Po zalogowaniu powrót tam, skąd przyszedł. Błędny albo wygasły kod to stan pola. Kod wysyła się sam po szóstej cyfrze (także po wklejeniu i podpowiedzi z klawiatury), a „Potwierdź” zostaje. Po błędzie kod zostaje w polu; odrzucony kod wysyła się ponownie dopiero po zmianie cyfr. „Wyślij kod ponownie” działa po 60 s. Odświeżenie strony wraca do tego kroku (do godziny). Po dobrym kodzie krok zostaje na ekranie z przyciskiem „Loguję…”, aż pojawi się imię (LG-03) albo strona, na którą osoba wraca.
+Tytuł „Wpisz kod z e-maila”, informacja, na jaki adres wysłano kod, pole na 6-cyfrowy kod, Wyślij kod ponownie, Zmień e-mail, Potwierdź. Po zalogowaniu powrót tam, skąd przyszedł. Błędny albo wygasły kod to stan pola. Kod wysyła się sam po szóstej cyfrze (także po wklejeniu i podpowiedzi z klawiatury), a „Potwierdź” zostaje. Po błędzie kod zostaje w polu; odrzucony kod wysyła się ponownie dopiero po zmianie cyfr. „Wyślij kod ponownie” działa po 30 s, tak samo w SG-04. Odświeżenie strony wraca do tego kroku (do godziny). Po dobrym kodzie krok zostaje na ekranie z przyciskiem „Loguję…”, aż pojawi się imię (LG-03) albo strona, na którą osoba wraca.
 
 ### LG-03 E-mail bez Konta: założenie Konta
 **Kto:** osoba bez Konta. **WO:** decyzje 3, 7.

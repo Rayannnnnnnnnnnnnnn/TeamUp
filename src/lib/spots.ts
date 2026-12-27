@@ -16,21 +16,29 @@ type SpotsInput = {
   now: Date;
 };
 
-type Spots = {
+export type Spots = {
   taken: number;
+  /** Miejsca dla nowych osób */
   free: number;
   /** Liczba osób na Liście rezerwowej */
   waitlist: number;
+  /** Ile z zajętych miejsc trzymamy dla osób w trakcie zapisu (WO-15-2) */
+  inProgress: number;
 };
 
 /**
  * Zajęte i wolne miejsca w Grze oraz długość Listy rezerwowej. Miejsce zajmują: Organizator (gdy gra),
  * Zapisy confirmed oraz Zapisy pending, którym nie minął jeszcze czas na potwierdzenie.
  * Tak samo na Liście rezerwowej: waitlist_confirmed i waitlist_pending przed upływem czasu.
+ *
+ * Puste miejsca należą się najpierw Liście rezerwowej, a dopiero reszta nowym osobom. To sam rachunek,
+ * w bazie nikt nie zmienia listy. Korzysta z niego i strona, i serwer przyjmujący zapis,
+ * więc nowa osoba nie zajmie miejsca, którego strona jej nie pokazała.
  */
 export function countSpots({ maxPlayers, organizerPlays, signups, now }: SpotsInput): Spots {
   let taken = 0;
   let waitlist = 0;
+  let inProgress = 0;
 
   if (organizerPlays) {
     taken++;
@@ -42,10 +50,30 @@ export function countSpots({ maxPlayers, organizerPlays, signups, now }: SpotsIn
     if (status === "confirmed" || (status === "pending" && isHeld)) {
       taken++;
     }
+    if (status === "pending" && isHeld) {
+      inProgress++;
+    }
     if (status === "waitlist_confirmed" || (status === "waitlist_pending" && isHeld)) {
       waitlist++;
     }
   }
 
-  return { taken, free: Math.max(0, maxPlayers - taken), waitlist };
+  const movingUp = Math.min(Math.max(0, maxPlayers - taken), waitlist);
+  taken += movingUp;
+  waitlist -= movingUp;
+
+  return { taken, free: Math.max(0, maxPlayers - taken), waitlist, inProgress };
+}
+
+export type Spot = "own" | "taken" | "in_progress" | "free";
+
+/** Kółka na Liście Gry, od lewej: miejsce oglądającej osoby, pozostałe zajęte, trzymane w trakcie zapisu, wolne. */
+export function listSpots({ taken, free, inProgress, hasOwn }: Pick<Spots, "taken" | "free" | "inProgress"> & { hasOwn: boolean }): Spot[] {
+  const others = Math.max(0, taken - inProgress - (hasOwn ? 1 : 0));
+  return [
+    ...(hasOwn ? (["own"] as const) : []),
+    ...Array<Spot>(others).fill("taken"),
+    ...Array<Spot>(inProgress).fill("in_progress"),
+    ...Array<Spot>(free).fill("free"),
+  ];
 }
