@@ -90,14 +90,14 @@ Jak SG-01, ale **widzi** liczbę osób na Liście rezerwowej zamiast wolnych mie
 
 **Mieści się bez przewijania** na 390×660 (iPhone z paskami przeglądarki). Dlatego pod Imieniem nie ma podpowiedzi (to samo mówi zdanie o danych), a pod E-mailem jest jedna linia: „Wyślemy kod. Masz Konto? Wpisz ten sam e-mail.” Gdy trzeba przewijać, dół karty zanika.
 
-**Po zapisie i odmowy:** w tym samym arkuszu. Po zapisie „Jesteś na Liście Gry”, termin, miejsce i „Zobacz Grę” (tylko raz, komunikat na stronie zostaje); odmowa to np. „Ktoś był szybszy” i „Wróć do Gry”. O tym, że e-mail jest już zapisany albo usunięty z Gry (WO-06-7), osoba niezalogowana dowiaduje się dopiero po kodzie, żeby nikt nie sprawdził cudzego adresu.
+**Po zapisie i odmowy:** w tym samym arkuszu. Po zapisie „Jesteś na Liście Gry”, termin, miejsce i „Zobacz Grę” (tylko raz, potem strona to SG-06 albo SG-10); odmowa to np. „Ktoś był szybszy” i „Wróć do Gry”. O tym, że e-mail jest już zapisany albo usunięty z Gry (WO-06-7), osoba niezalogowana dowiaduje się dopiero po kodzie, żeby nikt nie sprawdził cudzego adresu.
 
 ### SG-04 Zapis: potwierdzenie kodem z e-maila (2 min)
 **Kto:** osoba niezalogowana. **WO:** WO-15-2, WO-15-3, WO-15-5, WO-26-4, WO-04-5.
 
 **Widzi:** informację, że jest zapisany i miejsce jest trzymane, licznik 2 minut i co się stanie po jego upływie, pole na kod, Listę Gry z samymi liczbami (siebie jako „1 osoba w trakcie zapisu”). **Robi:** wpisuje kod, Potwierdź, Wyślij kod ponownie, Zmień e-mail.
 
-**Uwagi:** kod wysyła się sam po szóstej cyfrze, jak w LG-02. Nowy kod nie wydłuża 2 minut. Na dole ramki z licznikiem jest pasek czasu w `teal`; przez ostatnie 10 s pasek i licznik są w `accent`. „Zmień e-mail” zwalnia miejsce i wraca do SG-03 z wpisanymi danymi. Po zamknięciu arkusza miejsce dalej czeka, a przycisk na stronie to „Potwierdź zapis”; po odświeżeniu arkusz otwiera się sam. Po kodzie arkusz i strona pokazują „Jesteś na Liście Gry” (imiona, kwota i BLIK: SG-06). Ten sam ekran przy zapisie na Listę rezerwową (WO-16-2, WO-16-3) – inny komunikat. Po upływie czasu → SG-05. Gdy Organizator odwoła Grę w trakcie: kod można dokończyć, ale zapis nie jest możliwy (WO-04-5).
+**Uwagi:** kod wysyła się sam po szóstej cyfrze, jak w LG-02. Nowy kod nie wydłuża 2 minut. Na dole ramki z licznikiem jest pasek czasu w `teal`; przez ostatnie 10 s pasek i licznik są w `accent`. „Zmień e-mail” zwalnia miejsce i wraca do SG-03 z wpisanymi danymi. Po zamknięciu arkusza miejsce dalej czeka, a przycisk na stronie to „Potwierdź zapis”; po odświeżeniu arkusz otwiera się sam. Po kodzie arkusz pokazuje „Jesteś na Liście Gry”, a strona imiona, kwotę i BLIK (SG-06). Ten sam ekran przy zapisie na Listę rezerwową (WO-16-2, WO-16-3) – inny komunikat. Po upływie czasu → SG-05. Gdy Organizator odwoła Grę w trakcie: kod można dokończyć, ale zapis nie jest możliwy (WO-04-5).
 
 ### SG-05 Zapis wygasł
 **Kto:** osoba niezalogowana. **WO:** WO-15-5, WO-16-5.
@@ -115,6 +115,9 @@ Jak SG-01, ale **widzi** imiona Graczy z Listy Gry (Organizator, gdy gra, bez st
 - Inni Gracze widzą tylko „Do zapłaty” albo „Potwierdzona”; „Czeka na potwierdzenie”, „Niepotwierdzona” i gotówka są dla nich „Do zapłaty”.
 - Wypisz się: przed potwierdzeniem pokazać skutki (Okres zwrotu) – AD-03.
 - Bez Terminu wpłaty (decyzja 151): Gracz płaci do rozpoczęcia Gry albo na miejscu.
+- Kwota (decyzja 178): na aktualną liczbę grających, a pod nią, do ilu może spaść i wzrosnąć (tylko zdania prawdziwe w danej chwili). Od rozpoczęcia „ostateczna kwota”. Zastępuje zdanie z hi-fi „cena spadnie nawet do…, a nadwyżkę odda Ci Organizator”.
+- Po zapłaceniu (SG-07, SG-09): przed Grą kwota zapłacona, od rozpoczęcia „Dopłać Organizatorowi X”, „Organizator odda Ci X” albo „Rozliczone”; przy „Czeka na potwierdzenie” bez „Rozliczone”. Numer do BLIK-a wraca przy dopłacie.
+- Zrobiony jest sam odczyt. Działania z „Robi” (SG-06 – SG-10) są w Sprincie 2.
 - W interfejsie przycisk „BLIK wysłany” (w dokumentacji „Wysłałem”).
 
 ### SG-07 Na Liście Gry, BLIK: Czeka na potwierdzenie
@@ -315,6 +318,7 @@ Informacja, że Moje Gry są dostępne po zalogowaniu, i przycisk Zaloguj się.
 **Widzi:**
 - termin, Obiekt sportowy, stan Gry, liczbę zapisanych i limit miejsc;
 - Graczy z Listy Gry: imię, sposób płatności i status Wpłaty (HU-08); gotówka ma status „Do zapłaty”, bo rozlicza się na miejscu;
+- przy każdym Graczu kwotę na aktualną liczbę grających, a od rozpoczęcia Gry ostateczną i dopłatę albo zwrot (decyzja 178);
 - Graczy z Listy rezerwowej, bez opcji usunięcia (WO-28-4, WO-06-9);
 - wypisanych i usuniętych ze statusem Wpłaty, bo od niego zależy, komu oddać pieniądze („Do zwrotu”).
 

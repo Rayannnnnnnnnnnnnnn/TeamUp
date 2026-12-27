@@ -106,7 +106,7 @@ Ograniczenia:
 | Pole | Typ | Puste? | Opis |
 | --- | --- | --- | --- |
 | signup_id | FK do signups, unikalne | nie | najwyżej jedna Wpłata na Zapis |
-| amount | int | nie | kwota z chwili powstania Wpłaty |
+| amount | int | nie | kwota początkowa z chwili powstania Wpłaty, a po zapłaceniu kwota zapłacona (od Sprintu 2) |
 | status | to_pay, awaiting_confirmation, confirmed, not_confirmed, to_refund | nie | statusy płatności poza serwisem |
 | previous_status | jak status | tak | do cofnięcia zmiany (WO-11-7, WO-12-4) |
 
@@ -120,6 +120,10 @@ Wpłata powstaje, gdy Zapis przechodzi w stan confirmed: od razu, po kodzie albo
 - Zajęcie miejsca i awans: jedna transakcja z blokadą wiersza Gry (decyzja 16). Każda zaczyna od `cleanUpGame`
   w `src/db/signups.ts`, która usuwa wygasłe Zapisy tej Gry (co minutę woła ją też zadanie z `src/db/tasks.ts`); „Zmień e-mail” też kończy się tą funkcją.
 - Czyj jest Zapis tymczasowy: ciasteczko `httpOnly` z id Zapisu, a przy potwierdzeniu także ten sam e-mail w sesji.
+- Kwoty na dziś i ostatecznej nie zapisujemy: liczy je `calculateCurrentPrice` (`src/lib/price.ts`) z liczby grających
+  (decyzja 178). Dopłata albo zwrot to ta kwota − `payments.amount`.
+- Imiona z Listy Gry i `blik_number` czyta tylko `getRosterView` (`src/db/roster.ts`): jedno zapytanie, które wychodzi
+  od Zapisu confirmed osoby z sesji. Nikt inny nie dostaje żadnego wiersza.
 - Wyścigi o miejsce sprawdza `npm run test:db` na Postgresie w Dockerze.
 - Osoba niezalogowana może już mieć aktywny Zapis na tę Grę. Po wpisaniu kodu indeks odrzuci drugi:
   serwer usuwa wtedy Zapis tymczasowy i pokazuje istniejący.

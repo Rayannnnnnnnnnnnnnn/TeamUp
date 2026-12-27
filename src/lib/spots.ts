@@ -65,6 +65,25 @@ export function countSpots({ maxPlayers, organizerPlays, signups, now }: SpotsIn
   return { taken, free: Math.max(0, maxPlayers - taken), waitlist, inProgress };
 }
 
+type RosterSpotsInput = Omit<SpotsInput, "organizerPlays"> & {
+  /** Ile osób jest na liście z imionami, razem z Organizatorem, który gra */
+  onRoster: number;
+};
+
+/**
+ * Te same liczby dla Gracza z Listy Gry: prawdziwy stan, bez oddawania pustych miejsc Liście rezerwowej.
+ * Dzięki temu licznik zgadza się z imionami, które Gracz widzi pod spodem.
+ */
+export function countRosterSpots({ onRoster, maxPlayers, signups, now }: RosterSpotsInput): Spots {
+  const isHeld = ({ expiresAt }: SpotSignup) => expiresAt !== null && expiresAt > now;
+  const inProgress = signups.filter((signup) => signup.status === "pending" && isHeld(signup)).length;
+  const waitlist = signups.filter(
+    (signup) => signup.status === "waitlist_confirmed" || (signup.status === "waitlist_pending" && isHeld(signup)),
+  ).length;
+  const taken = onRoster + inProgress;
+  return { taken, free: Math.max(0, maxPlayers - taken), waitlist, inProgress };
+}
+
 export type Spot = "own" | "taken" | "in_progress" | "free";
 
 /** Kółka na Liście Gry, od lewej: miejsce oglądającej osoby, pozostałe zajęte, trzymane w trakcie zapisu, wolne. */

@@ -1,13 +1,19 @@
 // Dane testowe do Strony Gry: Konto, jeden Obiekt sportowy i po jednej Grze na każdy wygląd strony.
-// Uruchomienie: node scripts/dane-testowe.mjs <id użytkownika z Supabase Auth>
+// Uruchomienie: node scripts/dane-testowe.mjs <id Organizatora> <id Gracza>
+// Oba id są z panelu Supabase (Authentication → Users). Gracz to Twój drugi adres e-mail: zaloguj się nim raz
+// na stronie, a skrypt zapisze go na Gry „na Liście Gry”.
 // Można uruchamiać wielokrotnie: Obiekt i Gry mają stałe id, więc są aktualizowane (razem z terminami),
 // a nie dodawane. Zapisy i Wpłaty w tych testowych Grach skrypt za każdym razem usuwa i tworzy od nowa,
 // żeby można było jeszcze raz przećwiczyć zapis. Innych Gier nie rusza.
+// Pozostali Gracze to dziesięć testowych Kont z adresami @example.com, na które nikt nie dostanie kodu.
 import postgres from "postgres";
 
 const ID_OBIEKTU = "5b0c2f1e-7a44-4d0a-9c31-0a1b2c3d4e01";
 const ID_GRY_PELNEJ = "5b0c2f1e-7a44-4d0a-9c31-0a1b2c3d4e03";
 const ID_GRY_Z_OSTATNIM_MIEJSCEM = "5b0c2f1e-7a44-4d0a-9c31-0a1b2c3d4e08";
+const ID_GRY_PRZED = "5b0c2f1e-7a44-4d0a-9c31-0a1b2c3d4e09";
+const ID_GRY_Z_DOPLATA = "5b0c2f1e-7a44-4d0a-9c31-0a1b2c3d4e0a";
+const ID_GRY_ZE_ZWROTEM = "5b0c2f1e-7a44-4d0a-9c31-0a1b2c3d4e0b";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 // Błąd z treścią napisaną przez nas, więc można ją bezpiecznie wypisać.
@@ -29,6 +35,11 @@ const dzien = (sql, zaIleDni, godzina) =>
 
 // Pełna godzina względem chwili uruchomienia.
 const odTeraz = (sql, godziny) => sql`date_trunc('hour', now()) + ${godziny}::int * interval '1 hour'`;
+
+// Ostatnie imię ma 40 znaków, czyli najwięcej, ile przyjmuje zapis.
+const testowiGracze = [
+  "Kasia", "Michał", "Zuza", "Bartek", "Tomek", "Iga", "Piotrek", "Ela", "Kuba", "Aleksandra Konstancja Wiśniewska-Nowacka",
+].map((imie, i) => ({ id: `5b0c2f1e-7a44-4d0a-9c31-0a1b2c3d4f${String(i + 1).padStart(2, "0")}`, imie, nr: i + 1 }));
 
 const gry = (sql) => [
   {
@@ -77,23 +88,48 @@ const gry = (sql) => [
     poczatek: dzien(sql, -1, "19:30"),
     koniec: dzien(sql, -1, "21:00"),
   },
+  // Trzy Gry niżej: 400 zł, minimum 8, limit 12, Organizator gra. Drugi adres e-mail jest na Liście Gry.
+  {
+    opis: "Na Liście Gry, 10 grających, przed rozpoczęciem (SG-06)",
+    id: ID_GRY_PRZED,
+    poczatek: dzien(sql, 5, "19:30"),
+    koniec: dzien(sql, 5, "21:00"),
+    koszt: 40000,
+  },
+  {
+    opis: "Na Liście Gry, rozpoczęta, 9 grających: dopłata 4,45 zł",
+    id: ID_GRY_Z_DOPLATA,
+    poczatek: odTeraz(sql, -1),
+    koniec: odTeraz(sql, 4),
+    koszt: 40000,
+  },
+  {
+    opis: "Na Liście Gry, rozpoczęta, 12 grających: zwrot 6,66 zł",
+    id: ID_GRY_ZE_ZWROTEM,
+    poczatek: odTeraz(sql, -1),
+    koniec: odTeraz(sql, 4),
+    koszt: 40000,
+  },
 ];
 
-async function zapiszDane(sql, idKonta) {
+async function zapiszDane(sql, idKonta, idGracza) {
   // Jedna transakcja: albo zapisze się wszystko, albo nic.
   await sql.begin(async (tx) => {
-    const [uzytkownik] = await tx`select id from auth.users where id = ${idKonta}`;
-    if (!uzytkownik) {
-      throw new CzytelnyBlad(
-        `W Supabase Auth nie ma użytkownika o id ${idKonta}. ` +
-          "Sprawdź id w panelu: Authentication → Users. Nic nie zostało zapisane.",
-      );
+    for (const id of [idKonta, idGracza]) {
+      const [uzytkownik] = await tx`select id from auth.users where id = ${id}`;
+      if (!uzytkownik) {
+        throw new CzytelnyBlad(
+          `W Supabase Auth nie ma użytkownika o id ${id}. ` +
+            "Sprawdź id w panelu: Authentication → Users. Nic nie zostało zapisane.",
+        );
+      }
     }
 
-    // Istniejącego Konta nie zmieniamy.
+    // Istniejących Kont nie zmieniamy.
     await tx`
-      insert into public.profiles (id, name) values (${idKonta}, 'Rayan')
+      insert into public.profiles (id, name) values (${idKonta}, 'Rayan'), (${idGracza}, 'Ola')
       on conflict (id) do nothing`;
+    await dodajTestowychGraczy(tx);
 
     await tx`
       insert into public.venues (id, name, address, city)
@@ -106,11 +142,15 @@ async function zapiszDane(sql, idKonta) {
     // Organizator gra, więc do limitu 12 brakuje 11 Zapisów; kolejne dwa trafiają na Listę rezerwową.
     await zapelnijGre(tx, ID_GRY_PELNEJ, 13);
     await zapelnijGre(tx, ID_GRY_Z_OSTATNIM_MIEJSCEM, 10);
+    // Organizator i drugi adres e-mail też grają, więc grających jest o dwoje więcej niż testowych Graczy.
+    await zapiszNaListeGry(tx, ID_GRY_PRZED, 8, { idGracza, kwota: 5000, status: "to_pay" });
+    await zapiszNaListeGry(tx, ID_GRY_Z_DOPLATA, 7, { idGracza, kwota: 4000, status: "confirmed" });
+    await zapiszNaListeGry(tx, ID_GRY_ZE_ZWROTEM, 10, { idGracza, kwota: 4000, status: "confirmed" });
   });
 }
 
 // Kwoty w groszach. Numer do BLIK-a jest celowo nieprawdziwy.
-async function zapiszGre(tx, idKonta, { id, poczatek, koniec, stan = "planned", powod = null }) {
+async function zapiszGre(tx, idKonta, { id, poczatek, koniec, stan = "planned", powod = null, koszt = 20000 }) {
   await tx`
     insert into public.games (
       id, organizer_id, venue_id, starts_at, ends_at, levels, squad_type,
@@ -119,7 +159,7 @@ async function zapiszGre(tx, idKonta, { id, poczatek, koniec, stan = "planned", 
     )
     values (
       ${id}, ${idKonta}, ${ID_OBIEKTU}, ${poczatek}, ${koniec}, '{B,BB}', 'mixed',
-      20000, 12, 8, 1500, true,
+      ${koszt}, 12, 8, 1500, true,
       '000 000 000', true, 3,
       'Wejście od strony parkingu, drugie piętro.',
       'Weźcie wodę i buty na halę. Składy losujemy na miejscu.',
@@ -161,19 +201,57 @@ async function zapelnijGre(tx, idGry, ileOsob) {
     from generate_series(1, ${ileOsob}::int) as n`;
 }
 
+// Konta potrzebują wiersza w auth.users. Puste teksty zamiast null, bo na null Supabase Auth zgłasza błąd.
+async function dodajTestowychGraczy(tx) {
+  for (const { id, imie, nr } of testowiGracze) {
+    await tx`
+      insert into auth.users (
+        id, instance_id, aud, role, email, created_at, updated_at,
+        confirmation_token, recovery_token, email_change, email_change_token_new
+      )
+      values (
+        ${id}, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
+        ${`testowy-gracz-${nr}@example.com`}, now(), now(), '', '', '', ''
+      )
+      on conflict (id) do nothing`;
+    await tx`
+      insert into public.profiles (id, name) values (${id}, ${imie})
+      on conflict (id) do update set name = excluded.name`;
+  }
+}
+
+// Zapisy confirmed z Wpłatami: najpierw drugi adres e-mail, potem testowi Gracze z różnymi statusami.
+async function zapiszNaListeGry(tx, idGry, iluTestowych, { idGracza, kwota, status }) {
+  const statusy = ["confirmed", "to_pay", "awaiting_confirmation", "not_confirmed"];
+  const osoby = [
+    { id: idGracza, kwota, status },
+    ...testowiGracze.slice(-iluTestowych).map(({ id }, i) => ({ id, kwota: 5000, status: statusy[i % statusy.length] })),
+  ];
+  for (const [i, osoba] of osoby.entries()) {
+    const [zapis] = await tx`
+      insert into public.signups (game_id, player_id, payment_method, status)
+      values (${idGry}, ${osoba.id}, 'blik', 'confirmed')
+      returning id`;
+    // Kolejność na Liście Gry wyznacza czas powstania Wpłaty, a now() jest w całej transakcji takie samo.
+    await tx`
+      insert into public.payments (signup_id, amount, status, created_at)
+      values (${zapis.id}, ${osoba.kwota}, ${osoba.status}, now() + ${i}::int * interval '1 millisecond')`;
+  }
+}
+
 async function main() {
-  const idKonta = process.argv[2];
-  if (!idKonta || !UUID.test(idKonta)) {
+  const [idKonta, idGracza] = process.argv.slice(2);
+  if (!UUID.test(idKonta) || !UUID.test(idGracza) || idKonta.toLowerCase() === idGracza.toLowerCase()) {
     throw new CzytelnyBlad(
-      "Podaj id użytkownika z Supabase Auth, np.:\n" +
-        "  node scripts/dane-testowe.mjs 00000000-0000-0000-0000-000000000000",
+      "Podaj dwa różne id z Supabase (Authentication → Users): najpierw Organizatora, potem Gracza:\n" +
+        "  node scripts/dane-testowe.mjs <id Organizatora> <id Gracza>",
     );
   }
 
   // Te same ustawienia połączenia co w src/db/index.ts.
   const sql = postgres(wczytajAdresBazy(), { prepare: false, ssl: "require", max: 1, connect_timeout: 5 });
   try {
-    await zapiszDane(sql, idKonta);
+    await zapiszDane(sql, idKonta, idGracza);
   } finally {
     await sql.end({ timeout: 5 });
   }

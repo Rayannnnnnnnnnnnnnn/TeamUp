@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { amountToPay, checkSignup } from "./rules";
+import { checkSignup } from "./rules";
 
 const ok = {
   state: "planned",
@@ -53,22 +53,5 @@ describe("Kto może zapisać się na Listę Gry", () => {
 
   test("decyzja 177: Organizator nie zapisuje się na własną Grę", () => {
     expect(checkSignup({ ...ok, isOrganizer: true })).toBe("organizer");
-  });
-});
-
-describe("Kwota Wpłaty", () => {
-  const game = { venueCost: 20000, maxPlayers: 12, minPlayers: 8, multisportPrice: 1500 };
-
-  test("bez karty: Cena", () => {
-    expect(amountToPay(game, false)).toBe(2500);
-  });
-
-  test("WO-15-8: z kartą Cena dla posiadaczy karty, także gdy wynosi 0 zł", () => {
-    expect(amountToPay(game, true)).toBe(1500);
-    expect(amountToPay({ ...game, multisportPrice: 0 }, true)).toBe(0);
-  });
-
-  test("karta nic nie zmienia, gdy Gra nie ma Ceny dla jej posiadaczy", () => {
-    expect(amountToPay({ ...game, multisportPrice: null }, true)).toBe(2500);
   });
 });

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { countSpots, listSpots, type SpotSignup } from "./spots";
+import { countRosterSpots, countSpots, listSpots, type SpotSignup } from "./spots";
 
 const now = new Date("2026-12-31T12:00:00Z");
 const inOneMinute = new Date("2026-12-31T12:01:00Z");
@@ -97,5 +97,23 @@ describe("Kółka na Liście Gry", () => {
 
   test("Gra z jedną osobą: tylko własne kółko", () => {
     expect(listSpots({ taken: 1, free: 0, inProgress: 0, hasOwn: true })).toEqual(["own"]);
+  });
+});
+
+describe("Liczby dla Gracza z Listy Gry", () => {
+  const later = new Date(now.getTime() + 60_000);
+
+  test("WO-26-4: osoby w trakcie zapisu dochodzą do liczby imion, a wygasłe nie", () => {
+    const signups: SpotSignup[] = [
+      { status: "confirmed", expiresAt: null },
+      { status: "pending", expiresAt: later },
+      { status: "pending", expiresAt: now },
+    ];
+    expect(countRosterSpots({ onRoster: 8, maxPlayers: 12, signups, now })).toEqual({ taken: 9, free: 3, waitlist: 0, inProgress: 1 });
+  });
+
+  test("licznik zgadza się z imionami także wtedy, gdy ktoś czeka na rezerwie na awans", () => {
+    const signups: SpotSignup[] = [{ status: "waitlist_confirmed", expiresAt: null }];
+    expect(countRosterSpots({ onRoster: 11, maxPlayers: 12, signups, now })).toEqual({ taken: 11, free: 1, waitlist: 1, inProgress: 0 });
   });
 });

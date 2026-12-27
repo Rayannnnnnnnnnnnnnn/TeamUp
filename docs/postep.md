@@ -6,9 +6,9 @@ Sprint 1 (od 24.12.2026). Cel: Gracz otwiera link do Gry i zapisuje się (HU-15)
 2. SG-02, SG-14, SG-15, podgląd linku do Gry i przeglądarka Messengera (WO-05-7) – gotowe; zostaje test w Messengerze na iPhonie po wdrożeniu.
 3. Logowanie kodem z e-maila (LG-01–LG-03) – gotowe: strona /logowanie w wyglądzie arkusza, src/proxy.ts, Konto zapisuje serwer, e-maile z Resend działają.
 4. Zapis na Listę Gry (SG-03–SG-05, HU-15) – gotowe: transakcje w src/db/signups.ts, arkusz w src/app/gra/[id], test wyścigu npm run test:db.
-   4b. Cron usuwający wygasłe Zapisy (ARCH-3) – kod i migracja gotowe, na bazie jeszcze nie działa: czeka na próbę
-       migracji, scalenie, sekret i db push. Obsługa niżej, w „Cron”.
-5. Widok zapisanego Gracza: SG-06, SG-10.
+   4b. Cron usuwający wygasłe Zapisy (ARCH-3) – działa od 27.12.2026, odpowiedź 200. Obsługa niżej, w „Cron”.
+5. Widok zapisanego Gracza (SG-06, SG-10), tylko odczyt – gotowe: imiona i numer do BLIK-a z src/db/roster.ts,
+   Cena na aktualną liczbę grających, dopłata i zwrot od rozpoczęcia Gry (decyzja 178).
 
 ## Cron
 Co minutę Supabase Cron woła POST /api/tasks, a serwer usuwa wygasłe Zapisy tymczasowe ze wszystkich Gier.
@@ -43,11 +43,25 @@ Sprint 0 – zakończony 23.12.2026:
 ## Następne
 Sprint 2:
 - Panel Gry Organizatora (OG-01): zaprojektować i zrobić. Zakres i kody historii w docs/ekrany.md.
+- Działania zapisanego Gracza na Stronie Gry (SG-06 – SG-10):
+  - „BLIK wysłany”, jego cofnięcie i ponowne wysłanie (WO-12-3 – WO-12-5),
+  - zmiana sposobu płatności (WO-12-7, WO-12-8),
+  - „Wypisz się” z informacją o Okresie zwrotu (HU-19),
+  - „Zgłoś Gracza” i „Zgłoś Grę” (HU-30).
+- Widok osoby na Liście rezerwowej (SG-11).
+
+Obowiązkowe przed pilotażem (decyzja 178):
+- „BLIK wysłany” zapisuje w payments.amount kwotę widoczną w tej chwili; tak samo potwierdzenie przez Organizatora
+  bez „BLIK wysłany” (WO-11-3). Do tego czasu payments.amount to kwota początkowa, a nie zapłacona.
+- OG-01: kwota, dopłata albo zwrot przy każdym Graczu.
+- Ta sama kwota w Moich Grach (HU-27).
+
+Osobno: daty wysłania i potwierdzenia Wpłaty (migracja); bez nich kroki w SG-07 – SG-09 są bez dat.
 
 Pozostałe:
 1. Lista rezerwowa: awans i e-mail o awansie w funkcji sprzątającej (cleanUpGame w src/db/signups.ts).
-   Osoba na rezerwie (SG-11) i Gracz z Listy Gry widzą prawdziwy stan z bazy, bez rachunku z countSpots,
-   który oddaje puste miejsca rezerwie. Dziś ten rachunek widzą wszyscy.
+   Osoba na rezerwie (SG-11) widzi prawdziwy stan z bazy, bez rachunku z countSpots, który oddaje puste miejsca
+   rezerwie. Gracz z Listy Gry już tak ma (countRosterSpots).
 2. Przed pilotażem: regulamin, limit prób zapisu z jednego urządzenia i podniesienie limitu e-maili na godzinę w Supabase.
 3. Do obserwacji: przy logowaniu czasem pojawia się w konsoli błąd React #419. Przyczyna nieznana.
    Gdy wróci, sprawdzić logi Vercela.
