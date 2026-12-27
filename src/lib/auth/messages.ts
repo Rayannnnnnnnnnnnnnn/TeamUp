@@ -1,10 +1,12 @@
 // Komunikaty dla błędów Supabase Auth. Żaden nie mówi, czy podany adres ma Konto.
+import { RESEND_SECONDS } from "./pending-login";
 
 export function sendCodeError(code: string | undefined): string {
   switch (code) {
+    // Ten sam kod błędu oznacza też godzinowy limit e-maili całego serwisu, więc sam odstęp może nie wystarczyć.
     case "over_email_send_rate_limit":
     case "over_request_rate_limit":
-      return "Nowy kod można wysłać najwcześniej po minucie. Spróbuj ponownie za chwilę.";
+      return `Kolejny kod można wysłać po ${RESEND_SECONDS} s. Jeśli to nie pomoże, spróbuj później.`;
     case "email_address_invalid":
     case "validation_failed":
       return "Podaj pełny adres, np. kasia@poczta.pl";

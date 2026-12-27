@@ -2,23 +2,31 @@
 // "use client", bo arkusz otwiera się w przeglądarce, prosi Supabase o kod i odlicza 2 minuty.
 // O tym, czy osoba trafi na Listę Gry, decyduje tylko serwer (actions.ts).
 
+import { IconCalendar, IconMapPin } from "@tabler/icons-react";
 import { unstable_rethrow, useRouter } from "next/navigation";
-import { startTransition, useActionState, useEffect, useEffectEvent, useRef, useState } from "react";
+import { startTransition, useActionState, useEffect, useEffectEvent, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { sendCode } from "@/components/auth/code-step";
 import { Ball } from "@/components/game/ball";
 import { Button } from "@/components/ui/button";
 import { SheetStep, SheetWindow } from "@/components/ui/sheet";
-import { refusalMessages } from "@/lib/signup/messages";
-import type { PaymentMethod, Refusal } from "@/lib/signup/rules";
-import { cancelHold, confirmSignup, signUp } from "./actions";
+import { RESEND_SECONDS } from "@/lib/auth/pending-login";
+import { refusalMessages, timeUpMessage } from "@/lib/signup/messages";
+import type { Refusal } from "@/lib/signup/rules";
+import {
+  closeTimeUp,
+  forgetSignup,
+  markTimeUpShown,
+  parseSavedSignup,
+  readSavedSignup,
+  saveSignup,
+  subscribeSavedSignup,
+  type SignupValues,
+} from "@/lib/signup/saved-signup";
+import { cancelHold, confirmSignup, signUp, type SignupResult } from "./actions";
 import { SignupCode } from "./signup-code";
-import { SignupForm, type SignupFormState } from "./signup-form";
+import { SignupForm, type SignupErrors } from "./signup-form";
 
-export type Hold = {
-  name: string;
-  email: string;
-  paymentMethod: PaymentMethod;
-  hasMultisport: boolean;
+export type Hold = SignupValues & {
   secondsLeft: number;
   /** Odróżnia kolejne trzymane miejsca */
   expiresAt: string;
@@ -31,24 +39,31 @@ type SignupProps = {
   /** guest: niezalogowana, nameless: po kodzie, ale bez Konta, player: z Kontem */
   viewer: "guest" | "nameless" | "player";
   hold: Hold | null;
+  /** Trzymane miejsce wygasło (SG-05) */
   expired: boolean;
+  /** Termin i miejsce Gry do okna po zapisie */
+  when: string;
+  where: string;
   cashAllowed: boolean;
   multisportPrice: number | null;
 };
 
 const FORM_ID = "zapis";
 const FAILED = "Nie udało się zapisać. Sprawdź połączenie i spróbuj ponownie.";
-const RESEND_MS = 60_000;
+const EMPTY: SignupValues = { name: "", email: "", paymentMethod: "blik", hasMultisport: false };
+
+/** values: to, co osoba wysłała; null przed pierwszym wysłaniem */
+type FormState = { values: SignupValues | null; errors: SignupErrors };
 
 // Godzina w telefonie bywa przestawiona, więc serwer podaje, ile sekund zostało, a odliczamy od teraz.
 const startTimer = (hold: Hold) => ({ expiresAt: hold.expiresAt, end: Date.now() + hold.secondsLeft * 1000 });
 
-/** Przycisk na piłce i arkusz zapisu: SG-03 (dane), SG-04 (kod) albo odmowa. */
-export function Signup({ gameId, target, viewer, hold, expired, cashAllowed, multisportPrice }: SignupProps) {
+/** Przycisk na piłce i arkusz zapisu: SG-03 (dane), SG-04 (kod) albo okno z wynikiem. */
+export function Signup({ gameId, target, viewer, hold, expired, when, where, cashAllowed, multisportPrice }: SignupProps) {
   const router = useRouter();
   // Po powrocie z poczty i odświeżeniu strony arkusz z kodem otwiera się sam.
   const [open, setOpen] = useState(hold !== null);
-  const [refusal, setRefusal] = useState<Exclude<Refusal, "expired"> | null>(null);
+  const [outcome, setOutcome] = useState<"joined" | Exclude<Refusal, "expired"> | null>(null);
   const [emailChanged, setEmailChanged] = useState(false);
   const lastCode = useRef<{ email: string; at: number } | null>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -59,8 +74,19 @@ export function Signup({ gameId, target, viewer, hold, expired, cashAllowed, mul
   const [timer, setTimer] = useState(() => hold && startTimer(hold));
   if (hold && timer?.expiresAt !== hold.expiresAt) setTimer(startTimer(hold));
 
+  // Wpisane dane przeżywają odświeżenie strony, dopóki trwa zapis albo widać, że czas minął.
+  const saved = parseSavedSignup(useSyncExternalStore(subscribeSavedSignup, () => readSavedSignup(gameId), () => null));
+  const isTimeUp = expired && saved !== null && !saved.timeUpSeen;
+  useEffect(() => {
+    if (hold) saveSignup(gameId, hold);
+    else if (!expired) forgetSignup(gameId);
+  }, [gameId, hold, expired]);
+  useEffect(() => {
+    if (isTimeUp) markTimeUpShown(gameId);
+  }, [gameId, isTimeUp]);
+
   const [form, submit, sending] = useActionState(
-    async (_previous: SignupFormState, formData: FormData): Promise<SignupFormState> => {
+    async (_previous: FormState, formData: FormData): Promise<FormState> => {
       const values = {
         name: String(formData.get("name") ?? ""),
         email: String(formData.get("email") ?? ""),
@@ -71,13 +97,12 @@ export function Signup({ gameId, target, viewer, hold, expired, cashAllowed, mul
         const result = await signUp(gameId, formData);
         if (result.status === "invalid") return { values, errors: result.errors };
         if (result.status === "failed") return { values, errors: { form: FAILED } };
-        if (result.status === "joined") showPage();
-        if (result.status === "refused") refuse(result.reason);
+        showOutcome(result);
         if (result.status !== "held") return { values, errors: {} };
 
-        // Miejsce już czeka, więc teraz kod. Ten sprzed chwili nadal działa, a Supabase i tak nie wyśle nowego przed minutą.
+        // Miejsce już czeka, więc teraz kod. Ten sprzed chwili nadal działa, więc nie wysyłamy drugiego.
         const email = values.email.trim();
-        if (lastCode.current?.email === email && Date.now() - lastCode.current.at < RESEND_MS) return { values, errors: {} };
+        if (lastCode.current?.email === email && Date.now() - lastCode.current.at < RESEND_SECONDS * 1000) return { values, errors: {} };
         const error = await sendCode(email);
         if (!error) {
           lastCode.current = { email, at: Date.now() };
@@ -92,10 +117,7 @@ export function Signup({ gameId, target, viewer, hold, expired, cashAllowed, mul
         submitting.current = false;
       }
     },
-    {
-      values: hold ?? { name: "", email: "", paymentMethod: "blik", hasMultisport: false },
-      errors: {},
-    },
+    { values: null, errors: {} },
   );
 
   const [, changeEmail, releasing] = useActionState(async () => {
@@ -108,33 +130,107 @@ export function Signup({ gameId, target, viewer, hold, expired, cashAllowed, mul
     }
   }, undefined);
 
-  /** Zamyka arkusz i pokazuje górę strony, bo tam jest komunikat: jesteś na Liście Gry albo czas minął. */
-  function showPage() {
-    setOpen(false);
-    window.scrollTo({ top: 0 });
+  function showOutcome(result: SignupResult) {
+    if (result.status === "joined") setOutcome("joined");
+    // Odmowę „expired” widać po odświeżonej stronie (isTimeUp).
+    if (result.status === "refused" && result.reason !== "expired") setOutcome(result.reason);
   }
 
-  function closeRefusal() {
-    setRefusal(null);
-    setOpen(false);
-  }
-
-  function refuse(reason: Refusal) {
-    // O upływie czasu mówi strona pod arkuszem (SG-05).
-    if (reason === "expired") showPage();
-    else setRefusal(reason);
-  }
-
-  // Miejsce jest trzymane, jeszcze zanim kod wyjdzie, ale krok z kodem pokazujemy dopiero po wysłaniu.
+  // Gdy formularz wysyła kod, miejsce jest już trzymane, ale krok z kodem ma się pokazać dopiero po wysłaniu.
   const showCode = hold !== null && !sending;
-  const message = refusal && refusalMessages[refusal];
+  const canSignUp = target === "roster";
+  const isMessage = outcome !== null || isTimeUp;
+
+  function closeMessage(nextOpen = false) {
+    if (isTimeUp) closeTimeUp(gameId);
+    setOutcome(null);
+    setOpen(nextOpen);
+    // Komunikat na stronie jest na samej górze.
+    if (!nextOpen) window.scrollTo({ top: 0 });
+  }
+
+  let step: ReactNode;
+  if (outcome === "joined") {
+    step = (
+      <SheetStep
+        key="message"
+        title="Jesteś na Liście Gry"
+        description={
+          <>
+            <span className="flex gap-2"><IconCalendar aria-hidden size={18} className="mt-0.5 shrink-0" />{when}</span>
+            <span className="mt-1.5 flex gap-2"><IconMapPin aria-hidden size={18} className="mt-0.5 shrink-0" />{where}</span>
+          </>
+        }
+        footer={<Button onClick={() => closeMessage()}>Zobacz Grę</Button>}
+      />
+    );
+  } else if (outcome !== null || isTimeUp) {
+    const message = outcome !== null ? refusalMessages[outcome] : timeUpMessage(canSignUp);
+    step = (
+      <SheetStep
+        key="message"
+        title={message.title}
+        description={message.text}
+        footer={
+          outcome === null && canSignUp ? (
+            <Button onClick={() => closeMessage(true)}>Zapisz się ponownie</Button>
+          ) : (
+            <Button onClick={() => closeMessage()}>Wróć do Gry</Button>
+          )
+        }
+      />
+    );
+  } else if (showCode && timer) {
+    step = (
+      <SignupCode
+        key={timer.expiresAt}
+        email={hold.email}
+        end={timer.end}
+        busyRef={verifying}
+        releasing={releasing}
+        onChangeEmail={() => startTransition(changeEmail)}
+        onVerified={async () => {
+          const result = await confirmSignup(gameId);
+          showOutcome(result);
+          return result.status === "failed" ? { error: "Kod jest dobry, ale nie udało się zapisać. Spróbuj ponownie." } : undefined;
+        }}
+      />
+    );
+  } else {
+    step = (
+      <SheetStep
+        key="form"
+        title="Zapisz się na Grę"
+        footer={
+          <Button type="submit" form={FORM_ID} disabled={sending}>
+            {viewer === "guest" ? (sending ? "Wysyłam kod…" : "Dalej") : sending ? "Zapisuję…" : "Zapisz się"}
+          </Button>
+        }
+      >
+        <SignupForm
+          id={FORM_ID}
+          action={(formData) => {
+            if (submitting.current) return;
+            submitting.current = true;
+            submit(formData);
+          }}
+          values={form.values ?? hold ?? saved?.values ?? EMPTY}
+          errors={form.errors}
+          viewer={viewer}
+          focusEmail={emailChanged}
+          cashAllowed={cashAllowed}
+          multisportPrice={multisportPrice}
+        />
+      </SheetStep>
+    );
+  }
 
   return (
     <>
       <Ball>
         {showCode ? (
           <Button ref={button} onClick={() => setOpen(true)}>Potwierdź zapis</Button>
-        ) : target === "roster" ? (
+        ) : canSignUp ? (
           <Button ref={button} onClick={() => setOpen(true)}>{expired ? "Zapisz się ponownie" : "Zapisz się"}</Button>
         ) : (
           // Zapis na Listę rezerwową powstanie w osobnym zadaniu.
@@ -147,65 +243,20 @@ export function Signup({ gameId, target, viewer, hold, expired, cashAllowed, mul
           key={timer.expiresAt}
           end={timer.end}
           paused={verifying}
-          onTimeUp={() =>
-            startTransition(() => {
-              showPage();
-              router.refresh();
-            })
-          }
+          onTimeUp={() => startTransition(() => router.refresh())}
         />
       )}
 
       <SheetWindow
-        open={message !== null || (open && (showCode || target === "roster" || sending))}
+        open={isMessage || (open && (showCode || canSignUp || sending))}
         onOpenChange={(next) => {
-          if (message) closeRefusal();
+          if (isMessage) closeMessage();
           else if (!sending) setOpen(next);
         }}
-        described={message !== null || showCode}
+        described={isMessage || showCode}
         returnFocusRef={button}
       >
-        {message ? (
-          <SheetStep title={message.title} description={message.text} footer={<Button onClick={closeRefusal}>Wróć do Gry</Button>} />
-        ) : showCode && timer ? (
-          <SignupCode
-            key={timer.expiresAt}
-            email={hold.email}
-            end={timer.end}
-            busyRef={verifying}
-            releasing={releasing}
-            onChangeEmail={() => startTransition(changeEmail)}
-            onVerified={async () => {
-              const result = await confirmSignup(gameId);
-              if (result.status === "refused") refuse(result.reason);
-              if (result.status === "joined") showPage();
-              return result.status === "failed" ? { error: "Kod jest dobry, ale nie udało się zapisać. Spróbuj ponownie." } : undefined;
-            }}
-          />
-        ) : (
-          <SheetStep
-            title="Zapisz się na Grę"
-            footer={
-              <Button type="submit" form={FORM_ID} disabled={sending}>
-                {viewer === "guest" ? (sending ? "Wysyłam kod…" : "Dalej") : sending ? "Zapisuję…" : "Zapisz się"}
-              </Button>
-            }
-          >
-            <SignupForm
-              id={FORM_ID}
-              action={(formData) => {
-                if (submitting.current) return;
-                submitting.current = true;
-                submit(formData);
-              }}
-              state={form}
-              viewer={viewer}
-              focusEmail={emailChanged}
-              cashAllowed={cashAllowed}
-              multisportPrice={multisportPrice}
-            />
-          </SheetStep>
-        )}
+        {step}
       </SheetWindow>
     </>
   );

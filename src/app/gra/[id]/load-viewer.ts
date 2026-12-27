@@ -9,7 +9,8 @@ import { HOLD_COOKIE } from "./hold-cookie";
 /** Kto ogląda Grę i na jakim jest etapie zapisu. "error" przy awarii bazy. */
 export async function loadViewer(gameId: string, now: Date) {
   const [user, cookieStore] = await Promise.all([getSessionUser(), cookies()]);
-  const holdId = cookieStore.get(HOLD_COOKIE)?.value;
+  // Gdy akcja właśnie skasowała ciasteczko, Next w tym samym renderowaniu oddaje je jeszcze z pustą wartością.
+  const holdId = cookieStore.get(HOLD_COOKIE)?.value || null;
 
   try {
     // Niezalogowana osoba bez ciasteczka, czyli większość wejść, nie pyta bazy o nic.
@@ -25,7 +26,7 @@ export async function loadViewer(gameId: string, now: Date) {
       // Zalogowanej osobie liczy się tylko miejsce trzymane na jej e-mail.
       hold: hold && (!user || user.email.toLowerCase() === hold.email) ? hold : null,
       /** Było trzymane miejsce, ale minął jego czas (SG-05) */
-      expired: holdId !== undefined && hold === null,
+      expired: holdId !== null && hold === null,
     };
   } catch (error) {
     // Do logów serwera trafia tylko kod: treść błędu może zawierać adres bazy.

@@ -7,6 +7,7 @@ import { PlayerList } from "@/components/game/player-list";
 import { PriceBlock } from "@/components/game/price-block";
 import { StateNotice } from "@/components/game/state-notice";
 import { ViewerNotice, type ViewerState } from "@/components/game/viewer-notice";
+import { formatDay, formatTime } from "@/lib/format";
 import { getGameState, getSignupTarget } from "@/lib/game-state";
 import { countSpots } from "@/lib/spots";
 import { loadGame } from "./load-game";
@@ -62,6 +63,8 @@ export async function GameView({ id }: { id: string }) {
             <PlayerList
               {...spots}
               signedUp={!canSignUp}
+              // Organizator, który gra, ma miejsce bez Zapisu (decyzja 152).
+              hasOwn={viewerState === "on_roster" || (viewerState === "organizer" && game.organizerPlays)}
               maxPlayers={game.maxPlayers}
               minPlayers={game.minPlayers}
             />
@@ -88,6 +91,8 @@ export async function GameView({ id }: { id: string }) {
         target={signupTarget}
         viewer={viewer.kind}
         expired={viewerState === "expired"}
+        when={`${formatDay(game.startsAt)}, ${formatTime(game.startsAt)}–${formatTime(game.endsAt)}`}
+        where={[game.venue.name, game.venue.address, game.venue.city].filter(Boolean).join(", ")}
         cashAllowed={game.cashAllowed}
         multisportPrice={game.multisportPrice}
         // Krok z kodem jest dla niezalogowanych; zalogowany zapisuje się od razu, a serwer użyje trzymanego miejsca.

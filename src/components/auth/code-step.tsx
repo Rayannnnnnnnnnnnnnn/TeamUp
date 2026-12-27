@@ -10,7 +10,7 @@ import { revealError } from "@/components/ui/reveal-error";
 import { decideCode, type SentCode } from "@/lib/auth/code-submit";
 import { CODE_LENGTH } from "@/lib/auth/inputs";
 import { sendCodeError, verifyCodeError } from "@/lib/auth/messages";
-import { secondsToResend } from "@/lib/auth/pending-login";
+import { RESEND_SECONDS, secondsToResend } from "@/lib/auth/pending-login";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 // Kod błędu Supabase dla złego i wygasłego kodu
@@ -130,7 +130,7 @@ export function useCodeStep({ email, onVerified, onSent }: CodeStepInput) {
 
 type CodeStepFieldsProps = {
   step: Pick<ReturnType<typeof useCodeStep>, "code" | "message" | "input" | "verifying" | "resending" | "changeCode" | "resend">;
-  /** Kiedy wysłaliśmy ostatni kod: od tej chwili liczy się minuta do następnego */
+  /** Kiedy wysłaliśmy ostatni kod: od tej chwili liczy się czas do następnego */
   sentAt: number;
   onChangeEmail: () => void;
   /** Tekst pod spodem, gdy nie ma ważniejszego komunikatu */
@@ -178,7 +178,7 @@ export function useSecondsUntil(end: number): number {
 /** Osobny komponent, żeby co sekundę odświeżał się tylko ten przycisk, a nie cały formularz. */
 function ResendButton({ sentAt, sending, onResend }: { sentAt: number; sending: boolean; onResend: () => void }) {
   // Liczone od chwili wysłania, a nie odejmowane co sekundę: odświeżenie strony niczego nie zmienia.
-  const seconds = useSyncExternalStore(subscribeEverySecond, () => secondsToResend(sentAt, Date.now()), () => 60);
+  const seconds = useSyncExternalStore(subscribeEverySecond, () => secondsToResend(sentAt, Date.now()), () => RESEND_SECONDS);
   return (
     <Button variant="link" className="tabular-nums" disabled={seconds > 0 || sending} onClick={onResend}>
       {seconds > 0 ? `Wyślij kod ponownie za ${seconds} s` : "Wyślij kod ponownie"}

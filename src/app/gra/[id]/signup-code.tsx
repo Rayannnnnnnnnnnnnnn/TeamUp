@@ -62,15 +62,27 @@ export function SignupCode({ email, end, busyRef, releasing, onChangeEmail, onVe
   );
 }
 
+// Przez tyle ostatnich sekund licznik i pasek są w kolorze accent.
+const LAST_SECONDS = 10;
+
 /** Osobny komponent, żeby co sekundę odświeżał się tylko licznik. Czytnik ekranu go nie ogłasza, bo mówiłby bez przerwy. */
 function Countdown({ end }: { end: number }) {
   const seconds = useSecondsUntil(end);
+  const isEnding = seconds <= LAST_SECONDS;
   return (
-    <p className="mt-3.5 flex min-h-touch-min items-center gap-2.5 rounded-md bg-surface-field px-3.5 py-1 type-body-sm text-text-secondary">
+    <div className="relative mt-3.5 flex min-h-touch-min items-center gap-2.5 overflow-hidden rounded-md bg-surface-field px-3.5 pt-1 pb-2 type-body-sm text-text-secondary">
       <IconHourglass aria-hidden size={18} className="shrink-0 text-accent" />
-      <span>
-        Trzymamy miejsce jeszcze <span className="font-semibold text-text tabular-nums">{formatCountdown(seconds)}</span>
-      </span>
-    </p>
+      <p>
+        Trzymamy miejsce jeszcze{" "}
+        <span className={`font-semibold tabular-nums ${isEnding ? "text-accent" : "text-text"}`}>{formatCountdown(seconds)}</span>
+      </p>
+      {/* Długość wynika z zegara, więc po odświeżeniu strony pasek od razu ma właściwą. */}
+      <div aria-hidden className="absolute inset-x-0 bottom-0 h-1 bg-hairline">
+        <div
+          className={`h-full origin-left transition-transform duration-1000 ease-linear ${isEnding ? "bg-accent" : "bg-teal"}`}
+          style={{ transform: `scaleX(${seconds / HOLD_SECONDS})` }}
+        />
+      </div>
+    </div>
   );
 }

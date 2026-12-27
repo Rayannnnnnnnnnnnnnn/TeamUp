@@ -27,15 +27,15 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe("LG-02: „Wyślij kod ponownie” po 60 s", () => {
+describe("LG-02: „Wyślij kod ponownie” po 30 s", () => {
   test.each([
-    [0, 60],
-    [100, 60],
-    [18_000, 42],
-    [59_900, 1],
-    [60_000, 0],
+    [0, 30],
+    [100, 30],
+    [18_000, 12],
+    [29_900, 1],
+    [30_000, 0],
     [minutes(5), 0],
-    [-5_000, 60], // zegar telefonu cofnął się
+    [-5_000, 30], // zegar telefonu cofnął się
   ])("%i ms po wysłaniu zostaje %i s", async (elapsed, left) => {
     const { secondsToResend } = await reload();
     expect(secondsToResend(start, start + elapsed)).toBe(left);

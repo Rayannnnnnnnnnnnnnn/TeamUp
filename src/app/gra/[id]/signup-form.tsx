@@ -8,17 +8,15 @@ import { revealError } from "@/components/ui/reveal-error";
 import { Segmented } from "@/components/ui/segmented";
 import { TextField } from "@/components/ui/text-field";
 import { formatMoney } from "@/lib/format";
-import type { PaymentMethod } from "@/lib/signup/rules";
+import type { SignupValues } from "@/lib/signup/saved-signup";
 
-export type SignupFormState = {
-  values: { name: string; email: string; paymentMethod: PaymentMethod; hasMultisport: boolean };
-  errors: { name?: string; email?: string; form?: string };
-};
+export type SignupErrors = { name?: string; email?: string; form?: string };
 
 type SignupFormProps = {
   id: string;
   action: (formData: FormData) => void;
-  state: SignupFormState;
+  values: SignupValues;
+  errors: SignupErrors;
   viewer: "guest" | "nameless" | "player";
   /** Po „Zmień e-mail” fokus od razu w polu, które osoba chce poprawić */
   focusEmail: boolean;
@@ -26,7 +24,7 @@ type SignupFormProps = {
   multisportPrice: number | null;
 };
 
-export function SignupForm({ id, action, state: { values, errors }, viewer, focusEmail, cashAllowed, multisportPrice }: SignupFormProps) {
+export function SignupForm({ id, action, values, errors, viewer, focusEmail, cashAllowed, multisportPrice }: SignupFormProps) {
   const name = useRef<HTMLInputElement>(null);
   const email = useRef<HTMLInputElement>(null);
 
@@ -36,7 +34,7 @@ export function SignupForm({ id, action, state: { values, errors }, viewer, focu
   }, [errors]);
 
   return (
-    <form id={id} action={action} noValidate className="mt-4 flex flex-col gap-4">
+    <form id={id} action={action} noValidate className="mt-4 flex flex-col gap-3.5">
       {viewer !== "player" && (
         <TextField
           ref={name}
@@ -47,7 +45,6 @@ export function SignupForm({ id, action, state: { values, errors }, viewer, focu
           enterKeyHint={viewer === "guest" ? "next" : "done"}
           defaultValue={values.name}
           error={errors.name}
-          helper="Tak zobaczą Cię inni Gracze na liście."
         />
       )}
       {viewer === "guest" && (
@@ -62,7 +59,7 @@ export function SignupForm({ id, action, state: { values, errors }, viewer, focu
           autoFocus={focusEmail}
           defaultValue={values.email}
           error={errors.email}
-          helper="Wyślemy kod, żeby potwierdzić zapis. Masz Konto? Wpisz ten sam e-mail."
+          helper="Wyślemy kod. Masz Konto? Wpisz ten sam e-mail."
         />
       )}
       {cashAllowed ? (
@@ -82,7 +79,7 @@ export function SignupForm({ id, action, state: { values, errors }, viewer, focu
         <Checkbox
           name="hasMultisport"
           label="Mam kartę Multisport"
-          description={`Zapłacisz ${formatMoney(multisportPrice)}. Kartę pokażesz przy wejściu na obiekt.`}
+          description={`Zapłacisz ${formatMoney(multisportPrice)}. Kartę pokażesz przy wejściu.`}
           defaultChecked={values.hasMultisport}
         />
       )}
@@ -92,9 +89,10 @@ export function SignupForm({ id, action, state: { values, errors }, viewer, focu
           {errors.form}
         </p>
       )}
-      {viewer === "guest" && (
+      {viewer !== "player" && (
         <p className="type-helper text-text-muted">
-          Imię zobaczą Organizator i Gracze z listy, a e-mail posłuży do potwierdzenia zapisu i wiadomości o Grze.
+          Imię zobaczą Organizator i Gracze z listy
+          {viewer === "guest" && ", a e-mail posłuży do potwierdzenia zapisu i wiadomości o Grze"}.
         </p>
       )}
     </form>

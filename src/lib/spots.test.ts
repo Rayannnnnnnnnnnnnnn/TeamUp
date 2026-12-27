@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { countSpots, type SpotSignup } from "./spots";
+import { countSpots, listSpots, type SpotSignup } from "./spots";
 
 const now = new Date("2026-12-31T12:00:00Z");
 const inOneMinute = new Date("2026-12-31T12:01:00Z");
@@ -83,5 +83,19 @@ describe("WO-16-6: puste miejsca należą się najpierw Liście rezerwowej", () 
 
   test("zajęte 9, rezerwa 1: dla nowych osób zostają 2 miejsca", () => {
     expect(spots(9, 1)).toEqual({ taken: 10, free: 2, waitlist: 0, inProgress: 0 });
+  });
+});
+
+describe("Kółka na Liście Gry", () => {
+  test("własne miejsce jest pierwsze, a kółek jest tyle, ile miejsc", () => {
+    expect(listSpots({ taken: 3, free: 2, inProgress: 1, hasOwn: true })).toEqual(["own", "taken", "in_progress", "free", "free"]);
+  });
+
+  test("WO-15-2, WO-26-4: trzymane miejsce wygląda inaczej niż zajęte, także gdy jest jedyne", () => {
+    expect(listSpots({ taken: 1, free: 1, inProgress: 1, hasOwn: false })).toEqual(["in_progress", "free"]);
+  });
+
+  test("Gra z jedną osobą: tylko własne kółko", () => {
+    expect(listSpots({ taken: 1, free: 0, inProgress: 0, hasOwn: true })).toEqual(["own"]);
   });
 });

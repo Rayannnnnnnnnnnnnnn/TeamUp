@@ -16,7 +16,7 @@ type SpotsInput = {
   now: Date;
 };
 
-type Spots = {
+export type Spots = {
   taken: number;
   /** Miejsca dla nowych osób */
   free: number;
@@ -63,4 +63,17 @@ export function countSpots({ maxPlayers, organizerPlays, signups, now }: SpotsIn
   waitlist -= movingUp;
 
   return { taken, free: Math.max(0, maxPlayers - taken), waitlist, inProgress };
+}
+
+export type Spot = "own" | "taken" | "in_progress" | "free";
+
+/** Kółka na Liście Gry, od lewej: miejsce oglądającej osoby, pozostałe zajęte, trzymane w trakcie zapisu, wolne. */
+export function listSpots({ taken, free, inProgress, hasOwn }: Pick<Spots, "taken" | "free" | "inProgress"> & { hasOwn: boolean }): Spot[] {
+  const others = Math.max(0, taken - inProgress - (hasOwn ? 1 : 0));
+  return [
+    ...(hasOwn ? (["own"] as const) : []),
+    ...Array<Spot>(others).fill("taken"),
+    ...Array<Spot>(inProgress).fill("in_progress"),
+    ...Array<Spot>(free).fill("free"),
+  ];
 }

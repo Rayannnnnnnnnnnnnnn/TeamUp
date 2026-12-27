@@ -22,7 +22,11 @@ Sprint 0 – zakończony 23.12.2026:
 - H: zamknięcie Sprintu 0 (usunięte pliki szablonu z public/, sprawdzony CLAUDE.md).
 
 ## Następne
+Sprint 2:
+- Panel Gry Organizatora (OG-01): zaprojektować i zrobić. Zakres i kody historii w docs/ekrany.md.
+
+Pozostałe:
 1. Lista rezerwowa: awans i e-mail o awansie w funkcji sprzątającej (cleanUpGame w src/db/signups.ts).
    Osoba na rezerwie (SG-11) i Gracz z Listy Gry widzą prawdziwy stan z bazy, bez rachunku z countSpots,
    który oddaje puste miejsca rezerwie. Dziś ten rachunek widzą wszyscy.
-2. Przed pilotażem: regulamin i limit prób zapisu z jednego urządzenia.
+2. Przed pilotażem: regulamin, limit prób zapisu z jednego urządzenia i podniesienie limitu e-maili na godzinę w Supabase.

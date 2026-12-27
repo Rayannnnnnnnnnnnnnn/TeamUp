@@ -1,20 +1,27 @@
-import { IconChevronUp, IconPlus, IconRepeat, IconUser } from "@tabler/icons-react";
+import { IconChevronUp, IconHourglass, IconPlus, IconRepeat, IconUser } from "@tabler/icons-react";
+import type { ReactNode } from "react";
 import { formatFreeSpots, formatInProgress, formatWaitlist } from "@/lib/format";
+import { listSpots, type Spot, type Spots } from "@/lib/spots";
 import { Block } from "./block";
 
-type PlayerListProps = {
-  taken: number;
-  free: number;
-  waitlist: number;
-  inProgress: number;
+type PlayerListProps = Spots & {
   maxPlayers: number;
   minPlayers: number | null;
   /** Osoba jest już na liście, więc nie zachęcamy jej do zapisu */
   signedUp: boolean;
+  /** Jedno z zajętych miejsc należy do tej osoby: zapisany Gracz albo Organizator, który gra */
+  hasOwn: boolean;
+};
+
+const spotLooks: Record<Spot, { className: string; content?: ReactNode }> = {
+  own: { className: "bg-banner-bottom type-label font-semibold text-on-banner", content: "Ty" },
+  taken: { className: "bg-surface-field text-text-muted", content: <IconUser size={14} /> },
+  in_progress: { className: "border-[1.5px] border-accent text-accent", content: <IconHourglass size={14} /> },
+  free: { className: "border-[1.5px] border-dashed border-slot-empty" },
 };
 
 /** Lista Gry dla osoby niezapisanej: same liczby, bez imion (WO-05-6). Przy pełnej Grze także Lista rezerwowa. */
-export function PlayerList({ taken, free, waitlist, inProgress, maxPlayers, minPlayers, signedUp }: PlayerListProps) {
+export function PlayerList({ taken, free, waitlist, inProgress, maxPlayers, minPlayers, signedUp, hasOwn }: PlayerListProps) {
   const isFull = free === 0;
   const details = [
     isFull && formatWaitlist(waitlist),
@@ -36,16 +43,19 @@ export function PlayerList({ taken, free, waitlist, inProgress, maxPlayers, minP
           <span className="text-text-muted">/{maxPlayers}</span>
         </p>
       </div>
-      <div role="img" aria-label={`Zajęte miejsca: ${taken} z ${maxPlayers}`} className={`flex flex-wrap ${layout}`}>
-        {Array.from({ length: taken }, (_, i) => (
-          <span key={`taken-${i}`} className="flex size-6 items-center justify-center rounded-full bg-surface-field text-text-muted">
-            <IconUser size={14} />
+      <div
+        role="img"
+        aria-label={`Zajęte miejsca: ${taken} z ${maxPlayers}${hasOwn ? ", w tym Twoje" : ""}`}
+        className={`flex flex-wrap ${layout}`}
+      >
+        {listSpots({ taken, free, inProgress, hasOwn }).map((spot, i) => (
+          <span key={i} className={`flex size-6 items-center justify-center rounded-full ${spotLooks[spot].className}`}>
+            {spotLooks[spot].content}
           </span>
         ))}
-        {Array.from({ length: free }, (_, i) => (
-          <span key={`free-${i}`} className="size-6 rounded-full border-[1.5px] border-dashed border-slot-empty" />
-        ))}
       </div>
+      {/* Czytnik ekranu ma „w tym Twoje” w opisie kółek powyżej */}
+      {hasOwn && <p aria-hidden className="-mt-1 type-secondary text-text-secondary">Wyróżnione kółko to Ty.</p>}
       {isFull && <WaitlistQueue count={waitlist} />}
       <div>
         <p className="type-value">{formatFreeSpots(free)}</p>

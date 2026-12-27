@@ -5,8 +5,8 @@
 
 import { IconX } from "@tabler/icons-react";
 import { Dialog } from "radix-ui";
-import { useRef, type ReactNode, type RefObject } from "react";
-import { SheetBall, SheetCard, sheetClasses, sheetCloseClasses } from "./sheet-surface";
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { ballImage, SheetBall, SheetCard, sheetClasses, sheetCloseClasses } from "./sheet-surface";
 
 type SheetWindowProps = {
   /** Jeden SheetStep. Podmiana kroku zmienia tylko treść karty, a okno i fokus zostają na miejscu. */
@@ -30,6 +30,16 @@ export function SheetWindow({ children, described = false, trigger, open, onOpen
   // żeby po zamknięciu fokus wrócił także wtedy, gdy arkusz otworzył rodzic.
   const opener = useRef<HTMLElement | null>(null);
 
+  // Grafika piłki ma być gotowa, zanim arkusz pierwszy raz wyjedzie.
+  useEffect(() => {
+    new Image().src = ballImage;
+  }, []);
+
+  // Arkusz zjeżdża jeszcze chwilę po zamknięciu i ma wtedy pokazywać ostatni krok, a nie następny.
+  const isClosing = open === false;
+  const [lastStep, setLastStep] = useState(children);
+  if (!isClosing && lastStep !== children) setLastStep(children);
+
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       {trigger && <Dialog.Trigger asChild>{trigger}</Dialog.Trigger>}
@@ -44,10 +54,10 @@ export function SheetWindow({ children, described = false, trigger, open, onOpen
             event.preventDefault();
             (returnFocusRef?.current ?? opener.current)?.focus();
           }}
-          className={`fixed inset-x-0 bottom-0 z-50 max-h-dvh ${sheetClasses}`}
+          className={`fixed inset-x-0 bottom-0 z-50 max-h-dvh data-[state=closed]:animate-sheet-out data-[state=open]:animate-sheet-in ${sheetClasses}`}
         >
           <SheetBall />
-          {children}
+          {isClosing ? lastStep : children}
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

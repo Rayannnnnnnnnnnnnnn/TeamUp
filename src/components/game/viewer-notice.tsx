@@ -1,6 +1,6 @@
 import { IconBallVolleyball, IconCircleCheck, IconHourglass, IconUserX, type Icon } from "@tabler/icons-react";
 import { Notice } from "@/components/ui/notice";
-import { refusalMessages } from "@/lib/signup/messages";
+import { refusalMessages, timeUpMessage } from "@/lib/signup/messages";
 import { Block } from "./block";
 
 export type ViewerState = "on_roster" | "on_waitlist" | "removed" | "organizer" | "expired";
@@ -11,12 +11,9 @@ type ViewerNoticeProps = { state: ViewerState; /** Wolne miejsca dla nowych osó
 export function ViewerNotice({ state, free }: ViewerNoticeProps) {
   const { Icon, tone, title, text } = content(state, free);
   return (
-    // alert: po zapisie albo upływie czasu czytnik ekranu od razu powie, co się stało
-    <div role="alert">
-      <Block>
-        <Notice Icon={Icon} tone={tone} title={title}>{text}</Notice>
-      </Block>
-    </div>
+    <Block>
+      <Notice Icon={Icon} tone={tone} title={title}>{text}</Notice>
+    </Block>
   );
 }
 
@@ -25,14 +22,7 @@ function content(state: ViewerState, free: number): { Icon: Icon; tone?: "proble
     case "on_roster":
       return { Icon: IconCircleCheck, title: "Jesteś na Liście Gry", text: "Twoje miejsce jest potwierdzone." };
     case "expired":
-      return {
-        Icon: IconHourglass,
-        tone: "problem",
-        title: "Czas minął, zwolniliśmy miejsce",
-        text:
-          "Zapis nie został potwierdzony kodem w ciągu 2 minut. " +
-          (free > 0 ? "Wolne miejsca wciąż są – możesz zapisać się jeszcze raz." : "Wolnych miejsc już nie ma."),
-      };
+      return { Icon: IconHourglass, tone: "problem", ...timeUpMessage(free > 0) };
     case "on_waitlist":
       return { Icon: IconHourglass, title: "Jesteś na Liście rezerwowej", text: refusalMessages.on_waitlist.text };
     case "removed":
