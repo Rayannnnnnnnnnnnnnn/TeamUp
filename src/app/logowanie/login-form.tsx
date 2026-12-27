@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { CodeField } from "@/components/ui/code-field";
 import { revealError } from "@/components/ui/reveal-error";
 import { TextField } from "@/components/ui/text-field";
+import { decideCode, type SentCode } from "@/lib/auth/code-submit";
 import { checkEmail, CODE_LENGTH } from "@/lib/auth/inputs";
 import { sendCodeError, verifyCodeError } from "@/lib/auth/messages";
 import {
@@ -21,6 +22,9 @@ import {
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { finishLogin } from "./actions";
 import { LoginCard } from "./login-card";
+
+// Kod błędu Supabase dla złego i wygasłego kodu
+const REJECTED = "otp_expired";
 
 /** Wysyła kod i zapamiętuje krok. Zwraca treść błędu albo undefined. Nie zdradza, czy e-mail ma Konto. */
 async function sendCode(email: string): Promise<string | undefined> {
@@ -110,31 +114,66 @@ function CodeStep({ returnTo, email, sentAt, onChangeEmail }: CodeStepProps) {
     if (message.error) revealError(input.current);
   }, [message]);
 
-  const [, logIn, loggingIn] = useActionState(async () => {
-    if (code.length < CODE_LENGTH) return setMessage({ error: `Wpisz wszystkie ${CODE_LENGTH} cyfr.` });
+  // Refy, a nie stan: mają działać od razu, także między dwoma zdarzeniami, zanim React odświeży ekran.
+  const busy = useRef(false);
+  const lastSent = useRef<SentCode | null>(null);
+
+  const [, logIn, loggingIn] = useActionState(async (_previous: void, token: string) => {
+    lastSent.current = { code: token, rejected: false };
     try {
-      const { error } = await createSupabaseBrowserClient().auth.verifyOtp({ email, token: code, type: "email" });
-      if (error) return setMessage({ error: verifyCodeError(error.code) });
+      const { error } = await createSupabaseBrowserClient().auth.verifyOtp({ email, token, type: "email" });
+      if (error) {
+        lastSent.current.rejected = error.code === REJECTED;
+        busy.current = false;
+        return setMessage({ error: verifyCodeError(error.code) });
+      }
     } catch {
+      busy.current = false;
       return setMessage({ error: verifyCodeError(undefined) });
     }
     forgetSavedLogin();
     // Sesja jest już w ciasteczkach, więc serwer wybiera, co dalej: imię albo powrót.
     // Do tego czasu ten krok zostaje na ekranie z przyciskiem „Loguję…”.
     const result = await finishLogin(returnTo);
-    if (result) setMessage(result);
+    if (result) {
+      busy.current = false;
+      setMessage(result);
+    }
   }, undefined);
 
   const [, resend, resending] = useActionState(async () => {
     const error = await sendCode(email);
+    busy.current = false;
     if (error) return setMessage({ error });
+    lastSent.current = null;
     setCode("");
     setMessage({ info: "Wysłaliśmy nowy kod. Poprzedni już nie działa." });
     input.current?.focus();
   }, undefined);
 
+  /** auto: po zmianie w polu; bez auto: „Potwierdź” albo Enter */
+  function submitCode(token: string, auto: boolean) {
+    if (busy.current) return;
+    const decision = decideCode(token, lastSent.current, auto);
+    if (decision === "incomplete") setMessage({ error: `Wpisz wszystkie ${CODE_LENGTH} cyfr.` });
+    if (decision === "rejected") setMessage({ error: verifyCodeError(REJECTED) });
+    if (decision === "send") {
+      busy.current = true;
+      startTransition(() => logIn(token));
+    }
+  }
+
+  // Wspólne dla pisania, wklejenia i podpowiedzi z klawiatury telefonu.
+  function changeCode(next: string) {
+    // W trakcie sprawdzania cyfry się nie zmieniają; siódma cyfra też niczego nie zmienia.
+    if (busy.current || next === code) return;
+    setCode(next);
+    setMessage({});
+    submitCode(next, true);
+  }
+
   return (
-    <form action={logIn} noValidate className="contents">
+    <form action={() => submitCode(code, false)} noValidate className="contents">
       <LoginCard
         title="Wpisz kod z e-maila"
         description={<p>Wysłaliśmy 6-cyfrowy kod na <span className="font-semibold text-text">{email}</span>.</p>}
@@ -142,10 +181,22 @@ function CodeStep({ returnTo, email, sentAt, onChangeEmail }: CodeStepProps) {
         footer={<Button type="submit" disabled={loggingIn || resending}>{loggingIn ? "Loguję…" : "Potwierdź"}</Button>}
       >
         <div className="mt-4.5">
-          <CodeField ref={input} label="Kod z e-maila" value={code} onChange={setCode} error={message.error} autoFocus />
+          <CodeField
+            ref={input}
+            // Czytnik ekranu uprzedza, że kod wyśle się bez przycisku (WCAG 3.2.2)
+            label="Kod z e-maila, wyśle się sam po szóstej cyfrze"
+            value={code}
+            onChange={changeCode}
+            error={message.error}
+            autoFocus
+          />
         </div>
         <div className="mt-2 flex flex-wrap gap-x-5">
-          <ResendButton sentAt={sentAt} sending={resending || loggingIn} onResend={() => startTransition(resend)} />
+          <ResendButton sentAt={sentAt} sending={resending || loggingIn} onResend={() => {
+              if (busy.current) return;
+              busy.current = true;
+              startTransition(resend);
+            }} />
           <Button variant="link" disabled={loggingIn} onClick={onChangeEmail}>Zmień e-mail</Button>
         </div>
         {/* Przy błędzie wskazówka znika, żeby karta nie rosła */}

@@ -311,7 +311,7 @@ Tytuł „Zaloguj się”, pole E-mail, Wyślij kod. Zaloguj przez Google wchodz
 ### LG-02 Kod z e-maila
 **Kto:** osoba niezalogowana. **WO:** decyzja 7.
 
-Tytuł „Wpisz kod z e-maila”, informacja, na jaki adres wysłano kod, pole na 6-cyfrowy kod, Wyślij kod ponownie, Zmień e-mail, Potwierdź. Po zalogowaniu powrót tam, skąd przyszedł. Błędny albo wygasły kod to stan pola. „Wyślij kod ponownie” działa po 60 s. Odświeżenie strony wraca do tego kroku (do godziny). Po dobrym kodzie krok zostaje na ekranie z przyciskiem „Loguję…”, aż pojawi się imię (LG-03) albo strona, na którą osoba wraca.
+Tytuł „Wpisz kod z e-maila”, informacja, na jaki adres wysłano kod, pole na 6-cyfrowy kod, Wyślij kod ponownie, Zmień e-mail, Potwierdź. Po zalogowaniu powrót tam, skąd przyszedł. Błędny albo wygasły kod to stan pola. Kod wysyła się sam po szóstej cyfrze (także po wklejeniu i podpowiedzi z klawiatury), a „Potwierdź” zostaje. Po błędzie kod zostaje w polu; odrzucony kod wysyła się ponownie dopiero po zmianie cyfr. „Wyślij kod ponownie” działa po 60 s. Odświeżenie strony wraca do tego kroku (do godziny). Po dobrym kodzie krok zostaje na ekranie z przyciskiem „Loguję…”, aż pojawi się imię (LG-03) albo strona, na którą osoba wraca.
 
 ### LG-03 E-mail bez Konta: założenie Konta
 **Kto:** osoba bez Konta. **WO:** decyzje 3, 7.
