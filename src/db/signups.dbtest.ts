@@ -275,10 +275,12 @@ describe("Zadanie czasowe: wygasłe Zapisy (ARCH-3)", () => {
   }
 
   test("WO-15-5, WO-16-5: znikają wygasłe Zapisy z obu list we wszystkich Grach, a reszta zostaje", async () => {
-    const first = await gameWithExpiredHold(5);
+    const first = await newGame(5);
     const validHold = await hold(first.id, "ola");
     const user = await newUser();
     await joinRoster({ gameId: first.id, user, holdId: null, choices: blik, name: "Ela" });
+    // Na końcu, bo każdy zapis sam sprząta swoją Grę.
+    await expire(await hold(first.id, "ala"));
     const second = await newGame(1);
     await sql`insert into signups (game_id, name, email, expires_at, waitlisted_at, payment_method, status)
       values (${second.id}, 'iga', 'iga@poczta.pl', ${minuteAgo()}, now(), 'blik', 'waitlist_pending')`;
