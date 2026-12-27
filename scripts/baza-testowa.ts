@@ -12,6 +12,8 @@ declare module "vitest" {
 }
 
 const MIGRATIONS = "supabase/migrations";
+// Jedyna pomijana migracja: potrzebuje pg_cron, pg_net i Vault, których zwykły Postgres nie ma.
+const SKIPPED = "20261227183121_cron_wygasle_zapisy.sql";
 const docker = (...args: string[]) => execFileSync("docker", args, { encoding: "utf8", stdio: "pipe" }).trim();
 
 export default async function setup(project: TestProject) {
@@ -33,7 +35,9 @@ export default async function setup(project: TestProject) {
     const sql = postgres(dbUrl, { max: 1, onnotice: () => {} });
     // Z Supabase migracjom potrzebna jest tylko tabela użytkowników.
     await sql.unsafe("create schema auth; create table auth.users (id uuid primary key);");
-    for (const file of readdirSync(MIGRATIONS).sort()) await sql.unsafe(readFileSync(`${MIGRATIONS}/${file}`, "utf8"));
+    for (const file of readdirSync(MIGRATIONS).sort()) {
+      if (file !== SKIPPED) await sql.unsafe(readFileSync(`${MIGRATIONS}/${file}`, "utf8"));
+    }
     await sql.end();
     project.provide("dbUrl", dbUrl);
   } catch (error) {

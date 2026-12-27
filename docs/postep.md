@@ -6,8 +6,27 @@ Sprint 1 (od 24.12.2026). Cel: Gracz otwiera link do Gry i zapisuje się (HU-15)
 2. SG-02, SG-14, SG-15, podgląd linku do Gry i przeglądarka Messengera (WO-05-7) – gotowe; zostaje test w Messengerze na iPhonie po wdrożeniu.
 3. Logowanie kodem z e-maila (LG-01–LG-03) – gotowe: strona /logowanie w wyglądzie arkusza, src/proxy.ts, Konto zapisuje serwer, e-maile z Resend działają.
 4. Zapis na Listę Gry (SG-03–SG-05, HU-15) – gotowe: transakcje w src/db/signups.ts, arkusz w src/app/gra/[id], test wyścigu npm run test:db.
-   4b. Cron usuwający wygasłe Zapisy (ARCH-3), po scaleniu etapu 4: endpoint zadań woła cleanUpGame.
+   4b. Cron usuwający wygasłe Zapisy (ARCH-3) – kod i migracja gotowe, na bazie jeszcze nie działa: czeka na próbę
+       migracji, scalenie, sekret i db push. Obsługa niżej, w „Cron”.
 5. Widok zapisanego Gracza: SG-06, SG-10.
+
+## Cron
+Co minutę Supabase Cron woła POST /api/tasks, a serwer usuwa wygasłe Zapisy tymczasowe ze wszystkich Gier.
+Poprawność zapisu od crona nie zależy: wygasłe miejsca nie są liczone, a każdy nowy zapis sam sprząta swoją Grę.
+Bez crona imię i e-mail z niedokończonego zapisu tylko leżą w bazie dłużej.
+Sekret: CRON_SECRET na Vercelu i ta sama wartość w Supabase Vault pod nazwą cron_secret.
+
+Sprawdzenie (edytor SQL w Supabase):
+- wygasłe Zapisy, ma być 0: `select count(*) from signups where expires_at < now() - interval '2 minutes';`
+- odpowiedzi serwera z 6 godzin, ma być 200:
+  `select created, status_code, content, error_msg from net._http_response order by created desc limit 5;`
+  401: sekrety się różnią albo po dodaniu zmiennej nie było wdrożenia. 500: zobacz logi Vercela.
+  Brak wierszy: nie ma sekretu w Vault albo cron jest wyłączony.
+- uruchomienia: `select status, return_message, start_time from cron.job_run_details order by start_time desc limit 5;`
+  „succeeded” znaczy tylko, że zapytanie w bazie się udało. O wyniku mówi status_code.
+
+Wyłączenie (true włącza z powrotem):
+`select cron.alter_job((select jobid from cron.job where jobname = 'zadania-co-minute'), active := false);`
 
 ## Zrobione
 Sprint 0 – zakończony 23.12.2026:
@@ -30,3 +49,5 @@ Pozostałe:
    Osoba na rezerwie (SG-11) i Gracz z Listy Gry widzą prawdziwy stan z bazy, bez rachunku z countSpots,
    który oddaje puste miejsca rezerwie. Dziś ten rachunek widzą wszyscy.
 2. Przed pilotażem: regulamin, limit prób zapisu z jednego urządzenia i podniesienie limitu e-maili na godzinę w Supabase.
+3. Do obserwacji: przy logowaniu czasem pojawia się w konsoli błąd React #419. Przyczyna nieznana.
+   Gdy wróci, sprawdzić logi Vercela.

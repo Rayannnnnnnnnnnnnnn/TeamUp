@@ -1,11 +1,12 @@
 import { randomUUID } from "node:crypto";
 import postgres from "postgres";
 import { drizzle } from "drizzle-orm/postgres-js";
-import { afterAll, describe, expect, inject, test, vi } from "vitest";
+import { afterAll, beforeEach, describe, expect, inject, test, vi } from "vitest";
 
 // Prawdziwy kod z signups.ts na prawdziwym Postgresie; podmieniony jest tylko adres bazy.
 vi.mock("./index", () => ({ db: drizzle(postgres(inject("dbUrl"), { prepare: false, max: 5 })) }));
 const { getHold, getOwnStatus, holdSpot, joinRoster, releaseSpot } = await import("./signups");
+const { cleanUpExpiredGames } = await import("./tasks");
 
 // Osobne połączenie do przygotowania danych i trzymania blokady
 const sql = postgres(inject("dbUrl"), { max: 3 });
@@ -256,5 +257,94 @@ describe("Zapis na Listę Gry", () => {
     await releaseSpot(game.id, await hold(game.id, "ala"));
     expect(await signupsOf(game.id)).toHaveLength(0);
     expect(await holdSpot(game.id, guest("ola"), null)).toHaveProperty("holdId");
+  });
+});
+
+// W tym samym pliku co zapis, bo zadanie sprząta wszystkie Gry w bazie, a pliki testów działają równolegle.
+describe("Zadanie czasowe: wygasłe Zapisy (ARCH-3)", () => {
+  // Bez wygasłych Zapisów z poprzednich testów liczby w wyniku są dokładne.
+  beforeEach(() => sql`delete from signups where expires_at <= now()`);
+
+  const minuteAgo = () => new Date(Date.now() - 60_000);
+  const expire = (holdId: string) => sql`update signups set expires_at = ${minuteAgo()} where id = ${holdId}`;
+
+  async function gameWithExpiredHold(free = 1) {
+    const game = await newGame(free);
+    await expire(await hold(game.id, "ala"));
+    return game;
+  }
+
+  test("WO-15-5, WO-16-5: znikają wygasłe Zapisy z obu list we wszystkich Grach, a reszta zostaje", async () => {
+    const first = await gameWithExpiredHold(5);
+    const validHold = await hold(first.id, "ola");
+    const user = await newUser();
+    await joinRoster({ gameId: first.id, user, holdId: null, choices: blik, name: "Ela" });
+    const second = await newGame(1);
+    await sql`insert into signups (game_id, name, email, expires_at, waitlisted_at, payment_method, status)
+      values (${second.id}, 'iga', 'iga@poczta.pl', ${minuteAgo()}, now(), 'blik', 'waitlist_pending')`;
+
+    expect(await cleanUpExpiredGames()).toEqual({ cleaned: 2, failed: 0 });
+    expect(await signupsOf(first.id)).toMatchObject([
+      { id: validHold, status: "pending" },
+      { player_id: user.id, status: "confirmed" },
+    ]);
+    expect(await paymentsOf(first.id)).toHaveLength(1);
+    expect(await signupsOf(second.id)).toHaveLength(0);
+    expect(await cleanUpExpiredGames()).toEqual({ cleaned: 0, failed: 0 });
+  });
+
+  test("błąd jednej Gry nie zatrzymuje pozostałych, a następne uruchomienie ją nadrabia", async () => {
+    const games = [await gameWithExpiredHold(), await gameWithExpiredHold(), await gameWithExpiredHold()];
+    const broken = games[1];
+    const logs = vi.spyOn(console, "error").mockImplementation(() => {});
+    await sql.unsafe(`
+      create function test_awaria() returns trigger language plpgsql as $$ begin raise exception 'awaria'; end $$;
+      create trigger test_awaria before delete on signups for each row
+        when (old.game_id = '${broken.id}') execute function test_awaria();`);
+    try {
+      expect(await cleanUpExpiredGames()).toEqual({ cleaned: 2, failed: 1 });
+      expect(logs).toHaveBeenCalledExactlyOnceWith(expect.any(String), broken.id, "P0001");
+    } finally {
+      logs.mockRestore();
+      await sql.unsafe("drop trigger test_awaria on signups; drop function test_awaria();");
+    }
+    expect(await Promise.all(games.map(async ({ id }) => (await signupsOf(id)).length))).toEqual([0, 1, 0]);
+
+    expect(await cleanUpExpiredGames()).toEqual({ cleaned: 1, failed: 0 });
+    expect(await signupsOf(broken.id)).toHaveLength(0);
+  });
+
+  test("dwa uruchomienia naraz: oba kończą się bez błędu", async () => {
+    const game = await gameWithExpiredHold();
+    const results = await together(game.id, [cleanUpExpiredGames, cleanUpExpiredGames]);
+    expect(results).toEqual([{ cleaned: 1, failed: 0 }, { cleaned: 1, failed: 0 }]);
+    expect(await signupsOf(game.id)).toHaveLength(0);
+  });
+
+  test("sprzątanie w chwili, gdy dwie osoby chcą zwolnione miejsce: dostaje je dokładnie jedna", async () => {
+    const game = await gameWithExpiredHold();
+    const [, ...results] = await together<object>(game.id, [
+      cleanUpExpiredGames,
+      () => holdSpot(game.id, guest("ola"), null),
+      () => holdSpot(game.id, guest("ela"), null),
+    ]);
+    expect(results.filter((result) => "holdId" in result)).toHaveLength(1);
+    expect(results).toContainEqual({ refusal: "full" });
+    expect(await signupsOf(game.id)).toMatchObject([{ status: "pending" }]);
+  });
+
+  test("osoba potwierdza kod w chwili sprzątania: ważne miejsce zostaje przy niej", async () => {
+    const game = await newGame(1);
+    const holdId = await hold(game.id, "ala");
+    // Wygasa „druga” osoba, więc zadanie wchodzi do tej Gry.
+    await sql`insert into signups (game_id, name, email, expires_at, payment_method, status)
+      values (${game.id}, 'ola', 'ola@poczta.pl', ${minuteAgo()}, 'blik', 'pending')`;
+    const user = await newUser("ala@poczta.pl");
+    const [, confirmed] = await together<object>(game.id, [
+      cleanUpExpiredGames,
+      () => joinRoster({ gameId: game.id, user, holdId, choices: null, name: null }),
+    ]);
+    expect(confirmed).toEqual({ joined: true });
+    expect(await signupsOf(game.id)).toMatchObject([{ id: holdId, status: "confirmed" }]);
   });
 });
