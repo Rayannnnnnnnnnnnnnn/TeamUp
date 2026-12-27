@@ -4,7 +4,7 @@
 Sprint 1 (od 24.12.2026). Cel: Gracz otwiera link do Gry i zapisuje się (HU-15).
 1. Strona Gry SG-01, tylko odczyt – gotowe: /gra/[id], strona 404, skrypt scripts/dane-testowe.mjs.
 2. SG-02, SG-14, SG-15, podgląd linku do Gry i przeglądarka Messengera (WO-05-7) – gotowe; zostaje test w Messengerze na iPhonie po wdrożeniu.
-3. Logowanie kodem z e-maila (LG-01–LG-03) – kod gotowy: /logowanie, src/proxy.ts, Konto zapisuje serwer; zostaje ustawienie SMTP i szablonów w panelu Supabase oraz test na telefonie.
+3. Logowanie kodem z e-maila (LG-01–LG-03) – gotowe: strona /logowanie w wyglądzie arkusza, src/proxy.ts, Konto zapisuje serwer, e-maile z Resend działają.
 4. Zapis na Listę Gry.
 5. Widok zapisanego Gracza: SG-06, SG-10.
 

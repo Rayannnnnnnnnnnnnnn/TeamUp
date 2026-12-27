@@ -48,6 +48,7 @@ export function CodeField({ label, value, onChange, error, autoFocus, ref }: Cod
           name="code"
           inputMode="numeric"
           autoComplete="one-time-code"
+          enterKeyHint="done"
           autoFocus={autoFocus}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errorId : undefined}

@@ -2,13 +2,29 @@
 // Server Actions logowania: działają na serwerze, a przeglądarka tylko je wywołuje.
 // Każda sama sprawdza sesję, bo można ją wywołać także spoza naszego formularza.
 
+import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import { errorCode } from "@/db/error-code";
 import { createProfile } from "@/db/profiles";
 import { checkName } from "@/lib/auth/inputs";
 import { safeReturnPath } from "@/lib/auth/return-path";
-import { getSessionUserId } from "@/lib/auth/session";
+import { getSessionUserId, loadProfile } from "@/lib/auth/session";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+
+/**
+ * LG-02, po dobrym kodzie: kto ma Konto, wraca tam, skąd przyszedł, a kto nie ma, dostaje krok z imieniem.
+ * Przekierowuje akcja, a nie odświeżona strona: Next pamięta opuszczone strony razem z ich przekierowaniem,
+ * więc po wylogowaniu przycisk „Zaloguj się” odsyłałby od razu z powrotem.
+ */
+export async function finishLogin(returnTo: string): Promise<{ error: string } | undefined> {
+  const userId = await getSessionUserId();
+  if (!userId) return { error: "Nie udało się zalogować. Sprawdź, czy przeglądarka pozwala na pliki cookie." };
+
+  const profile = await loadProfile(userId);
+  if (profile && profile !== "error") redirect(safeReturnPath(returnTo));
+  // Strona renderuje się jeszcze raz, a login-view.tsx pokazuje imię albo błąd wczytania Konta.
+  refresh();
+}
 
 export type NameState = { name: string; error?: string };
 

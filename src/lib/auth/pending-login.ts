@@ -40,12 +40,12 @@ function write(raw: string | null) {
 
 /** Zapis jako tekst albo null, gdy go nie ma, jest uszkodzony lub ma ponad godzinę (wtedy go kasuje). */
 export function readPendingLogin(): string | null {
-  let raw = memory;
   try {
-    raw ??= sessionStorage.getItem(KEY);
+    memory ??= sessionStorage.getItem(KEY);
   } catch {
     // Jak wyżej
   }
+  const raw = memory;
   if (raw === null) return null;
 
   const pending = parsePendingLogin(raw);
@@ -65,6 +65,18 @@ export function clearPendingLogin() {
   listeners.forEach((listener) => listener());
 }
 
+/**
+ * Po dobrym kodzie: kasuje zapis w przeglądarce, ale nie rusza kopii w pamięci strony. Krok z kodem
+ * zostaje więc na ekranie, aż serwer przyśle następny; kopia znika razem z krokiem.
+ */
+export function forgetSavedLogin() {
+  try {
+    sessionStorage.removeItem(KEY);
+  } catch {
+    // Nic tam nie zapisaliśmy
+  }
+}
+
 /** Dla useSyncExternalStore: woła listener po zmianie i co pół minuty, żeby zauważyć upływ godziny. */
 export function subscribePendingLogin(listener: () => void) {
   listeners.add(listener);
@@ -72,5 +84,7 @@ export function subscribePendingLogin(listener: () => void) {
   return () => {
     listeners.delete(listener);
     clearInterval(timer);
+    // Formularz zniknął z ekranu; gdy wróci, przeczyta sessionStorage od nowa.
+    if (listeners.size === 0) memory = null;
   };
 }

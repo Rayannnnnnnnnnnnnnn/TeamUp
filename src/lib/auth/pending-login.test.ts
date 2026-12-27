@@ -67,7 +67,22 @@ describe("LG-02: pamięć kroku po wyjściu do poczty", () => {
     expect(storage.items.size).toBe(0);
   });
 
-  test("„Zmień e-mail” i zalogowanie czyszczą zapis", async () => {
+  test("po dobrym kodzie zapis znika od razu, a krok dopiero razem z formularzem", async () => {
+    const storage = fakeStorage();
+    vi.stubGlobal("sessionStorage", storage);
+    const { forgetSavedLogin, readPendingLogin, savePendingLogin, subscribePendingLogin } = await reload();
+    const unsubscribe = subscribePendingLogin(() => {});
+    savePendingLogin({ email: "kasia@poczta.pl", sentAt: start });
+
+    forgetSavedLogin();
+    expect(storage.items.size).toBe(0);
+    expect(readPendingLogin()).not.toBeNull();
+
+    unsubscribe();
+    expect(readPendingLogin()).toBeNull();
+  });
+
+  test("„Zmień e-mail” czyści zapis", async () => {
     const storage = fakeStorage();
     vi.stubGlobal("sessionStorage", storage);
     const { clearPendingLogin, readPendingLogin, savePendingLogin } = await reload();

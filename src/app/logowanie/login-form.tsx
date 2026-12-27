@@ -2,15 +2,16 @@
 // "use client", bo o kod prosi i sprawdza go sama przeglądarka, bezpośrednio w Supabase Auth
 // (R5, decyzja 149). O Koncie i powrocie decyduje potem serwer (login-view.tsx).
 
-import { useRouter } from "next/navigation";
-import { startTransition, useActionState, useEffect, useRef, useState, useSyncExternalStore, useTransition } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
 import { CodeField } from "@/components/ui/code-field";
+import { revealError } from "@/components/ui/reveal-error";
 import { TextField } from "@/components/ui/text-field";
 import { checkEmail, CODE_LENGTH } from "@/lib/auth/inputs";
 import { sendCodeError, verifyCodeError } from "@/lib/auth/messages";
 import {
   clearPendingLogin,
+  forgetSavedLogin,
   parsePendingLogin,
   readPendingLogin,
   savePendingLogin,
@@ -18,6 +19,8 @@ import {
   subscribePendingLogin,
 } from "@/lib/auth/pending-login";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { finishLogin } from "./actions";
+import { LoginCard } from "./login-card";
 
 /** Wysyła kod i zapamiętuje krok. Zwraca treść błędu albo undefined. Nie zdradza, czy e-mail ma Konto. */
 async function sendCode(email: string): Promise<string | undefined> {
@@ -30,37 +33,18 @@ async function sendCode(email: string): Promise<string | undefined> {
   savePendingLogin({ email, sentAt: Date.now() });
 }
 
-export function LoginForm() {
+export function LoginForm({ returnTo }: { returnTo: string }) {
   // Zapamiętany krok żyje poza Reactem (sessionStorage), dlatego czyta go useSyncExternalStore.
   // Na serwerze go nie ma, więc pierwszy HTML to zawsze krok z e-mailem.
   const pendingLogin = parsePendingLogin(useSyncExternalStore(subscribePendingLogin, readPendingLogin, () => null));
-  const [verified, setVerified] = useState(false);
   const [emailChanged, setEmailChanged] = useState(false);
-  const [refreshing, startRefresh] = useTransition();
-  const router = useRouter();
 
-  function handleVerified() {
-    setVerified(true);
-    clearPendingLogin();
-    // Sesja jest już w ciasteczkach: serwer renderuje stronę jeszcze raz i wybiera, co dalej.
-    startRefresh(() => router.refresh());
-  }
-
-  if (verified && refreshing) return <p role="status" className="type-body">Kod się zgadza. Loguję…</p>;
-  if (verified) {
-    // Serwer nadal nie widzi sesji, więc ciasteczka się nie zapisały.
-    return (
-      <p role="alert" className="type-body">
-        Nie udało się zalogować. Sprawdź, czy przeglądarka pozwala na pliki cookie, i odśwież stronę.
-      </p>
-    );
-  }
-  if (!pendingLogin) return <EmailStep autoFocus={emailChanged} />;
+  if (!pendingLogin) return <EmailStep returnTo={returnTo} autoFocus={emailChanged} />;
   return (
     <CodeStep
+      returnTo={returnTo}
       email={pendingLogin.email}
       sentAt={pendingLogin.sentAt}
-      onVerified={handleVerified}
       onChangeEmail={() => {
         setEmailChanged(true);
         clearPendingLogin();
@@ -70,7 +54,7 @@ export function LoginForm() {
 }
 
 /** LG-01 */
-function EmailStep({ autoFocus }: { autoFocus: boolean }) {
+function EmailStep({ returnTo, autoFocus }: { returnTo: string; autoFocus: boolean }) {
   type EmailState = { email: string; error?: string };
   const [state, submit, pending] = useActionState(
     async (_previous: EmailState, formData: FormData): Promise<EmailState> => {
@@ -83,78 +67,92 @@ function EmailStep({ autoFocus }: { autoFocus: boolean }) {
   );
   const input = useRef<HTMLInputElement>(null);
 
-  // Po błędzie fokus wraca do pola, więc czytnik ekranu przeczyta komunikat.
   useEffect(() => {
-    if (state.error) input.current?.focus();
+    if (state.error) revealError(input.current);
   }, [state]);
 
   return (
-    <form action={submit} noValidate>
-      <h1 className="type-title">Zaloguj się</h1>
-      <p className="mt-2 mb-6 type-body-sm text-text-secondary">Bez hasła. Na podany e-mail wyślemy 6-cyfrowy kod.</p>
-      <TextField
-        ref={input}
-        label="E-mail"
-        name="email"
-        type="email"
-        placeholder="adres e-mail"
-        autoComplete="email"
-        autoFocus={autoFocus}
-        defaultValue={state.email}
-        error={state.error}
-      />
-      <Button type="submit" className="mt-6" disabled={pending}>{pending ? "Wysyłam…" : "Wyślij kod"}</Button>
+    <form action={submit} noValidate className="contents">
+      <LoginCard
+        title="Zaloguj się"
+        description={"Bez hasła. Na podany e-mail wyślemy kod z 6\u00a0cyfr."}
+        returnTo={returnTo}
+        footer={<Button type="submit" disabled={pending}>{pending ? "Wysyłam…" : "Wyślij kod"}</Button>}
+      >
+        <div className="mt-4">
+          <TextField
+            ref={input}
+            label="E-mail"
+            name="email"
+            type="email"
+            placeholder="adres e-mail"
+            autoComplete="email"
+            enterKeyHint="send"
+            autoFocus={autoFocus}
+            defaultValue={state.email}
+            error={state.error}
+          />
+        </div>
+      </LoginCard>
     </form>
   );
 }
 
-type CodeStepProps = { email: string; sentAt: number; onVerified: () => void; onChangeEmail: () => void };
+type CodeStepProps = { returnTo: string; email: string; sentAt: number; onChangeEmail: () => void };
 
 /** LG-02 */
-function CodeStep({ email, sentAt, onVerified, onChangeEmail }: CodeStepProps) {
+function CodeStep({ returnTo, email, sentAt, onChangeEmail }: CodeStepProps) {
   const [code, setCode] = useState("");
   const [message, setMessage] = useState<{ error?: string; info?: string }>({});
   const input = useRef<HTMLInputElement>(null);
 
-  function showError(error: string) {
-    setMessage({ error });
-    input.current?.focus();
-  }
+  useEffect(() => {
+    if (message.error) revealError(input.current);
+  }, [message]);
 
-  const [, verify, verifying] = useActionState(async () => {
-    if (code.length < CODE_LENGTH) return showError(`Wpisz wszystkie ${CODE_LENGTH} cyfr.`);
+  const [, logIn, loggingIn] = useActionState(async () => {
+    if (code.length < CODE_LENGTH) return setMessage({ error: `Wpisz wszystkie ${CODE_LENGTH} cyfr.` });
     try {
       const { error } = await createSupabaseBrowserClient().auth.verifyOtp({ email, token: code, type: "email" });
-      if (error) return showError(verifyCodeError(error.code));
+      if (error) return setMessage({ error: verifyCodeError(error.code) });
     } catch {
-      return showError(verifyCodeError(undefined));
+      return setMessage({ error: verifyCodeError(undefined) });
     }
-    startTransition(onVerified);
+    forgetSavedLogin();
+    // Sesja jest już w ciasteczkach, więc serwer wybiera, co dalej: imię albo powrót.
+    // Do tego czasu ten krok zostaje na ekranie z przyciskiem „Loguję…”.
+    const result = await finishLogin(returnTo);
+    if (result) setMessage(result);
   }, undefined);
 
   const [, resend, resending] = useActionState(async () => {
     const error = await sendCode(email);
-    if (error) return showError(error);
+    if (error) return setMessage({ error });
     setCode("");
     setMessage({ info: "Wysłaliśmy nowy kod. Poprzedni już nie działa." });
     input.current?.focus();
   }, undefined);
 
   return (
-    <form action={verify} noValidate>
-      <h1 className="type-title">Wpisz kod z e-maila</h1>
-      <p className="mt-2 mb-6 type-body-sm wrap-anywhere text-text-secondary">
-        Wysłaliśmy 6-cyfrowy kod na <span className="font-semibold text-text">{email}</span>.
-      </p>
-      <CodeField ref={input} label="Kod z e-maila" value={code} onChange={setCode} error={message.error} autoFocus />
-      <div className="mt-2 flex flex-wrap gap-x-5">
-        <ResendButton sentAt={sentAt} sending={resending} onResend={() => startTransition(resend)} />
-        <Button variant="link" onClick={onChangeEmail}>Zmień e-mail</Button>
-      </div>
-      <p role="status" className="mt-1 type-helper text-text-muted">
-        {message.info ?? "Nie widzisz wiadomości? Sprawdź też folder ze spamem."}
-      </p>
-      <Button type="submit" className="mt-6" disabled={verifying || resending}>{verifying ? "Sprawdzam…" : "Potwierdź"}</Button>
+    <form action={logIn} noValidate className="contents">
+      <LoginCard
+        title="Wpisz kod z e-maila"
+        description={<p>Wysłaliśmy 6-cyfrowy kod na <span className="font-semibold text-text">{email}</span>.</p>}
+        returnTo={returnTo}
+        footer={<Button type="submit" disabled={loggingIn || resending}>{loggingIn ? "Loguję…" : "Potwierdź"}</Button>}
+      >
+        <div className="mt-4.5">
+          <CodeField ref={input} label="Kod z e-maila" value={code} onChange={setCode} error={message.error} autoFocus />
+        </div>
+        <div className="mt-2 flex flex-wrap gap-x-5">
+          <ResendButton sentAt={sentAt} sending={resending || loggingIn} onResend={() => startTransition(resend)} />
+          <Button variant="link" disabled={loggingIn} onClick={onChangeEmail}>Zmień e-mail</Button>
+        </div>
+        {/* Przy błędzie wskazówka znika, żeby karta nie rosła */}
+        <p role="status" className="mt-1 type-helper text-text-muted">
+          {!message.error && (message.info ?? "Nie widzisz wiadomości? Sprawdź też folder ze spamem.")}
+        </p>
+      </LoginCard>
     </form>
   );
 }
