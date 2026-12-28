@@ -13,6 +13,15 @@ Każdy ekran ma kod (SG, DG, MG, OG, LG). Szukaj po kodzie albo po WO.
   Do zaprojektowania (zawartość wypisana z historii, układ i wygląd dopiero powstaną).
 - Błędy walidacji, stany ładowania i puste pola to warianty komponentów, nie osobne ekrany.
 
+> **Uwaga: nieaktualne we wzorcach hi-fi (decyzja 179).** Przy płatności poza serwisem nie ma minimum Graczy, a Cena jest stała.
+> Pola „Minimum Graczy”, tekstów „minimum 8 Graczy”, „może spaść do…” i „cena spadnie nawet do…, a nadwyżkę odda Ci Organizator”
+> **nie implementujemy**. Są w plikach:
+> - `dodaj-gre_02_krok2.html`, `dodaj-gre_10_krok5-podsumowanie.html`, `dodaj-gre_11_krok5-bez-konta.html`,
+>   `dodaj-gre_12_krok5-kod.html`, `dodaj-gre_13_gra-utworzona.html`;
+> - `strona-gry_01_bazowy.html`, `strona-gry_02_pelna.html`, `strona-gry_03_zapis-dane.html`, `strona-gry_04_zapis-kod.html`,
+>   `strona-gry_05_zapis-wygasl.html`, `strona-gry_06_blik-do-zaplaty.html`, `strona-gry_09_blik-potwierdzona.html`,
+>   `strona-gry_11_rezerwa.html`, `strona-gry_12_wypisany.html`, `strona-gry_13_usuniety.html`.
+
 ## Spis
 
 | Kod | Ekran | Wariant | MVP | Status | Hi-fi |
@@ -63,13 +72,13 @@ Każdy ekran ma kod (SG, DG, MG, OG, LG). Szukaj po kodzie albo po WO.
 ## Strona Gry
 
 ### SG-01 Wariant bazowy: osoba niezapisana, są wolne miejsca
-**Kto:** osoba z linkiem albo z Katalogu Gier (zalogowana lub nie). **WO:** WO-05-4, WO-05-5, WO-05-6, WO-01-3, WO-01-4, WO-01-11, WO-01-12, WO-12-2, WO-30-1, WO-30-2.
+**Kto:** osoba z linkiem albo z Katalogu Gier (zalogowana lub nie). **WO:** WO-05-4, WO-05-5, WO-05-6, WO-01-3, WO-01-11, WO-01-12, WO-12-2, WO-30-1, WO-30-2.
 
-**Widzi:** termin (data, godzina rozpoczęcia i zakończenia), Obiekt sportowy, poziom, Rodzaj składu, Cenę (przy minimum Graczy z informacją, że może spaść; Cenę dla posiadaczy karty Multisport, jeśli ustawiona), Okres zwrotu, dopuszczone sposoby płatności, Informacje dodatkowe (jeśli są), kto organizuje, liczbę zapisanych i limit miejsc (z miejscem Organizatora, gdy gra), minimum Graczy (jeśli ustawione). Bez imion Graczy i bez danych do przelewu.
+**Widzi:** termin (data, godzina rozpoczęcia i zakończenia), Obiekt sportowy, poziom, Rodzaj składu, stałą Cenę (decyzja 179) i Cenę dla posiadaczy karty Multisport (jeśli ustawiona), Okres zwrotu, dopuszczone sposoby płatności, Informacje dodatkowe (jeśli są), kto organizuje, liczbę zapisanych i limit miejsc (z miejscem Organizatora, gdy gra). Bez imion Graczy i bez danych do przelewu.
 **Robi:** Zapisz się, Zgłoś Grę (wymaga zalogowania), wyjście ze Strony Gry.
 
 **Uwagi:**
-- Poza MVP: rozbicie Ceny na Składkę i prowizję (płatność online, WO-01-5). Bez podglądu Konta Organizatora (decyzja 166).
+- Poza MVP, bo tylko przy płatności online: rozbicie Ceny na Składkę i prowizję (WO-01-5), minimum Graczy (WO-01-4). Bez podglądu Konta Organizatora (decyzja 166).
 - Zablokowane Konto: zapis niemożliwy, przy próbie informacja o blokadzie (WO-34-4) – stan przycisku.
 - Wyjście: z serwisu – powrót do poprzedniego ekranu; z linku – strona główna TeamUp.
 - Godzina zakończenia pod zegarem jako „do 21:00”; karta Multisport, sposoby płatności i Okres zwrotu w jednej ramce (PriceBlock).
@@ -115,8 +124,8 @@ Jak SG-01, ale **widzi** imiona Graczy z Listy Gry (Organizator, gdy gra, bez st
 - Inni Gracze widzą tylko „Do zapłaty” albo „Potwierdzona”; „Czeka na potwierdzenie”, „Niepotwierdzona” i gotówka są dla nich „Do zapłaty”.
 - Wypisz się: przed potwierdzeniem pokazać skutki (Okres zwrotu) – AD-03.
 - Bez Terminu wpłaty (decyzja 151): Gracz płaci do rozpoczęcia Gry albo na miejscu.
-- Kwota (decyzja 178): na aktualną liczbę grających, a pod nią, do ilu może spaść i wzrosnąć (tylko zdania prawdziwe w danej chwili). Od rozpoczęcia „ostateczna kwota”. Zastępuje zdanie z hi-fi „cena spadnie nawet do…, a nadwyżkę odda Ci Organizator”.
-- Po zapłaceniu (SG-07, SG-09): przed Grą kwota zapłacona, od rozpoczęcia „Dopłać Organizatorowi X”, „Organizator odda Ci X” albo „Rozliczone”; przy „Czeka na potwierdzenie” bez „Rozliczone”. Numer do BLIK-a wraca przy dopłacie.
+- Kwota (SG-06 – SG-10, decyzja 179): Cena Gracza, stała od zapisu, taka sama przed Grą i po jej rozpoczęciu. Z kartą Multisport to Cena dla posiadaczy karty.
+- Po zapłaceniu (SG-07, SG-09): „Zapłacono X”, bez numeru do BLIK-a. Potwierdzona Wpłata ma przed Grą tytuł „Opłacone, do zobaczenia na miejscu”, a od rozpoczęcia „Opłacone”.
 - Zrobiony jest sam odczyt. Działania z „Robi” (SG-06 – SG-10) są w Sprincie 2.
 - W interfejsie przycisk „BLIK wysłany” (w dokumentacji „Wysłałem”).
 
@@ -200,11 +209,11 @@ Kroki 1–5 są dostępne bez Konta; Konto powstaje dopiero przy Utwórz Grę. B
 - Przy darmowym geokodowaniu bez podpowiadania adresu w trakcie pisania (zasady OpenStreetMap).
 
 ### DG-02 Krok 2: Miejsca i koszty
-**Kto:** Organizator (także bez Konta). **WO:** WO-01-3, WO-01-4, WO-01-11, WO-01-12, HU-01 (decyzje 152, 161).
+**Kto:** Organizator (także bez Konta). **WO:** WO-01-3, WO-01-11, WO-01-12, HU-01 (decyzje 152, 161, 179).
 
-**Widzi:** koszt wynajmu obiektu, limit miejsc, przełącznik „Też gram” (Organizator zajmuje jedno miejsce bez Wpłaty i dzieli koszt), minimum Graczy (opcjonalnie), Cenę dla posiadaczy karty Multisport (opcjonalnie); zawsze podgląd Ceny dla Gracza liczony na bieżąco (z minimum: Cena od minimum i informacja, że może spaść). **Robi:** wpisuje kwoty i liczby, Wstecz, Dalej.
+**Widzi:** koszt wynajmu obiektu, limit miejsc, przełącznik „Też gram” (Organizator zajmuje jedno miejsce bez Wpłaty i dzieli koszt), Cenę dla posiadaczy karty Multisport (opcjonalnie); zawsze podgląd Ceny dla Gracza liczony na bieżąco (koszt podzielony przez limit miejsc). **Robi:** wpisuje kwoty i liczby, Wstecz, Dalej.
 
-**Uwagi:** informacja o prowizji operatora płatności dotyczy tylko płatności online – w MVP pomijamy. Gra na ustawienia (Pozycje) – druga iteracja (decyzja 159).
+**Uwagi:** minimum Graczy (decyzja 179) i informacja o prowizji operatora płatności dotyczą tylko płatności online – w MVP pomijamy. Gra na ustawienia (Pozycje) – druga iteracja (decyzja 159).
 
 ### DG-03 Krok 3: Płatność i zasady – poza serwisem
 **Kto:** Organizator (także bez Konta). **WO:** WO-01-10, WO-01-7.
@@ -318,7 +327,7 @@ Informacja, że Moje Gry są dostępne po zalogowaniu, i przycisk Zaloguj się.
 **Widzi:**
 - termin, Obiekt sportowy, stan Gry, liczbę zapisanych i limit miejsc;
 - Graczy z Listy Gry: imię, sposób płatności i status Wpłaty (HU-08); gotówka ma status „Do zapłaty”, bo rozlicza się na miejscu;
-- przy każdym Graczu kwotę na aktualną liczbę grających, a od rozpoczęcia Gry ostateczną i dopłatę albo zwrot (decyzja 178);
+- przy każdym Graczu kwotę: stałą Cenę, z kartą Multisport Cenę dla posiadaczy karty (decyzja 179);
 - Graczy z Listy rezerwowej, bez opcji usunięcia (WO-28-4, WO-06-9);
 - wypisanych i usuniętych ze statusem Wpłaty, bo od niego zależy, komu oddać pieniądze („Do zwrotu”).
 

@@ -3,7 +3,6 @@ import { and, asc, eq, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { getGameState } from "@/lib/game-state";
 import { paymentView, simplifyStatus, type PaymentStatus, type PaymentView } from "@/lib/payment-view";
-import { calculateCurrentPrice } from "@/lib/price";
 import { isUuid } from "@/lib/uuid";
 import { db } from "./index";
 import { games, payments, profiles, signups } from "./schema";
@@ -43,22 +42,16 @@ export async function getRosterView(gameId: string, playerId: string, now: Date)
         status: games.status,
         startsAt: games.startsAt,
         endsAt: games.endsAt,
-        venueCost: games.venueCost,
-        maxPlayers: games.maxPlayers,
-        minPlayers: games.minPlayers,
-        multisportPrice: games.multisportPrice,
         organizerPlays: games.organizerPlays,
         blikNumber: games.blikNumber,
       },
       organizerName: organizer.name,
       own: {
         method: own.paymentMethod,
-        hasMultisport: own.hasMultisport,
         status: ownPayment.status,
         amount: ownPayment.amount,
       },
       name: profiles.name,
-      hasMultisport: signups.hasMultisport,
       paymentStatus: payments.status,
       // Porównuje baza, więc id Graczy z niej nie wychodzą.
       isOwn: sql<boolean>`${signups.id} = ${own.id}`,
@@ -76,12 +69,11 @@ export async function getRosterView(gameId: string, playerId: string, now: Date)
 
   if (rows.length === 0) return null;
   const { game, organizerName, own: ownSignup } = rows[0];
-  const { method, hasMultisport, status, amount } = ownSignup;
+  const { status } = ownSignup;
 
   const state = getGameState({ ...game, startsAt: new Date(game.startsAt), endsAt: new Date(game.endsAt), now });
-  const price = calculateCurrentPrice(game, rows, hasMultisport);
-  const view = paymentView({ method, status, amount, price }, state, organizerName);
-  const payment = { ...view, status, blikNumber: view.blik ? game.blikNumber : null };
+  const view = paymentView(ownSignup, state, organizerName);
+  const payment = { ...view, status, blikNumber: view.blikAmount === undefined ? null : game.blikNumber };
   if (state === "cancelled") return { players: [], payment };
 
   const players = rows.map((row): RosterPlayer =>
