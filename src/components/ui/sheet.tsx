@@ -6,7 +6,7 @@
 import { IconX } from "@tabler/icons-react";
 import { Dialog } from "radix-ui";
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
-import { ballImage, SheetBall, SheetCard, sheetClasses, sheetCloseClasses } from "./sheet-surface";
+import { ballImage, SheetBall, SheetCard, sheetClasses, sheetCloseClasses, type SheetIcon } from "./sheet-surface";
 
 type SheetWindowProps = {
   /** Jeden SheetStep. Podmiana kroku zmienia tylko treść karty, a okno i fokus zostają na miejscu. */
@@ -65,6 +65,8 @@ export function SheetWindow({ children, described = false, trigger, open, onOpen
 }
 
 type SheetStepProps = {
+  /** Ikona w kółku nad tytułem, w oknach z wynikiem */
+  icon?: SheetIcon;
   title: string;
   /** Krótki tekst pod tytułem, czytany po otwarciu */
   description?: ReactNode;
@@ -74,9 +76,10 @@ type SheetStepProps = {
 };
 
 /** Karta z tytułem i X oraz przycisk pod nią. Działa tylko w SheetWindow. */
-export function SheetStep({ title, description, children, footer }: SheetStepProps) {
+export function SheetStep({ icon, title, description, children, footer }: SheetStepProps) {
   return (
     <SheetCard
+      icon={icon}
       title={<Dialog.Title>{title}</Dialog.Title>}
       close={
         <Dialog.Close aria-label="Zamknij" className={sheetCloseClasses}>

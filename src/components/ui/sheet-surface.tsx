@@ -1,5 +1,6 @@
 // Bez "use client": sam wygląd arkusza, bez zachowania. Używają go okno Sheet (sheet.tsx)
 // i zwykła strona /logowanie, więc styl arkusza jest w jednym miejscu.
+import type { Icon } from "@tabler/icons-react";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { ScrollFade } from "./scroll-fade";
@@ -38,7 +39,18 @@ export function SheetBall() {
   );
 }
 
+/** Ikona w kółku nad tytułem okna z wynikiem. done: udało się, problem: nie udało się, neutral: zwykła informacja */
+export type SheetIcon = { Icon: Icon; tone: "done" | "neutral" | "problem" };
+
+const iconTones: Record<SheetIcon["tone"], string> = {
+  done: "bg-teal text-on-banner",
+  neutral: "bg-surface-field text-text-muted",
+  problem: "bg-accent/14 text-accent",
+};
+
 type SheetCardProps = {
+  /** Z ikoną tytuł stoi pod nią, a X w jej rzędzie */
+  icon?: SheetIcon;
   /** Nagłówek (h1, h2, Dialog.Title); wygląd nadaje karta */
   title: ReactNode;
   /** Element z klasami sheetCloseClasses i ikoną X */
@@ -52,7 +64,7 @@ type SheetCardProps = {
 };
 
 /** Szklana karta z tytułem i X oraz przycisk pod nią. */
-export function SheetCard({ title, close, description, children, footer, className = "min-h-0" }: SheetCardProps) {
+export function SheetCard({ icon, title, close, description, children, footer, className = "min-h-0" }: SheetCardProps) {
   return (
     <>
       <div className={`relative flex flex-col ${className}`}>
@@ -62,10 +74,23 @@ export function SheetCard({ title, close, description, children, footer, classNa
           className="pointer-events-none absolute inset-0 rounded-xl bg-glass-card shadow-sheet backdrop-blur-sheet backdrop-saturate-140"
         />
         <ScrollFade className="relative min-h-0 grow rounded-xl" contentClassName="px-4 pt-4.5 pb-4">
-          <div className="-mt-1.5 -mr-1.5 flex items-center justify-between gap-3">
-            <div className="type-section">{title}</div>
-            {close}
-          </div>
+          {icon ? (
+            <>
+              <div className="flex items-start justify-between gap-3">
+                <span className={`flex size-12 shrink-0 items-center justify-center rounded-full ${iconTones[icon.tone]}`}>
+                  <icon.Icon aria-hidden size={22} />
+                </span>
+                {/* X w tym samym miejscu co w karcie bez ikony, żeby nie skakał przy zmianie kroku */}
+                <div className="-mt-1.5 -mr-1.5">{close}</div>
+              </div>
+              <div className="mt-3.5 type-section">{title}</div>
+            </>
+          ) : (
+            <div className="-mt-1.5 -mr-1.5 flex items-center justify-between gap-3">
+              <div className="type-section">{title}</div>
+              {close}
+            </div>
+          )}
           {description && <div className="mt-1.5 type-body-sm wrap-anywhere text-text-secondary">{description}</div>}
           {children}
         </ScrollFade>

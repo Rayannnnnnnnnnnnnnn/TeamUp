@@ -94,21 +94,21 @@ Jak SG-01, ale **widzi** liczbę osób na Liście rezerwowej zamiast wolnych mie
 
 **Mieści się bez przewijania** na 390×660 (iPhone z paskami przeglądarki). Dlatego pod Imieniem nie ma podpowiedzi (to samo mówi zdanie o danych), a pod E-mailem jest jedna linia: „Wyślemy kod. Masz Konto? Wpisz ten sam e-mail.” Gdy trzeba przewijać, dół karty zanika.
 
-**Po zapisie i odmowy:** w tym samym arkuszu. Po zapisie „Jesteś na Liście Gry”, termin, miejsce i „Zobacz Grę” (tylko raz, potem strona to SG-06 albo SG-10); odmowa to np. „Ktoś był szybszy” i „Wróć do Gry”. O tym, że e-mail jest już zapisany albo usunięty z Gry (WO-06-7), osoba niezalogowana dowiaduje się dopiero po kodzie, żeby nikt nie sprawdził cudzego adresu.
+**Po zapisie i odmowy:** w tym samym arkuszu. Nad tytułem jest ikona w kółku (design-system.md, Sheet). Po zapisie „Miejsce jest Twoje”, termin, miejsce, „Kwotę i sposób zapłaty masz na Stronie Gry.” i „Przejdź do Gry” (tylko raz, potem strona to SG-06 albo SG-10). Odmowy mają przycisk „Rozumiem” i tytuły: „Ktoś był szybszy”, „Masz już miejsce”, „Jesteś już na Liście rezerwowej”, „Organizator usunął Cię z tej Gry”, „Gra odwołana”, „Ta Gra już się rozpoczęła”, „To Twoja Gra”, „Tu zapłacisz tylko BLIK-iem”, „Nie ma takiej Gry”. Teksty są w `src/lib/signup/messages.ts`. O tym, że e-mail jest już zapisany albo usunięty z Gry (WO-06-7), osoba niezalogowana dowiaduje się dopiero po kodzie, żeby nikt nie sprawdził cudzego adresu.
 
 ### SG-04 Zapis: potwierdzenie kodem z e-maila (2 min)
 **Kto:** osoba niezalogowana. **WO:** WO-15-2, WO-15-3, WO-15-5, WO-26-4, WO-04-5.
 
 **Widzi:** informację, że jest zapisany i miejsce jest trzymane, licznik 2 minut i co się stanie po jego upływie, pole na kod, Listę Gry z samymi liczbami (siebie jako „1 osoba w trakcie zapisu”). **Robi:** wpisuje kod, Potwierdź, Wyślij kod ponownie, Zmień e-mail.
 
-**Uwagi:** kod wysyła się sam po szóstej cyfrze, jak w LG-02. Nowy kod nie wydłuża 2 minut. Na dole ramki z licznikiem jest pasek czasu w `teal`; przez ostatnie 10 s pasek i licznik są w `accent`. „Zmień e-mail” zwalnia miejsce i wraca do SG-03 z wpisanymi danymi. Po zamknięciu arkusza miejsce dalej czeka, a przycisk na stronie to „Potwierdź zapis”; po odświeżeniu arkusz otwiera się sam. Po kodzie arkusz pokazuje „Jesteś na Liście Gry”, a strona imiona, kwotę i BLIK (SG-06). Ten sam ekran przy zapisie na Listę rezerwową (WO-16-2, WO-16-3) – inny komunikat. Po upływie czasu → SG-05. Gdy Organizator odwoła Grę w trakcie: kod można dokończyć, ale zapis nie jest możliwy (WO-04-5).
+**Uwagi:** kod wysyła się sam po szóstej cyfrze, jak w LG-02. Nowy kod nie wydłuża 2 minut. Na dole ramki z licznikiem jest pasek czasu w `teal`; przez ostatnie 10 s pasek i licznik są w `accent`. „Zmień e-mail” zwalnia miejsce i wraca do SG-03 z wpisanymi danymi. Po zamknięciu arkusza miejsce dalej czeka, a przycisk na stronie to „Potwierdź zapis”; po odświeżeniu arkusz otwiera się sam. Po kodzie arkusz pokazuje „Miejsce jest Twoje” i „Przejdź do Gry”, a strona imiona, kwotę i BLIK (SG-06). Ten sam ekran przy zapisie na Listę rezerwową (WO-16-2, WO-16-3) – inny komunikat. Po upływie czasu → SG-05. Gdy Organizator odwoła Grę w trakcie: kod można dokończyć, ale zapis nie jest możliwy (WO-04-5).
 
 ### SG-05 Zapis wygasł
 **Kto:** osoba niezalogowana. **WO:** WO-15-5, WO-16-5.
 
 Jak SG-01 albo SG-02 (zależnie od wolnych miejsc), ale **widzi** informację, że czas minął i miejsce zostało zwolnione. **Robi:** Zapisz się ponownie.
 
-**Uwagi:** najpierw w arkuszu, raz: „Czas minął, zwolniliśmy miejsce” i „Zapisz się ponownie”, które otwiera formularz z wpisanymi danymi, a bez wolnych miejsc „Wróć do Gry”. Na stronie widać ją przez godzinę od zapisu, także po odświeżeniu i powrocie z poczty. Kto zdążył potwierdzić e-mail, ale nie zdążył z miejscem, jest już zalogowany i zapisuje się bez kodu.
+**Uwagi:** najpierw w arkuszu, raz: „Czas minął, zwolniliśmy miejsce” i „Zapisz się ponownie”, które otwiera formularz z wpisanymi danymi, a bez wolnych miejsc „Rozumiem”. Na stronie widać ją przez godzinę od zapisu, także po odświeżeniu i powrocie z poczty. Kto zdążył potwierdzić e-mail, ale nie zdążył z miejscem, jest już zalogowany i zapisuje się bez kodu.
 
 ### SG-06 Na Liście Gry, BLIK: Do zapłaty (wariant bazowy zapisanego Gracza)
 **Kto:** Gracz. **WO:** WO-26-1, WO-12-1, WO-12-3, WO-12-7, WO-19-1, WO-01-11, WO-30-1.
