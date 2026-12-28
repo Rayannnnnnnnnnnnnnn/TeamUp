@@ -6,19 +6,23 @@
 // a nie dodawane. Zapisy i Wpłaty w tych testowych Grach skrypt za każdym razem usuwa i tworzy od nowa,
 // żeby można było jeszcze raz przećwiczyć zapis. Usuwa też dwie dawne Gry testowe (dopłata i zwrot nadwyżki),
 // których po decyzji 179 już nie ma. Innych Gier nie rusza.
-// Pozostali Gracze to dziesięć testowych Kont z adresami @example.com, na które nikt nie dostanie kodu.
+// Panel Organizatora (OG-01) zobaczysz po zalogowaniu pierwszym adresem, w każdej z tych Gier.
+// Pozostali Gracze to piętnaście testowych Kont z adresami @example.com, na które nikt nie dostanie kodu.
 import postgres from "postgres";
 
 const ID_OBIEKTU = "5b0c2f1e-7a44-4d0a-9c31-0a1b2c3d4e01";
 const ID_GRY_PELNEJ = "5b0c2f1e-7a44-4d0a-9c31-0a1b2c3d4e03";
 const ID_GRY_Z_OSTATNIM_MIEJSCEM = "5b0c2f1e-7a44-4d0a-9c31-0a1b2c3d4e08";
 const ID_GRY_PRZED = "5b0c2f1e-7a44-4d0a-9c31-0a1b2c3d4e09";
+const ID_GRY_PANELU = "5b0c2f1e-7a44-4d0a-9c31-0a1b2c3d4e0c";
+const ID_GRY_ODWOLANEJ = "5b0c2f1e-7a44-4d0a-9c31-0a1b2c3d4e04";
 const ID_GRY_ROZPOCZETEJ = "5b0c2f1e-7a44-4d0a-9c31-0a1b2c3d4e06";
 // Dawne Gry „z dopłatą” i „ze zwrotem nadwyżki”: skrypt je usuwa (decyzja 179).
 const ID_DAWNYCH_GIER = ["5b0c2f1e-7a44-4d0a-9c31-0a1b2c3d4e0a", "5b0c2f1e-7a44-4d0a-9c31-0a1b2c3d4e0b"];
 // Cena w groszach: 400 zł / limit 12, w górę do grosza. Ekran pokazuje kwotę z Wpłaty, więc musi być taka sama.
 const KOSZT_400 = 40000;
 const CENA_400 = 3334;
+const CENA_Z_KARTA = 1500;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 // Błąd z treścią napisaną przez nas, więc można ją bezpiecznie wypisać.
@@ -46,6 +50,11 @@ const testowiGracze = [
   "Kasia", "Michał", "Zuza", "Bartek", "Tomek", "Iga", "Piotrek", "Ela", "Kuba", "Aleksandra Konstancja Wiśniewska-Nowacka",
 ].map((imie, i) => ({ id: `5b0c2f1e-7a44-4d0a-9c31-0a1b2c3d4f${String(i + 1).padStart(2, "0")}`, imie, nr: i + 1 }));
 
+// Dodatkowe Konta do panelu Organizatora. Osobna lista, żeby Gry wyżej zostały takie, jakie były.
+const graczePanelu = ["Marek", "Lena", "Wojtek", "Nina", "Piotr"].map((imie, i) => ({
+  id: `5b0c2f1e-7a44-4d0a-9c31-0a1b2c3d4f${i + 11}`, imie, nr: i + 11,
+}));
+
 const gry = (sql) => [
   {
     opis: "Wolne miejsca (SG-01)",
@@ -67,10 +76,11 @@ const gry = (sql) => [
   },
   {
     opis: "Odwołana z powodem (SG-14)",
-    id: "5b0c2f1e-7a44-4d0a-9c31-0a1b2c3d4e04",
+    id: ID_GRY_ODWOLANEJ,
     poczatek: dzien(sql, 9, "19:30"),
     koniec: dzien(sql, 9, "21:00"),
     stan: "cancelled",
+    koszt: KOSZT_400,
     powod: "Hala zamknięta przez awarię ogrzewania.",
   },
   {
@@ -101,6 +111,13 @@ const gry = (sql) => [
     id: ID_GRY_PRZED,
     poczatek: dzien(sql, 5, "19:30"),
     koniec: dzien(sql, 5, "21:00"),
+    koszt: KOSZT_400,
+  },
+  {
+    opis: "Panel Organizatora: pełna, wszystkie statusy Wpłat, 2 osoby w rezerwie, wypisani i usunięty (OG-01)",
+    id: ID_GRY_PANELU,
+    poczatek: dzien(sql, 4, "19:30"),
+    koniec: dzien(sql, 4, "21:00"),
     koszt: KOSZT_400,
   },
 ];
@@ -140,6 +157,8 @@ async function zapiszDane(sql, idKonta, idGracza) {
     // Organizator i drugi adres e-mail też grają, więc grających jest o dwoje więcej niż testowych Graczy.
     await zapiszNaListeGry(tx, ID_GRY_PRZED, 8, { idGracza, status: "to_pay" });
     await zapiszNaListeGry(tx, ID_GRY_ROZPOCZETEJ, 7, { idGracza, status: "confirmed" });
+    await zapiszZapisy(tx, ID_GRY_PANELU, zapisyPanelu(tx, idGracza));
+    await zapiszZapisy(tx, ID_GRY_ODWOLANEJ, zapisyOdwolanej(tx, idGracza));
   });
 }
 
@@ -196,7 +215,7 @@ async function zapelnijGre(tx, idGry, ileOsob) {
 
 // Konta potrzebują wiersza w auth.users. Puste teksty zamiast null, bo na null Supabase Auth zgłasza błąd.
 async function dodajTestowychGraczy(tx) {
-  for (const { id, imie, nr } of testowiGracze) {
+  for (const { id, imie, nr } of [...testowiGracze, ...graczePanelu]) {
     await tx`
       insert into auth.users (
         id, instance_id, aud, role, email, created_at, updated_at,
@@ -227,8 +246,61 @@ async function zapiszNaListeGry(tx, idGry, iluTestowych, { idGracza, status }) {
       returning id`;
     // Kolejność na Liście Gry wyznacza czas powstania Wpłaty, a now() jest w całej transakcji takie samo.
     await tx`
-      insert into public.payments (signup_id, amount, status, created_at)
-      values (${zapis.id}, ${CENA_400}, ${osoba.status}, now() + ${i}::int * interval '1 millisecond')`;
+      insert into public.payments (signup_id, amount, status, previous_status, created_at)
+      values (
+        ${zapis.id}, ${CENA_400}, ${osoba.status}, ${osoba.status === "confirmed" ? "awaiting_confirmation" : null},
+        now() + ${i}::int * interval '1 millisecond'
+      )`;
+  }
+}
+
+const idGraczaPoImieniu = (imie) => [...testowiGracze, ...graczePanelu].find((gracz) => gracz.imie === imie).id;
+const dniTemu = (sql, dni) => sql`now() - ${dni}::int * interval '1 day'`;
+
+// Zapisy do panelu Organizatora, od najstarszego. poprzedni to payments.previous_status: skąd wziął się status Wpłaty.
+// „confirmed” przy „Do zwrotu” znaczy, że osoba wypisała się po potwierdzeniu, więc nie ma tam „Cofnij”.
+const zapisyPanelu = (sql, idGracza) => [
+  // Drugi adres e-mail wypisał się z opłaconą Wpłatą i zapisał ponownie: ma „Do zwrotu” i nową Wpłatę.
+  { id: idGracza, stan: "withdrawn", wypisanie: dniTemu(sql, 3), wplata: "to_refund", poprzedni: "confirmed" },
+  { imie: "Piotr", stan: "withdrawn", wypisanie: dniTemu(sql, 2), wplata: "awaiting_confirmation" },
+  { imie: "Kuba", stan: "removed", wplata: "to_refund", poprzedni: "confirmed" },
+  { imie: "Kasia", wplata: "confirmed", poprzedni: "awaiting_confirmation" },
+  { imie: "Michał", wplata: "awaiting_confirmation" },
+  { id: idGracza, karta: true, wplata: "confirmed", poprzedni: "to_pay" },
+  { imie: "Bartek", platnosc: "cash", wplata: "to_pay" },
+  { imie: "Zuza", karta: true, wplata: "awaiting_confirmation" },
+  { imie: "Tomek", wplata: "not_confirmed" },
+  { imie: "Iga", wplata: "to_pay" },
+  { imie: "Ela", platnosc: "cash", karta: true, wplata: "to_pay" },
+  { imie: "Marek", wplata: "to_pay" },
+  { imie: "Lena", wplata: "to_pay" },
+  { imie: "Aleksandra Konstancja Wiśniewska-Nowacka", wplata: "awaiting_confirmation" },
+  { imie: "Wojtek", stan: "waitlist_confirmed" },
+  { imie: "Nina", stan: "waitlist_confirmed", platnosc: "cash" },
+];
+
+const zapisyOdwolanej = (sql, idGracza) => [
+  { imie: "Piotr", stan: "withdrawn", wypisanie: dniTemu(sql, 2), wplata: "to_refund", poprzedni: "confirmed" },
+  { imie: "Kasia", wplata: "to_refund", poprzedni: "confirmed" },
+  { id: idGracza, karta: true, wplata: "to_refund", poprzedni: "confirmed" },
+  { imie: "Bartek", platnosc: "cash", wplata: "to_pay" },
+  { imie: "Tomek", wplata: "not_confirmed" },
+  { imie: "Iga", wplata: "to_pay" },
+];
+
+async function zapiszZapisy(tx, idGry, zapisy) {
+  for (const [i, osoba] of zapisy.entries()) {
+    const { id = idGraczaPoImieniu(osoba.imie), stan = "confirmed", platnosc = "blik", karta = false, wypisanie = null } = osoba;
+    const kolejnosc = tx`now() + ${i}::int * interval '1 millisecond'`;
+    const [zapis] = await tx`
+      insert into public.signups (game_id, player_id, payment_method, has_multisport, status, withdrawn_at, waitlisted_at)
+      values (${idGry}, ${id}, ${platnosc}, ${karta}, ${stan}, ${wypisanie}, ${stan === "waitlist_confirmed" ? kolejnosc : null})
+      returning id`;
+    // Na Liście rezerwowej Wpłaty jeszcze nie ma.
+    if (!osoba.wplata) continue;
+    await tx`
+      insert into public.payments (signup_id, amount, status, previous_status, created_at)
+      values (${zapis.id}, ${karta ? CENA_Z_KARTA : CENA_400}, ${osoba.wplata}, ${osoba.poprzedni ?? null}, ${kolejnosc})`;
   }
 }
 

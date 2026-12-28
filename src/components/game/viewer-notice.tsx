@@ -1,13 +1,13 @@
-import { IconBallVolleyball, IconHourglass, IconUserX, type Icon } from "@tabler/icons-react";
+import { IconHourglass, IconUserX, type Icon } from "@tabler/icons-react";
 import { Notice } from "@/components/ui/notice";
 import { refusalMessages, timeUpMessage } from "@/lib/signup/messages";
 import { Block } from "./block";
 
-export type ViewerState = "on_waitlist" | "removed" | "organizer" | "expired";
+export type ViewerState = "on_waitlist" | "removed" | "expired";
 
 type ViewerNoticeProps = { state: ViewerState; /** Wolne miejsca dla nowych osób */ free: number };
 
-/** Co ta Gra znaczy dla oglądającej osoby. Gracz z Listy Gry ma zamiast tego blok „twoja wpłata” (SG-06). */
+/** Co ta Gra znaczy dla oglądającej osoby. Gracz z Listy Gry ma zamiast tego blok „twoja wpłata” (SG-06), a Organizator swój panel (OG-01). */
 export function ViewerNotice({ state, free }: ViewerNoticeProps) {
   const { Icon, tone, title, text } = content(state, free);
   return (
@@ -25,7 +25,5 @@ function content(state: ViewerState, free: number): { Icon: Icon; tone?: "proble
       return { Icon: IconHourglass, title: "Jesteś na Liście rezerwowej", text: refusalMessages.on_waitlist.text };
     case "removed":
       return { Icon: IconUserX, tone: "problem", ...refusalMessages.removed };
-    case "organizer":
-      return { Icon: IconBallVolleyball, ...refusalMessages.organizer };
   }
 }

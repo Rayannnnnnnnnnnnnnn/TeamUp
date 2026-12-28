@@ -22,7 +22,7 @@ export type RosterView = {
 
 /**
  * Imiona z Listy Gry i dane do przelewu dla Gracza z tej listy (WO-26-1, WO-12-1). Jedyne miejsce w kodzie,
- * które czyta cudze imiona i blik_number.
+ * które czyta blik_number. Cudze imiona czyta jeszcze tylko panel Organizatora (organizer-panel.ts).
  *
  * Zapytanie wychodzi od Zapisu osoby z sesji w stanie confirmed (own). Bez niego nie ma żadnego wiersza
  * i wynikiem jest null: tak samo dla niezapisanego, trzymającego miejsce, rezerwowego, wypisanego

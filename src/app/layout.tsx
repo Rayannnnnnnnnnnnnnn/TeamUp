@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Onest, Instrument_Sans } from "next/font/google";
 import localFont from "next/font/local";
+import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 // Fonty wg docs/design-system.md › Typografia. Każdy font wystawia zmienną CSS,
@@ -9,11 +10,8 @@ const onest = Onest({ subsets: ["latin", "latin-ext"], weight: ["500", "700"], v
 const instrumentSans = Instrument_Sans({ subsets: ["latin", "latin-ext"], weight: ["400", "500", "600", "700"], variable: "--font-instrument-sans" });
 const soniano = localFont({ src: "./fonts/SonianoSansUnicode-Regular.woff2", weight: "400", variable: "--font-soniano" });
 
-// Pełny adres serwisu: podgląd linku wymaga adresów https, a w kodzie podajemy same ścieżki.
-// VERCEL_PROJECT_PRODUCTION_URL ustawia Vercel; bez niej, np. lokalnie, zostaje adres wdrożenia.
-const siteUrl = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "letsteamup.pl"}`;
-
 export const metadata: Metadata = {
+  // Podgląd linku wymaga pełnych adresów https, a w kodzie podajemy same ścieżki.
   metadataBase: new URL(siteUrl),
   title: "TeamUp",
   description: "Amatorskie Gry sportowe – zapisy, płatności, Lista rezerwowa.",

@@ -315,7 +315,9 @@ Informacja, że Moje Gry są dostępne po zalogowaniu, i przycisk Zaloguj się.
 ## Panel Gry Organizatora
 
 ### OG-01 Panel Gry Organizatora
-**Kto:** Organizator. **Status:** Hi-fi, w MVP (Sprint 2).
+**Kto:** Organizator. **Status:** Hi-fi, w MVP, w dwóch etapach.
+**Etap 1 (Sprint 1, gotowy):** podgląd list i Wpłat, potwierdzanie Wpłaty i jego cofnięcie, „Udostępnij Grę”.
+**Etap 2 (Sprint 2):** „Przelew nie doszedł”, usunięcie Gracza, odwołanie Gry, Seria Gier.
 **Historie (priorytet wysoki):** HU-03, HU-04, HU-05, HU-06, HU-08, HU-11, HU-28.
 **WO:** WO-28-4, WO-08-1 … WO-08-4, WO-11-1 … WO-11-8, WO-06-1, WO-06-2, WO-06-9, WO-06-10, WO-04-2, WO-04-3, WO-04-7, WO-04-9 … WO-04-11, WO-05-2, WO-03-1, WO-03-5, WO-19-1.
 

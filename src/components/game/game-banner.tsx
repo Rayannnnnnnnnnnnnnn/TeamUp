@@ -8,6 +8,8 @@ type GameBannerProps = {
   startsAt: Date;
   endsAt: Date;
   venue: { name: string | null; address: string; city: string };
+  /** Panel Organizatora: przed Grą ma oznaczenie „Organizujesz” i nie ma „prowadź” */
+  isOrganizer?: boolean;
 };
 
 const stateLabels: Record<Exclude<GameState, "planned">, string> = {
@@ -17,9 +19,10 @@ const stateLabels: Record<Exclude<GameState, "planned">, string> = {
 };
 
 /** Baner z terminem i Obiektem sportowym. Gra, na którą nie ma już zapisów, ma oznaczenie stanu i nie ma „prowadź”. */
-export function GameBanner({ state, startsAt, endsAt, venue }: GameBannerProps) {
+export function GameBanner({ state, startsAt, endsAt, venue, isOrganizer = false }: GameBannerProps) {
   const fullAddress = `${venue.address}, ${venue.city}`;
   const isCancelled = state === "cancelled";
+  const label = state !== "planned" ? stateLabels[state] : isOrganizer ? "Organizujesz" : null;
 
   return (
     <div className="bg-banner px-4 pt-banner-pad-top pb-7.5 text-on-banner">
@@ -28,9 +31,9 @@ export function GameBanner({ state, startsAt, endsAt, venue }: GameBannerProps) 
           <IconCalendar aria-hidden size={16} className="shrink-0" />
           {formatDay(startsAt)}
         </p>
-        {state !== "planned" && (
+        {label && (
           <p className="flex h-7 shrink-0 items-center rounded-sm bg-glass-fill px-2.5 type-label font-semibold shadow-glass-edge">
-            {stateLabels[state]}
+            {label}
           </p>
         )}
       </div>
@@ -52,7 +55,7 @@ export function GameBanner({ state, startsAt, endsAt, venue }: GameBannerProps) 
         </div>
         {/* Pigułka ma 40 px, a niewidoczne ::after powiększa cel dotyku do 48 px. Link otwiera się w tej samej
             karcie, bo w przeglądarkach wbudowanych w Messengera i Facebooka nowe karty bywają zawodne (WO-05-7). */}
-        {state === "planned" && (
+        {state === "planned" && !isOrganizer && (
           <a
             href={directionsUrl(venue)}
             rel="noreferrer"

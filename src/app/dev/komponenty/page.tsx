@@ -12,6 +12,7 @@ import { Switch } from "@/components/ui/switch";
 import { TextField } from "@/components/ui/text-field";
 import { CodeFieldExamples } from "./code-field-examples";
 import { SheetIconExamples } from "./sheet-icon-examples";
+import { SlideExamples } from "./slide-examples";
 
 // Strona pomocnicza dla dewelopera: wszystkie warianty komponentów z src/components/ui.
 // Teksty są przykładowe, wzięte z hi-fi w docs/ekrany/. W produkcji zwraca 404.
@@ -128,6 +129,10 @@ export default function KomponentyPage() {
           <li><StatusChip status="not_confirmed" /></li>
           <li><StatusChip status="to_refund" /></li>
         </ul>
+      </Section>
+
+      <Section id="slide" title="SlideToConfirm" source="OG-01">
+        <SlideExamples />
       </Section>
 
       <Section id="sheet" title="Sheet" source="SG-03, MG-07">

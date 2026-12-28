@@ -2,6 +2,7 @@ import { StatusChip } from "@/components/ui/status-chip";
 import type { RosterPlayer } from "@/db/roster";
 import { formatFreeSpots, formatInProgress, formatWaitlist } from "@/lib/format";
 import type { Spots } from "@/lib/spots";
+import { Avatar } from "./avatar";
 import { Block } from "./block";
 import { SpotCounter } from "./spot-counter";
 
@@ -24,12 +25,7 @@ export function RosterList({ players, taken, free, inProgress, waitlist, maxPlay
         {players.map(({ name, role, paymentStatus }, i) => (
           // Id Graczy nie wysyłamy do przeglądarki, a imiona mogą się powtarzać, więc kluczem jest miejsce na liście.
           <li key={i} className="flex min-h-12 items-center gap-3">
-            <span
-              aria-hidden
-              className={`flex size-8.5 shrink-0 items-center justify-center rounded-full type-body-sm font-semibold ${role === "you" ? "bg-banner text-on-banner" : "bg-surface-field text-text-secondary"}`}
-            >
-              {firstLetter(name)}
-            </span>
+            <Avatar name={name} highlighted={role === "you"} />
             {/* Długie imię łamie się na kolejne linie, a status zostaje po prawej */}
             <div className="min-w-0 flex-1 py-1">
               <p className={`wrap-anywhere ${role === "you" ? "type-value" : "type-body"}`}>{name}</p>
@@ -48,6 +44,3 @@ export function RosterList({ players, taken, free, inProgress, waitlist, maxPlay
     </Block>
   );
 }
-
-/** Pierwszy cały znak, bo emoji i litery ze znakami złożonymi zajmują w tekście więcej niż jedną pozycję. */
-const firstLetter = (name: string) => ([...new Intl.Segmenter("pl").segment(name)][0]?.segment ?? "").toUpperCase();
