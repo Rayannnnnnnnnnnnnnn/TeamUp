@@ -24,7 +24,6 @@ export async function getGamePage(id: string) {
         squadType: games.squadType,
         venueCost: games.venueCost,
         maxPlayers: games.maxPlayers,
-        minPlayers: games.minPlayers,
         multisportPrice: games.multisportPrice,
         organizerPlays: games.organizerPlays,
         cashAllowed: games.cashAllowed,

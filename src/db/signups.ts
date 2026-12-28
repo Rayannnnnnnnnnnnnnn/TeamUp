@@ -2,7 +2,7 @@ import "server-only";
 import { and, eq, inArray, lte, ne } from "drizzle-orm";
 import { getGameState } from "@/lib/game-state";
 import { checkSignup, HOLD_SECONDS, type PaymentMethod, type Refusal } from "@/lib/signup/rules";
-import { initialPrice } from "@/lib/price";
+import { playerPrice } from "@/lib/price";
 import { countSpots } from "@/lib/spots";
 import { isUuid } from "@/lib/uuid";
 import { db } from "./index";
@@ -192,7 +192,7 @@ export async function joinRoster({ gameId, user, holdId, choices, name }: JoinIn
       ? await tx.update(signups).set(values).where(eq(signups.id, hold.id)).returning({ id: signups.id })
       : await tx.insert(signups).values({ ...values, gameId }).returning({ id: signups.id });
 
-    await tx.insert(payments).values({ signupId: signup.id, amount: initialPrice(game, hasMultisport), status: "to_pay" });
+    await tx.insert(payments).values({ signupId: signup.id, amount: playerPrice(game, hasMultisport), status: "to_pay" });
     return { joined: true };
   });
 }

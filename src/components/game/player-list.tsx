@@ -7,7 +7,6 @@ import { SpotCounter } from "./spot-counter";
 
 type PlayerListProps = Spots & {
   maxPlayers: number;
-  minPlayers: number | null;
   /** Osoba jest już na liście, więc nie zachęcamy jej do zapisu */
   signedUp: boolean;
   /** Jedno z zajętych miejsc należy do tej osoby: zapisany Gracz albo Organizator, który gra */
@@ -22,12 +21,11 @@ const spotLooks: Record<Spot, { className: string; content?: ReactNode }> = {
 };
 
 /** Lista Gry dla osoby niezapisanej: same liczby, bez imion (WO-05-6). Przy pełnej Grze także Lista rezerwowa. */
-export function PlayerList({ taken, free, waitlist, inProgress, maxPlayers, minPlayers, signedUp, hasOwn }: PlayerListProps) {
+export function PlayerList({ taken, free, waitlist, inProgress, maxPlayers, signedUp, hasOwn }: PlayerListProps) {
   const isFull = free === 0;
   const details = [
     isFull && formatWaitlist(waitlist),
     inProgress > 0 && formatInProgress(inProgress),
-    !isFull && minPlayers !== null && `minimum ${minPlayers} ${minPlayers === 1 ? "Gracza" : "Graczy"}`,
     !isFull && !signedUp && inProgress === 0 && "imiona zobaczysz po zapisie",
   ].filter(Boolean);
 

@@ -67,7 +67,7 @@ Dni i godziny liczymy w strefie Europe/Warsaw, żeby zmiana czasu nie przesuwał
 | squad_type | mixed, women, men | nie | Rodzaj składu |
 | venue_cost | int | nie | koszt wynajmu obiektu |
 | max_players | int | nie | limit miejsc |
-| min_players | int | tak | minimum Graczy |
+| min_players | int | tak | minimum Graczy, tylko przy płatności online (decyzja 179); w MVP puste, kod go nie czyta |
 | multisport_price | int | tak | Cena dla posiadaczy karty |
 | organizer_plays | boolean, domyślnie false | nie | Organizator zajmuje jedno miejsce bez Zapisu |
 | blik_number | text | nie | widzą go tylko Gracze z Listy Gry |
@@ -106,7 +106,7 @@ Ograniczenia:
 | Pole | Typ | Puste? | Opis |
 | --- | --- | --- | --- |
 | signup_id | FK do signups, unikalne | nie | najwyżej jedna Wpłata na Zapis |
-| amount | int | nie | kwota początkowa z chwili powstania Wpłaty, a po zapłaceniu kwota zapłacona (od Sprintu 2) |
+| amount | int | nie | Cena z chwili powstania Wpłaty (z kartą Multisport Cena dla posiadaczy karty); później się nie zmienia (decyzja 179) |
 | status | to_pay, awaiting_confirmation, confirmed, not_confirmed, to_refund | nie | statusy płatności poza serwisem |
 | previous_status | jak status | tak | do cofnięcia zmiany (WO-11-7, WO-12-4) |
 
@@ -120,8 +120,8 @@ Wpłata powstaje, gdy Zapis przechodzi w stan confirmed: od razu, po kodzie albo
 - Zajęcie miejsca i awans: jedna transakcja z blokadą wiersza Gry (decyzja 16). Każda zaczyna od `cleanUpGame`
   w `src/db/signups.ts`, która usuwa wygasłe Zapisy tej Gry (co minutę woła ją też zadanie z `src/db/tasks.ts`); „Zmień e-mail” też kończy się tą funkcją.
 - Czyj jest Zapis tymczasowy: ciasteczko `httpOnly` z id Zapisu, a przy potwierdzeniu także ten sam e-mail w sesji.
-- Kwoty na dziś i ostatecznej nie zapisujemy: liczy je `calculateCurrentPrice` (`src/lib/price.ts`) z liczby grających
-  (decyzja 178). Dopłata albo zwrot to ta kwota − `payments.amount`.
+- Kwota zapisanego Gracza to zawsze `payments.amount` (decyzja 179). Liczy ją raz `playerPrice` (`src/lib/price.ts`),
+  gdy powstaje Wpłata; strona już jej nie przelicza.
 - Imiona z Listy Gry i `blik_number` czyta tylko `getRosterView` (`src/db/roster.ts`): jedno zapytanie, które wychodzi
   od Zapisu confirmed osoby z sesji. Nikt inny nie dostaje żadnego wiersza.
 - Wyścigi o miejsce sprawdza `npm run test:db` na Postgresie w Dockerze.

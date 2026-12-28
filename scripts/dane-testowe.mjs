@@ -4,7 +4,8 @@
 // na stronie, a skrypt zapisze go na Gry „na Liście Gry”.
 // Można uruchamiać wielokrotnie: Obiekt i Gry mają stałe id, więc są aktualizowane (razem z terminami),
 // a nie dodawane. Zapisy i Wpłaty w tych testowych Grach skrypt za każdym razem usuwa i tworzy od nowa,
-// żeby można było jeszcze raz przećwiczyć zapis. Innych Gier nie rusza.
+// żeby można było jeszcze raz przećwiczyć zapis. Usuwa też dwie dawne Gry testowe (dopłata i zwrot nadwyżki),
+// których po decyzji 179 już nie ma. Innych Gier nie rusza.
 // Pozostali Gracze to dziesięć testowych Kont z adresami @example.com, na które nikt nie dostanie kodu.
 import postgres from "postgres";
 
@@ -12,8 +13,12 @@ const ID_OBIEKTU = "5b0c2f1e-7a44-4d0a-9c31-0a1b2c3d4e01";
 const ID_GRY_PELNEJ = "5b0c2f1e-7a44-4d0a-9c31-0a1b2c3d4e03";
 const ID_GRY_Z_OSTATNIM_MIEJSCEM = "5b0c2f1e-7a44-4d0a-9c31-0a1b2c3d4e08";
 const ID_GRY_PRZED = "5b0c2f1e-7a44-4d0a-9c31-0a1b2c3d4e09";
-const ID_GRY_Z_DOPLATA = "5b0c2f1e-7a44-4d0a-9c31-0a1b2c3d4e0a";
-const ID_GRY_ZE_ZWROTEM = "5b0c2f1e-7a44-4d0a-9c31-0a1b2c3d4e0b";
+const ID_GRY_ROZPOCZETEJ = "5b0c2f1e-7a44-4d0a-9c31-0a1b2c3d4e06";
+// Dawne Gry „z dopłatą” i „ze zwrotem nadwyżki”: skrypt je usuwa (decyzja 179).
+const ID_DAWNYCH_GIER = ["5b0c2f1e-7a44-4d0a-9c31-0a1b2c3d4e0a", "5b0c2f1e-7a44-4d0a-9c31-0a1b2c3d4e0b"];
+// Cena w groszach: 400 zł / limit 12, w górę do grosza. Ekran pokazuje kwotę z Wpłaty, więc musi być taka sama.
+const KOSZT_400 = 40000;
+const CENA_400 = 3334;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 // Błąd z treścią napisaną przez nas, więc można ją bezpiecznie wypisać.
@@ -76,11 +81,13 @@ const gry = (sql) => [
     stan: "cancelled",
   },
   {
-    // Zaczęła się najwyżej dwie godziny temu i potrwa jeszcze ponad trzy.
-    opis: "Rozpoczęta (SG-15)",
-    id: "5b0c2f1e-7a44-4d0a-9c31-0a1b2c3d4e06",
+    // Zaczęła się najwyżej dwie godziny temu i potrwa jeszcze ponad trzy. Drugi adres e-mail jest na Liście Gry
+    // i zapłacił przed rozpoczęciem.
+    opis: "Rozpoczęta: po zalogowaniu drugim adresem opłacone 33,34 zł (SG-09), bez logowania SG-15",
+    id: ID_GRY_ROZPOCZETEJ,
     poczatek: odTeraz(sql, -1),
     koniec: odTeraz(sql, 4),
+    koszt: KOSZT_400,
   },
   {
     opis: "Zakończona wczoraj (SG-15)",
@@ -88,27 +95,13 @@ const gry = (sql) => [
     poczatek: dzien(sql, -1, "19:30"),
     koniec: dzien(sql, -1, "21:00"),
   },
-  // Trzy Gry niżej: 400 zł, minimum 8, limit 12, Organizator gra. Drugi adres e-mail jest na Liście Gry.
   {
-    opis: "Na Liście Gry, 10 grających, przed rozpoczęciem (SG-06)",
+    // Drugi adres e-mail jest na Liście Gry.
+    opis: "Na Liście Gry, przed rozpoczęciem: do zapłaty 33,34 zł (SG-06)",
     id: ID_GRY_PRZED,
     poczatek: dzien(sql, 5, "19:30"),
     koniec: dzien(sql, 5, "21:00"),
-    koszt: 40000,
-  },
-  {
-    opis: "Na Liście Gry, rozpoczęta, 9 grających: dopłata 4,45 zł",
-    id: ID_GRY_Z_DOPLATA,
-    poczatek: odTeraz(sql, -1),
-    koniec: odTeraz(sql, 4),
-    koszt: 40000,
-  },
-  {
-    opis: "Na Liście Gry, rozpoczęta, 12 grających: zwrot 6,66 zł",
-    id: ID_GRY_ZE_ZWROTEM,
-    poczatek: odTeraz(sql, -1),
-    koniec: odTeraz(sql, 4),
-    koszt: 40000,
+    koszt: KOSZT_400,
   },
 ];
 
@@ -138,14 +131,15 @@ async function zapiszDane(sql, idKonta, idGracza) {
         name = excluded.name, address = excluded.address, city = excluded.city`;
 
     for (const gra of gry(tx)) await zapiszGre(tx, idKonta, gra);
-    await wyczyscZapisy(tx);
+    await wyczyscZapisy(tx, gry(tx).map(({ id }) => id));
+    await wyczyscZapisy(tx, ID_DAWNYCH_GIER);
+    await tx`delete from public.games where id in ${tx(ID_DAWNYCH_GIER)}`;
     // Organizator gra, więc do limitu 12 brakuje 11 Zapisów; kolejne dwa trafiają na Listę rezerwową.
     await zapelnijGre(tx, ID_GRY_PELNEJ, 13);
     await zapelnijGre(tx, ID_GRY_Z_OSTATNIM_MIEJSCEM, 10);
     // Organizator i drugi adres e-mail też grają, więc grających jest o dwoje więcej niż testowych Graczy.
-    await zapiszNaListeGry(tx, ID_GRY_PRZED, 8, { idGracza, kwota: 5000, status: "to_pay" });
-    await zapiszNaListeGry(tx, ID_GRY_Z_DOPLATA, 7, { idGracza, kwota: 4000, status: "confirmed" });
-    await zapiszNaListeGry(tx, ID_GRY_ZE_ZWROTEM, 10, { idGracza, kwota: 4000, status: "confirmed" });
+    await zapiszNaListeGry(tx, ID_GRY_PRZED, 8, { idGracza, status: "to_pay" });
+    await zapiszNaListeGry(tx, ID_GRY_ROZPOCZETEJ, 7, { idGracza, status: "confirmed" });
   });
 }
 
@@ -159,7 +153,7 @@ async function zapiszGre(tx, idKonta, { id, poczatek, koniec, stan = "planned", 
     )
     values (
       ${id}, ${idKonta}, ${ID_OBIEKTU}, ${poczatek}, ${koniec}, '{B,BB}', 'mixed',
-      ${koszt}, 12, 8, 1500, true,
+      ${koszt}, 12, null, 1500, true,
       '000 000 000', true, 3,
       'Wejście od strony parkingu, drugie piętro.',
       'Weźcie wodę i buty na halę. Składy losujemy na miejscu.',
@@ -177,9 +171,8 @@ async function zapiszGre(tx, idKonta, { id, poczatek, koniec, stan = "planned", 
       status = excluded.status, cancel_reason = excluded.cancel_reason`;
 }
 
-// Tylko Zapisy i Wpłaty Gier z listy na górze pliku.
-async function wyczyscZapisy(tx) {
-  const idGier = gry(tx).map(({ id }) => id);
+// Najpierw Wpłaty, bo wskazują na Zapisy.
+async function wyczyscZapisy(tx, idGier) {
   await tx`
     delete from public.payments
     where signup_id in (select id from public.signups where game_id in ${tx(idGier)})`;
@@ -220,12 +213,12 @@ async function dodajTestowychGraczy(tx) {
   }
 }
 
-// Zapisy confirmed z Wpłatami: najpierw drugi adres e-mail, potem testowi Gracze z różnymi statusami.
-async function zapiszNaListeGry(tx, idGry, iluTestowych, { idGracza, kwota, status }) {
+// Zapisy confirmed z Wpłatami w Grze za 400 zł: najpierw drugi adres e-mail, potem testowi Gracze z różnymi statusami.
+async function zapiszNaListeGry(tx, idGry, iluTestowych, { idGracza, status }) {
   const statusy = ["confirmed", "to_pay", "awaiting_confirmation", "not_confirmed"];
   const osoby = [
-    { id: idGracza, kwota, status },
-    ...testowiGracze.slice(-iluTestowych).map(({ id }, i) => ({ id, kwota: 5000, status: statusy[i % statusy.length] })),
+    { id: idGracza, status },
+    ...testowiGracze.slice(-iluTestowych).map(({ id }, i) => ({ id, status: statusy[i % statusy.length] })),
   ];
   for (const [i, osoba] of osoby.entries()) {
     const [zapis] = await tx`
@@ -235,7 +228,7 @@ async function zapiszNaListeGry(tx, idGry, iluTestowych, { idGracza, kwota, stat
     // Kolejność na Liście Gry wyznacza czas powstania Wpłaty, a now() jest w całej transakcji takie samo.
     await tx`
       insert into public.payments (signup_id, amount, status, created_at)
-      values (${zapis.id}, ${osoba.kwota}, ${osoba.status}, now() + ${i}::int * interval '1 millisecond')`;
+      values (${zapis.id}, ${CENA_400}, ${osoba.status}, now() + ${i}::int * interval '1 millisecond')`;
   }
 }
 
