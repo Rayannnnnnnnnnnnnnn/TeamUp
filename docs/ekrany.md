@@ -117,6 +117,7 @@ Jak SG-01, ale **widzi** imiona Graczy z Listy Gry (Organizator, gdy gra, bez st
 
 **Uwagi:**
 - Inni Gracze widzą tylko „Do zapłaty” albo „Potwierdzona”; „Czeka na potwierdzenie”, „Niepotwierdzona” i gotówka są dla nich „Do zapłaty”.
+- Wpłata 0 zł: przy „Ty” „za darmo”, przy innych „karta Multisport” (tylko gdy dzięki karcie nic nie płacą). Gdy cała Gra jest za darmo, przy innych nie ma nic.
 - Wypisz się: przed potwierdzeniem pokazać skutki (Okres zwrotu) – AD-03.
 - Bez Terminu wpłaty (decyzja 151): Gracz płaci do rozpoczęcia Gry albo na miejscu.
 - Kwota (SG-06 – SG-10, decyzja 179): Cena Gracza, stała od zapisu, taka sama przed Grą i po jej rozpoczęciu. Z kartą Multisport to Cena dla posiadaczy karty.

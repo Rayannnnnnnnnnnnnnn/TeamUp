@@ -31,7 +31,11 @@ export function RosterList({ players, taken, free, inProgress, waitlist, maxPlay
               <p className={`wrap-anywhere ${role === "you" ? "type-value" : "type-body"}`}>{name}</p>
               {role === "organizer" && <p className="type-helper text-text-muted">organizator</p>}
             </div>
-            {paymentStatus && <StatusChip status={paymentStatus} />}
+            {paymentStatus === "free" || paymentStatus === "multisport" ? (
+              <span className="shrink-0 type-secondary text-text-secondary">{paymentStatus === "free" ? "za darmo" : "karta Multisport"}</span>
+            ) : (
+              paymentStatus && <StatusChip status={paymentStatus} />
+            )}
           </li>
         ))}
       </ul>

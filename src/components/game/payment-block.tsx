@@ -1,12 +1,12 @@
 import { StatusChip } from "@/components/ui/status-chip";
 import { formatMoney } from "@/lib/format";
-import { cleanBlikNumber, formatBlikNumber, type PaymentStatus, type PaymentView } from "@/lib/payment-view";
+import { cleanBlikNumber, formatBlikNumber, type OwnStatus, type PaymentView } from "@/lib/payment-view";
 import { Block } from "./block";
 import { CopyButton } from "./copy-button";
 import { PaymentSteps } from "./payment-steps";
 
 type PaymentBlockProps = PaymentView & {
-  status: PaymentStatus;
+  status: OwnStatus;
   blikNumber: string | null;
   /** Odbiorca BLIK-a */
   organizerName: string;
@@ -18,7 +18,8 @@ export function PaymentBlock({ status, title, steps, text, blikAmount, blikNumbe
     <Block>
       <div className="flex items-center justify-between gap-3">
         <p className="type-label text-text-muted">twoja wpłata</p>
-        <StatusChip status={status} />
+        {/* „Za darmo” mówi już tytuł */}
+        {status !== "free" && <StatusChip status={status} />}
       </div>
       {title && <h2 className="type-state tabular-nums">{title}</h2>}
       {text && <p className="type-body-sm wrap-anywhere text-text-secondary">{text}</p>}

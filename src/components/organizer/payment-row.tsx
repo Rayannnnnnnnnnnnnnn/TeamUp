@@ -39,21 +39,45 @@ type PaymentRowProps = {
 
 /** Wiersz Gracza z Wpłatą. Dotknięcie otwiera arkusz, a gdy Wpłata czeka na potwierdzenie, suwak jest od razu pod spodem. */
 export function PaymentRow({ payment, detail, nested = false }: PaymentRowProps) {
-  const { busyId, confirm, undo } = usePaymentActions();
+  const { isBusy, errorOf, clearError, confirm, undo } = usePaymentActions();
   const [open, setOpen] = useState(false);
   const { id, name, amount, status, confirmTo, canUndo } = payment;
-  const slider = { label: `Potwierdź Wpłatę: ${name}`, busy: busyId === id };
-  const close = () => setOpen(false);
+  const busy = isBusy(id);
+  const error = errorOf(id);
+  const slider = { label: `Potwierdź Wpłatę: ${name}`, busy };
+
+  function changeOpen(next: boolean) {
+    setOpen(next);
+    // Przeczytany błąd nie wraca przy następnym otwarciu.
+    if (!next) clearError(id);
+  }
+
+  /** Po błędzie arkusz zostaje otwarty i pokazuje, co się stało. */
+  async function runInSheet(change: typeof confirm) {
+    if (await change(payment)) setOpen(false);
+  }
+
+  function confirmInRow() {
+    // Suwak zaraz zniknie, więc fokus przechodzi na wiersz Gracza.
+    document.getElementById(paymentRowId(id))?.focus({ preventScroll: true });
+    confirm(payment);
+  }
 
   return (
     <>
       <Sheet
         open={open}
-        onOpenChange={setOpen}
+        onOpenChange={changeOpen}
         title={name}
         description={amount === 0 ? (payment.hasMultisport ? "Za darmo z kartą Multisport" : "Za darmo") : <StatusChip status={status} />}
         trigger={
-          <button id={paymentRowId(id)} type="button" className="flex min-h-13 w-full cursor-pointer items-center gap-3 rounded-sm text-left">
+          <button
+            id={paymentRowId(id)}
+            type="button"
+            // Safari nie ustawia fokusu na dotkniętym przycisku, a Sheet oddaje fokus temu, kto go miał przed otwarciem.
+            onClick={(event) => event.currentTarget.focus({ preventScroll: true })}
+            className="flex min-h-13 w-full cursor-pointer items-center gap-3 rounded-sm text-left"
+          >
             {nested ? <span className="w-8.5 shrink-0" /> : <Avatar name={name} />}
             {/* Gdy status nie mieści się obok imienia, przechodzi pod spód */}
             <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 py-1">
@@ -69,22 +93,24 @@ export function PaymentRow({ payment, detail, nested = false }: PaymentRowProps)
         footer={
           confirmTo && (
             <div className="min-w-0 flex-1">
-              <SlideToConfirm {...slider} size="sheet" onConfirm={() => confirm(payment).then(close)} />
+              <SlideToConfirm {...slider} size="sheet" onConfirm={() => runInSheet(confirm)} />
             </div>
           )
         }
       >
         <PaymentDetails payment={payment} />
         {canUndo && (
-          <Button variant="outline" className="mt-3" disabled={busyId !== null} onClick={() => undo(payment).then(close)}>
+          // aria-disabled zamiast disabled: przycisk nie traci fokusu, gdy zapis się nie uda.
+          <Button variant="outline" className="mt-3" aria-disabled={busy} onClick={() => runInSheet(undo)}>
             <IconArrowBackUp aria-hidden size={18} />
-            Cofnij potwierdzenie
+            {busy ? "Cofam…" : "Cofnij potwierdzenie"}
           </Button>
         )}
+        {error && <p role="alert" className="mt-3 type-secondary text-accent-text">{error}</p>}
       </Sheet>
       {confirmTo && status === "awaiting_confirmation" && (
         <div className="pt-1.5 pb-2 pl-11.5">
-          <SlideToConfirm {...slider} onConfirm={() => confirm(payment)} />
+          <SlideToConfirm {...slider} onConfirm={confirmInRow} />
         </div>
       )}
     </>

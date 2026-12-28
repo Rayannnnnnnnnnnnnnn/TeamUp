@@ -55,6 +55,7 @@ export function SlideToConfirm({ label, onConfirm, busy = false, size = "row" }:
   }
 
   function handleKeys(value: number) {
+    if (busy) return;
     // Klawisz End skoczyłby od razu na koniec, więc w prawo idziemy najwyżej o jeden krok.
     const next = Math.min(value, Math.round(progress * 100) + KEY_STEP);
     if (next >= 100) finish(1);
@@ -76,7 +77,8 @@ export function SlideToConfirm({ label, onConfirm, busy = false, size = "row" }:
         max={100}
         step={KEY_STEP}
         value={Math.round(shown * 100)}
-        disabled={busy}
+        // Nie disabled: suwak straciłby fokus, a po nieudanym zapisie trzeba móc spróbować jeszcze raz.
+        aria-disabled={busy}
         onChange={(event) => handleKeys(Number(event.target.value))}
         onBlur={() => !dragging && setProgress(0)}
         aria-label={label}

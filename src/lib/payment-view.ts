@@ -8,8 +8,15 @@ import type { PaymentMethod } from "@/lib/signup/rules";
 
 export type PaymentStatus = (typeof paymentStatus.enumValues)[number];
 
-/** Status Wpłaty innego Gracza: „Do zapłaty” albo „Potwierdzona”, bez szczegółów (uwagi do SG-06). */
-export function simplifyStatus(status: PaymentStatus | null): "to_pay" | "confirmed" {
+/** Status własnej Wpłaty. free: 0 zł, więc nie ma czego płacić */
+export type OwnStatus = PaymentStatus | "free";
+
+/** Co Gracz widzi przy innej osobie. multisport: karta, z którą gra się za darmo; null: nic, bo cała Gra jest za darmo */
+export type OtherStatus = "to_pay" | "confirmed" | "multisport" | null;
+
+/** Status Wpłaty innego Gracza, bez szczegółów (uwagi do SG-06). isFree: ta Wpłata to 0 zł */
+export function simplifyStatus(status: PaymentStatus | null, isFree: boolean, isFreeGame: boolean): OtherStatus {
+  if (isFree) return isFreeGame ? null : "multisport";
   return status === "confirmed" ? "confirmed" : "to_pay";
 }
 
@@ -18,6 +25,8 @@ export type OwnPayment = {
   status: PaymentStatus;
   /** payments.amount: Cena Gracza, stała od zapisu (decyzja 179) */
   amount: number;
+  /** Cena Gry to 0 zł dla wszystkich, a nie tylko z kartą Multisport */
+  isFreeGame: boolean;
 };
 
 export type PaymentStep = {
@@ -39,7 +48,7 @@ export type PaymentView = {
 const CHECKING = "Organizator sprawdzi, czy przelew dotarł.";
 
 export function paymentView(payment: OwnPayment, state: GameState, organizerName: string): PaymentView {
-  const { method, status, amount } = payment;
+  const { method, status, amount, isFreeGame } = payment;
 
   if (state === "cancelled") return { text: cancelledText(status, amount, organizerName) };
   // Na Liście Gry ten status nie powinien się zdarzyć: Wpłata wraca po wypisaniu, usunięciu albo odwołaniu Gry.
@@ -48,7 +57,7 @@ export function paymentView(payment: OwnPayment, state: GameState, organizerName
   const hasStarted = state !== "planned";
   if (status === "awaiting_confirmation" || status === "confirmed") return paidView(status, amount, hasStarted);
 
-  if (amount === 0) return { title: "Nie masz nic do zapłaty" };
+  if (amount === 0) return { title: isFreeGame ? "Ta Gra jest za darmo" : "Z kartą Multisport grasz za darmo" };
 
   if (method === "cash") {
     return {
