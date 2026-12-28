@@ -11,7 +11,6 @@ type LinkPreviewInput = {
   squadType: SquadType;
   venueCost: number;
   maxPlayers: number;
-  minPlayers: number | null;
 };
 
 const titleStart: Record<GameState, string> = {

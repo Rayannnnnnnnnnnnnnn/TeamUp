@@ -8,7 +8,7 @@ function Bar({ className, onBanner = false }: { className: string; onBanner?: bo
 
 /**
  * Szkielet Strony Gry: te same bloki, odstępy i wysokości co w GameView, żeby treść nie skakała.
- * Zakłada układ z hi-fi SG-01: minimum Graczy, karta Multisport i jeden akapit Informacji dodatkowych.
+ * Zakłada układ SG-01: karta Multisport i jeden akapit Informacji dodatkowych.
  */
 export function GameSkeleton() {
   return (
@@ -33,10 +33,7 @@ export function GameSkeleton() {
             <div className="flex h-6 items-center"><Bar className="h-4 w-36" /></div>
           </Block>
           <Block>
-            <div>
-              <div className="flex h-[30.8px] items-center"><Bar className="h-6 w-40" /></div>
-              <div className="mt-1 flex h-5 items-center"><Bar className="h-3.5 w-56" /></div>
-            </div>
+            <div className="flex h-[30.8px] items-center"><Bar className="h-6 w-40" /></div>
             {/* Ramka: trzy wiersze po 44 px (z kreskami) i 2 px odstępu u góry i u dołu */}
             <div className="mt-0.5 h-34 rounded-lg bg-surface-field" />
           </Block>

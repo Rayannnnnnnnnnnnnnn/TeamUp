@@ -8,7 +8,10 @@ Sprint 1 (od 24.12.2026). Cel: Gracz otwiera link do Gry i zapisuje się (HU-15)
 4. Zapis na Listę Gry (SG-03–SG-05, HU-15) – gotowe: transakcje w src/db/signups.ts, arkusz w src/app/gra/[id], test wyścigu npm run test:db.
    4b. Cron usuwający wygasłe Zapisy (ARCH-3) – działa od 27.12.2026, odpowiedź 200. Obsługa niżej, w „Cron”.
 5. Widok zapisanego Gracza (SG-06, SG-10), tylko odczyt – gotowe: imiona i numer do BLIK-a z src/db/roster.ts,
-   Cena na aktualną liczbę grających, dopłata i zwrot od rozpoczęcia Gry (decyzja 178).
+   kwota z payments.amount.
+   5b. Stała Cena przy płatności poza serwisem (decyzja 179) – gotowe: koszt wynajmu podzielony przez limit miejsc,
+   taka sama przed Grą i po jej rozpoczęciu. Bez minimum Graczy, dopłat i zwrotów nadwyżki. Kolumna min_players
+   zostaje w bazie dla płatności online.
 
 ## Cron
 Co minutę Supabase Cron woła POST /api/tasks, a serwer usuwa wygasłe Zapisy tymczasowe ze wszystkich Gier.
@@ -50,11 +53,7 @@ Sprint 2:
   - „Zgłoś Gracza” i „Zgłoś Grę” (HU-30).
 - Widok osoby na Liście rezerwowej (SG-11).
 
-Obowiązkowe przed pilotażem (decyzja 178):
-- „BLIK wysłany” zapisuje w payments.amount kwotę widoczną w tej chwili; tak samo potwierdzenie przez Organizatora
-  bez „BLIK wysłany” (WO-11-3). Do tego czasu payments.amount to kwota początkowa, a nie zapłacona.
-- OG-01: kwota, dopłata albo zwrot przy każdym Graczu.
-- Ta sama kwota w Moich Grach (HU-27).
+Kwota w Moich Grach (HU-27) i w Panelu Gry (OG-01) to stała Cena z payments.amount (decyzja 179).
 
 Osobno: daty wysłania i potwierdzenia Wpłaty (migracja); bez nich kroki w SG-07 – SG-09 są bez dat.
 

@@ -70,7 +70,6 @@ export async function GameView({ id }: { id: string }) {
             <PriceBlock
               venueCost={game.venueCost}
               maxPlayers={game.maxPlayers}
-              minPlayers={game.minPlayers}
               multisportPrice={game.multisportPrice}
               cashAllowed={game.cashAllowed}
               refundHours={game.refundHours}
@@ -81,7 +80,6 @@ export async function GameView({ id }: { id: string }) {
               // Organizator, który gra, ma miejsce bez Zapisu (decyzja 152).
               hasOwn={isOnRoster || (viewerState === "organizer" && game.organizerPlays)}
               maxPlayers={game.maxPlayers}
-              minPlayers={game.minPlayers}
             />
           </>
         )}

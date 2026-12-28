@@ -9,14 +9,13 @@ const game = {
   squadType: "mixed",
   venueCost: 20000,
   maxPlayers: 12,
-  minPlayers: 8,
 } satisfies Parameters<typeof linkPreview>[0];
 
 describe("Podgląd linku do Gry (R15)", () => {
   test("zaplanowana Gra: termin i miejsce w tytule, reszta w opisie", () => {
     expect(linkPreview(game)).toEqual({
       title: "Gra: czwartek, 31 grudnia, 19:30 · Hala Wisła",
-      description: "Poziom B / BB · skład mieszany · 25,00\u00a0zł za osobę · ul. Reymonta 22, Kraków",
+      description: "Poziom B / BB · skład mieszany · 16,67\u00a0zł za osobę · ul. Reymonta 22, Kraków",
     });
   });
 

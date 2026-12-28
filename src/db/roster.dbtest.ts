@@ -6,6 +6,7 @@ import { afterAll, describe, expect, inject, test, vi } from "vitest";
 // Prawdziwy kod z roster.ts na prawdziwym Postgresie; podmieniony jest tylko adres bazy.
 vi.mock("./index", () => ({ db: drizzle(postgres(inject("dbUrl"), { prepare: false, max: 5 })) }));
 const { getRosterView } = await import("./roster");
+const { joinRoster } = await import("./signups");
 
 const sql = postgres(inject("dbUrl"), { max: 3 });
 afterAll(() => sql.end());
@@ -26,7 +27,7 @@ async function newGame(changes: Record<string, unknown> = {}) {
   const [game] = await sql`insert into games ${sql({
     organizer_id: organizerId, venue_id: venue.id, levels: "{B}", squad_type: "mixed", venue_cost: 40000,
     starts_at: new Date(Date.now() + 24 * HOUR), ends_at: new Date(Date.now() + 26 * HOUR),
-    max_players: 12, min_players: 8, multisport_price: 3500, organizer_plays: true, cash_allowed: true,
+    max_players: 12, multisport_price: 3500, organizer_plays: true, cash_allowed: true,
     blik_number: BLIK, status: "planned", ...changes,
   })} returning id`;
   return { id: game.id as string, organizerId };
@@ -35,7 +36,7 @@ async function newGame(changes: Record<string, unknown> = {}) {
 type Payment = { status?: string; amount?: number; method?: string; hasMultisport?: boolean };
 
 /** Dopisuje Gracza z Listy Gry razem z Wpłatą. Kolejność na liście wyznacza kolejność wywołań. */
-async function join(gameId: string, name: string, { status = "to_pay", amount = 5000, method = "blik", hasMultisport = false }: Payment = {}) {
+async function join(gameId: string, name: string, { status = "to_pay", amount = 3334, method = "blik", hasMultisport = false }: Payment = {}) {
   const playerId = await newPlayer(name);
   const [signup] = await sql`insert into signups ${sql({
     game_id: gameId, player_id: playerId, payment_method: method, has_multisport: hasMultisport, status: "confirmed",
@@ -64,7 +65,7 @@ describe("Kto dostaje imiona i numer do BLIK-a", () => {
       { name: "Ty", role: "you", paymentStatus: "to_pay" },
       { name: "Michał", role: "player", paymentStatus: "to_pay" },
     ]);
-    expect(view?.payment).toMatchObject({ status: "to_pay", blikNumber: BLIK, blik: { amount: 5000 } });
+    expect(view?.payment).toMatchObject({ status: "to_pay", blikNumber: BLIK, blikAmount: 3334 });
   });
 
   test("Organizatora, który nie gra, nie ma na liście", async () => {
@@ -135,42 +136,42 @@ describe("Czego nie ma w wyniku", () => {
   });
 });
 
-describe("WO-13-5, decyzja 178: kwota według liczby grających", () => {
-  const started = { starts_at: new Date(Date.now() - HOUR), ends_at: new Date(Date.now() + HOUR) };
-
-  async function gameFor(people: number, changes: Record<string, unknown>, payment: Payment) {
-    const game = await newGame(changes);
-    const me = await join(game.id, "Ola", payment);
-    // Organizator gra i jest jedną z osób.
-    for (let i = 2; i < people; i++) await join(game.id, `Gracz ${i}`);
-    return { ...game, me: me.playerId };
+describe("WO-13-5, decyzja 179: Cena jest stała (400 zł, limit 12, z kartą 35 zł)", () => {
+  /** Prawdziwy zapis na Grę: kwotę Wpłaty wylicza serwer. */
+  async function signUp(gameId: string, name: string, hasMultisport = false) {
+    const playerId = await newPlayer(name);
+    const user = { id: playerId, email: `${playerId}@poczta.pl` };
+    const choices = { paymentMethod: "blik", hasMultisport } as const;
+    expect(await joinRoster({ gameId, user, holdId: null, choices, name: null })).toEqual({ joined: true });
+    return playerId;
   }
+  const start = (gameId: string) =>
+    sql`update games set starts_at = ${new Date(Date.now() - HOUR)}, ends_at = ${new Date(Date.now() + HOUR)} where id = ${gameId}`;
 
-  test("liczą się Zapisy confirmed i Organizator, a osoby w trakcie zapisu i z rezerwy nie", async () => {
-    const game = await gameFor(10, {}, {});
-    await holdSpot(game.id, "Tymczasowa");
-    await holdSpot(game.id, "Rezerwowa", "waitlist_pending");
-    expect((await see(game.id, game.me))?.payment.blik).toEqual({ label: "kwota", amount: 4000 });
+  // min_players zostaje w bazie dla płatności online; nawet wpisane nie zmienia Ceny.
+  test.each([[null], [8]])("ta sama przy każdej liczbie zapisanych i po rozpoczęciu (min_players: %s)", async (min_players) => {
+    const game = await newGame({ min_players, organizer_plays: false });
+    const me = await signUp(game.id, "Ola");
+    const withCard = await signUp(game.id, "Ela", true);
+    const expectPrices = async () => {
+      expect((await see(game.id, me))?.payment).toMatchObject({ blikAmount: 3334, blikNumber: BLIK });
+      expect((await see(game.id, withCard))?.payment).toMatchObject({ blikAmount: 3500, blikNumber: BLIK });
+    };
+    await expectPrices();
+    for (let people = 3; people <= 12; people++) {
+      await signUp(game.id, `Gracz ${people}`, people % 3 === 0);
+      await expectPrices();
+    }
+    await start(game.id);
+    await expectPrices();
   });
 
-  test("karta Multisport innych osób zmienia kwotę", async () => {
-    const game = await newGame({ organizer_plays: false });
-    const me = await join(game.id, "Ola");
-    for (let i = 0; i < 7; i++) await join(game.id, `Gracz ${i}`);
-    const withCard = await join(game.id, "Ela", { hasMultisport: true });
-    await join(game.id, "Iga", { hasMultisport: true });
-    expect((await see(game.id, me.playerId))?.payment.blik?.amount).toBe(4256);
-    expect((await see(game.id, withCard.playerId))?.payment.blik?.amount).toBe(2979);
-  });
-
-  test.each([
-    [9, "Dopłać Organizatorowi 4,45", BLIK],
-    [10, "Rozliczone", null],
-    [12, "Organizator odda Ci 6,66", null],
-  ])("zapłacono 40,00 zł, gra %i osób: %s", async (people, title, blikNumber) => {
-    const game = await gameFor(people, started, { status: "confirmed", amount: 4000 });
-    const payment = (await see(game.id, game.me))?.payment;
-    expect(payment?.title).toContain(title);
-    expect(payment).toMatchObject({ status: "confirmed", blikNumber });
+  test("zapłacona przed Grą po jej rozpoczęciu jest opłacona, bez dopłaty i zwrotu", async () => {
+    const game = await newGame();
+    const me = await join(game.id, "Ola", { status: "confirmed" });
+    await start(game.id);
+    const payment = (await see(game.id, me.playerId))?.payment;
+    expect(payment).toMatchObject({ title: "Opłacone", status: "confirmed", blikNumber: null });
+    expect(payment?.steps?.[0].title).toContain("33,34");
   });
 });

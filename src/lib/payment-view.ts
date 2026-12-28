@@ -1,7 +1,6 @@
 import type { paymentStatus } from "@/db/schema";
 import { formatMoney } from "@/lib/format";
 import type { GameState } from "@/lib/game-state";
-import type { CurrentPrice } from "@/lib/price";
 import type { PaymentMethod } from "@/lib/signup/rules";
 
 // Co zapisany Gracz widzi w bloku „twoja wpłata” (SG-06 – SG-10, SG-14). Tu są same reguły i teksty,
@@ -17,9 +16,8 @@ export function simplifyStatus(status: PaymentStatus | null): "to_pay" | "confir
 export type OwnPayment = {
   method: PaymentMethod;
   status: PaymentStatus;
-  /** payments.amount: przy opłaconej Wpłacie to kwota zapłacona */
+  /** payments.amount: Cena Gracza, stała od zapisu (decyzja 179) */
   amount: number;
-  price: CurrentPrice;
 };
 
 export type PaymentStep = {
@@ -34,94 +32,65 @@ export type PaymentView = {
   steps?: PaymentStep[];
   /** Zdania pod tytułem */
   text?: string;
-  /** Kwoty z etykietami */
-  amounts?: { label: string; amount: number }[];
   /** Kwota do karty z numerem do BLIK-a. Bez niej numeru nie pokazujemy, a serwer go nie wysyła. */
-  blik?: { label: string; amount: number };
-  /** Drobne zdanie na końcu bloku: jak kwota może się zmienić */
-  note?: string;
+  blikAmount?: number;
 };
 
 const CHECKING = "Organizator sprawdzi, czy przelew dotarł.";
 
 export function paymentView(payment: OwnPayment, state: GameState, organizerName: string): PaymentView {
-  const { method, status, amount, price } = payment;
+  const { method, status, amount } = payment;
 
   if (state === "cancelled") return { text: cancelledText(status, amount, organizerName) };
   // Na Liście Gry ten status nie powinien się zdarzyć: Wpłata wraca po wypisaniu, usunięciu albo odwołaniu Gry.
   if (status === "to_refund") return { text: refundText(amount, organizerName) };
 
-  const isFinal = state !== "planned";
-  if (status === "awaiting_confirmation" || status === "confirmed") {
-    return isFinal ? settledView(payment) : paidView(payment);
-  }
+  const hasStarted = state !== "planned";
+  if (status === "awaiting_confirmation" || status === "confirmed") return paidView(status, amount, hasStarted);
 
-  if (price.current === 0) return { title: "Nie masz nic do zapłaty" };
+  if (amount === 0) return { title: "Nie masz nic do zapłaty" };
 
   if (method === "cash") {
     return {
       title: "Płacisz gotówką na miejscu",
-      text: isFinal
-        ? "Rozlicz się z Organizatorem na miejscu."
-        : `Weź ${formatMoney(price.current)} i rozlicz się z Organizatorem na miejscu.`,
-      amounts: isFinal ? [{ label: "ostateczna kwota", amount: price.current }] : undefined,
-      note: isFinal ? undefined : priceNote(price),
+      text: hasStarted
+        ? `Rozlicz się z Organizatorem na miejscu: ${formatMoney(amount)}.`
+        : `Weź ${formatMoney(amount)} i rozlicz się z Organizatorem na miejscu.`,
     };
   }
 
-  const when = isFinal
-    ? "Na numer poniżej."
-    : canChange(price)
-      ? "Najprościej zapłacić na miejscu, gdy kwota jest już ostateczna. Możesz też teraz."
-      : "Przed Grą albo na miejscu, na numer poniżej.";
-  const send = { look: "current", title: `Wyślij ${formatMoney(price.current)}`, text: when } as const;
+  const send = {
+    look: "current",
+    title: `Wyślij ${formatMoney(amount)}`,
+    text: hasStarted ? "Na numer poniżej." : "Przed Grą albo na miejscu, na numer poniżej.",
+  } as const;
+  if (status === "not_confirmed") {
+    return {
+      title: "Organizator nie otrzymał przelewu",
+      text: "Sprawdź w banku, czy BLIK dotarł. W razie wątpliwości napisz do Organizatora.",
+      steps: [send],
+      blikAmount: amount,
+    };
+  }
   return {
-    ...(status === "not_confirmed"
-      ? {
-          title: "Organizator nie otrzymał przelewu",
-          text: "Sprawdź w banku, czy BLIK dotarł. W razie wątpliwości napisz do Organizatora.",
-          steps: [send],
-        }
-      : {
-          title: "Wyślij BLIK-a do Organizatora",
-          steps: [send, { look: "todo", title: "Potwierdzenie", text: CHECKING }],
-        }),
-    blik: { label: isFinal ? "ostateczna kwota" : "kwota", amount: price.current },
-    note: isFinal ? undefined : priceNote(price),
+    title: "Wyślij BLIK-a do Organizatora",
+    steps: [send, { look: "todo", title: "Potwierdzenie", text: CHECKING }],
+    blikAmount: amount,
   };
 }
 
-/** Opłacona przed Grą: ile zapłacono. Dopłata albo zwrot pojawią się dopiero od rozpoczęcia (decyzja 178). */
-function paidView({ status, amount, price }: OwnPayment): PaymentView {
-  const isConfirmed = status === "confirmed";
+/** Po „BLIK wysłany” i po potwierdzeniu: ile zapłacono. */
+function paidView(status: "awaiting_confirmation" | "confirmed", amount: number, hasStarted: boolean): PaymentView {
+  const paid = { look: "done", title: `Zapłacono ${formatMoney(amount)}` } as const;
+  if (status === "awaiting_confirmation") {
+    return {
+      title: "Organizator sprawdza wpłatę",
+      steps: [paid, { look: "waiting", title: "Potwierdzenie", text: CHECKING }],
+    };
+  }
   return {
-    title: isConfirmed ? "Opłacone, do zobaczenia na miejscu" : "Organizator sprawdza wpłatę",
-    steps: [
-      { look: "done", title: `Zapłacono ${formatMoney(amount)}` },
-      isConfirmed
-        ? { look: "done", title: "Organizator potwierdził" }
-        : { look: "waiting", title: "Potwierdzenie", text: CHECKING },
-    ],
-    note: canChange(price) ? "Jeśli liczba osób się zmieni, po rozpoczęciu Gry pokażemy tu dopłatę albo zwrot." : undefined,
-  };
-}
-
-/** Opłacona po rozpoczęciu: dopłata, zwrot albo „Rozliczone” (decyzja 178). */
-function settledView({ method, status, amount, price }: OwnPayment): PaymentView {
-  const difference = price.current - amount;
-  const isConfirmed = status === "confirmed";
-  let title = isConfirmed ? "Rozliczone" : "Organizator sprawdza wpłatę";
-  if (difference > 0) title = `Dopłać Organizatorowi ${formatMoney(difference)}`;
-  if (difference < 0) title = `Organizator odda Ci ${formatMoney(-difference)}`;
-
-  return {
-    title,
-    text: isConfirmed ? undefined : CHECKING,
-    amounts: [
-      { label: "zapłacono", amount },
-      { label: "ostateczna kwota", amount: price.current },
-    ],
-    blik: difference > 0 && method === "blik" ? { label: "dopłata", amount: difference } : undefined,
+    title: hasStarted ? "Opłacone" : "Opłacone, do zobaczenia na miejscu",
+    steps: [paid, { look: "done", title: "Organizator potwierdził" }],
   };
 }
 
@@ -140,21 +109,6 @@ function cancelledText(status: PaymentStatus, amount: number, organizerName: str
 }
 
 const refundText = (amount: number, organizerName: string) => `${organizerName} odda Ci ${formatMoney(amount)} BLIK-iem.`;
-
-const canChange = ({ initial, current, lowest }: CurrentPrice) => lowest < current || current < initial;
-
-/** Tylko zdania prawdziwe w tej chwili: przy komplecie Cena już nie spadnie, a do minimum Graczy nie wzrośnie. */
-function priceNote(price: CurrentPrice): string | undefined {
-  if (!canChange(price)) return undefined;
-  const { initial, current, lowest } = price;
-  return [
-    "Cena zależy od liczby osób.",
-    lowest < current && `Gdy dojdą kolejne, spadnie nawet do ${formatMoney(lowest)}.`,
-    current < initial && `Gdy ktoś się wypisze, może wzrosnąć, najwyżej do ${formatMoney(initial)}.`,
-  ]
-    .filter(Boolean)
-    .join(" ");
-}
 
 /** Do schowka: numer telefonu jako same cyfry. Innych danych do przelewu nie zmieniamy. */
 export function cleanBlikNumber(value: string): string {
