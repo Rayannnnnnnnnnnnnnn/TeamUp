@@ -26,6 +26,6 @@ function content(state: ViewerState, free: number): { Icon: Icon; tone?: "proble
     case "removed":
       return { Icon: IconUserX, tone: "problem", ...refusalMessages.removed };
     case "organizer":
-      return { Icon: IconBallVolleyball, title: "To Twoja Gra", text: "Organizujesz tę Grę, więc nie zapisujesz się na nią." };
+      return { Icon: IconBallVolleyball, ...refusalMessages.organizer };
   }
 }

@@ -11,6 +11,7 @@ import { StatusChip } from "@/components/ui/status-chip";
 import { Switch } from "@/components/ui/switch";
 import { TextField } from "@/components/ui/text-field";
 import { CodeFieldExamples } from "./code-field-examples";
+import { SheetIconExamples } from "./sheet-icon-examples";
 
 // Strona pomocnicza dla dewelopera: wszystkie warianty komponentów z src/components/ui.
 // Teksty są przykładowe, wzięte z hi-fi w docs/ekrany/. W produkcji zwraca 404.
@@ -129,7 +130,7 @@ export default function KomponentyPage() {
         </ul>
       </Section>
 
-      <Section id="sheet" title="Sheet" source="SG-03">
+      <Section id="sheet" title="Sheet" source="SG-03, MG-07">
         <Sheet
           title="Zapisz się na Grę"
           trigger={<Button variant="tonal">Otwórz arkusz</Button>}
@@ -167,6 +168,7 @@ export default function KomponentyPage() {
           trigger={<Button variant="link">Otwórz krótki arkusz</Button>}
           footer={<Button>Rozumiem</Button>}
         />
+        <SheetIconExamples />
       </Section>
     </main>
   );

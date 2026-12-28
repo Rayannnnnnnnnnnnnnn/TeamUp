@@ -104,8 +104,8 @@ export async function GameView({ id }: { id: string }) {
         target={signupTarget}
         viewer={viewer.kind}
         expired={viewerState === "expired"}
-        when={`${formatDay(game.startsAt)}, ${formatTime(game.startsAt)}–${formatTime(game.endsAt)}`}
-        where={[game.venue.name, game.venue.address, game.venue.city].filter(Boolean).join(", ")}
+        when={{ day: formatDay(game.startsAt), hours: `${formatTime(game.startsAt)}–${formatTime(game.endsAt)}` }}
+        where={{ name: game.venue.name, address: [game.venue.address, game.venue.city].filter(Boolean).join(", ") }}
         cashAllowed={game.cashAllowed}
         multisportPrice={game.multisportPrice}
         // Krok z kodem jest dla niezalogowanych; zalogowany zapisuje się od razu, a serwer użyje trzymanego miejsca.

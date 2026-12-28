@@ -2,7 +2,7 @@
 // "use client", bo arkusz otwiera się w przeglądarce, prosi Supabase o kod i odlicza 2 minuty.
 // O tym, czy osoba trafi na Listę Gry, decyduje tylko serwer (actions.ts).
 
-import { IconCalendar, IconMapPin } from "@tabler/icons-react";
+import { IconCalendar, IconCheck, IconCoins, IconMapPin, type Icon } from "@tabler/icons-react";
 import { unstable_rethrow, useRouter } from "next/navigation";
 import { startTransition, useActionState, useEffect, useEffectEvent, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { sendCode } from "@/components/auth/code-step";
@@ -42,8 +42,8 @@ type SignupProps = {
   /** Trzymane miejsce wygasło (SG-05) */
   expired: boolean;
   /** Termin i miejsce Gry do okna po zapisie */
-  when: string;
-  where: string;
+  when: { day: string; hours: string };
+  where: { name: string | null; address: string };
   cashAllowed: boolean;
   multisportPrice: number | null;
 };
@@ -154,14 +154,21 @@ export function Signup({ gameId, target, viewer, hold, expired, when, where, cas
     step = (
       <SheetStep
         key="message"
-        title="Jesteś na Liście Gry"
+        icon={{ Icon: IconCheck, tone: "done" }}
+        title="Miejsce jest Twoje"
         description={
-          <>
-            <span className="flex gap-2"><IconCalendar aria-hidden size={18} className="mt-0.5 shrink-0" />{when}</span>
-            <span className="mt-1.5 flex gap-2"><IconMapPin aria-hidden size={18} className="mt-0.5 shrink-0" />{where}</span>
-          </>
+          // 6 px nad opisem daje karta, a 10 px tutaj: razem 16 px, tyle co między wierszami.
+          <span className="flex flex-col gap-4 pt-2.5 type-secondary">
+            <Row Icon={IconCalendar}><Strong>{when.day}</Strong>, {when.hours}</Row>
+            <Row Icon={IconMapPin}>
+              {where.name && <Strong>{where.name}</Strong>}
+              {where.name && where.address && ", "}
+              {where.address}
+            </Row>
+            <Row Icon={IconCoins}>Kwotę i sposób zapłaty masz na Stronie Gry.</Row>
+          </span>
         }
-        footer={<Button onClick={() => closeMessage()}>Zobacz Grę</Button>}
+        footer={<Button onClick={() => closeMessage()}>Przejdź do Gry</Button>}
       />
     );
   } else if (outcome !== null || isTimeUp) {
@@ -169,13 +176,14 @@ export function Signup({ gameId, target, viewer, hold, expired, when, where, cas
     step = (
       <SheetStep
         key="message"
+        icon={message.icon}
         title={message.title}
         description={message.text}
         footer={
           outcome === null && canSignUp ? (
             <Button onClick={() => closeMessage(true)}>Zapisz się ponownie</Button>
           ) : (
-            <Button onClick={() => closeMessage()}>Wróć do Gry</Button>
+            <Button onClick={() => closeMessage()}>Rozumiem</Button>
           )
         }
       />
@@ -261,6 +269,18 @@ export function Signup({ gameId, target, viewer, hold, expired, when, where, cas
     </>
   );
 }
+
+/** Wiersz okna po zapisie. Same <span>, bo opis okna (Dialog.Description) to akapit. */
+function Row({ Icon, children }: { Icon: Icon; children: ReactNode }) {
+  return (
+    <span className="flex gap-2.5">
+      <Icon aria-hidden size={18} className="mt-px shrink-0 text-text-muted" />
+      <span className="min-w-0">{children}</span>
+    </span>
+  );
+}
+
+const Strong = ({ children }: { children: ReactNode }) => <span className="font-semibold text-text">{children}</span>;
 
 type TimeUpProps = { end: number; paused: { current: boolean }; onTimeUp: () => void };
 
