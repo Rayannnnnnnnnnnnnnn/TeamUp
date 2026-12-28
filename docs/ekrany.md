@@ -57,7 +57,7 @@ Każdy ekran ma kod (SG, DG, MG, OG, LG). Szukaj po kodzie albo po WO.
 | MG-06 | Moje Gry | Seria Gier: szczegóły | tak | Hi-fi | moje-gry_06_seria-szczegoly.html |
 | MG-07 | Moje Gry | okno: wyłączenie Serii Gier | tak | Hi-fi | moje-gry_07_wylaczenie-serii.html |
 | MG-08 | Moje Gry | niezalogowany | tak | Hi-fi | moje-gry_08_niezalogowany.html |
-| OG-01 | Panel Gry Organizatora | Lista Gry, Wpłaty i działania | tak | Hi-fi | panel-organizatora_01 … _09 (poza MVP: _07, _10 … _13) |
+| OG-01 | Panel Gry Organizatora | Lista Gry, Wpłaty i działania | tak | Hi-fi | panel-organizatora_01 … _09, _14, _15 (poza MVP: _07, _10 … _13) |
 | LG-01 | Logowanie | podanie e-maila | tak | Do weryfikacji | – |
 | LG-02 | Logowanie | kod z e-maila | tak | Do weryfikacji | – |
 | LG-03 | Logowanie | e-mail bez Konta: założenie Konta | tak | Do weryfikacji | – |
@@ -117,6 +117,7 @@ Jak SG-01, ale **widzi** imiona Graczy z Listy Gry (Organizator, gdy gra, bez st
 
 **Uwagi:**
 - Inni Gracze widzą tylko „Do zapłaty” albo „Potwierdzona”; „Czeka na potwierdzenie”, „Niepotwierdzona” i gotówka są dla nich „Do zapłaty”.
+- Wpłata 0 zł: przy „Ty” „za darmo”, przy innych „karta Multisport” (tylko gdy dzięki karcie nic nie płacą). Gdy cała Gra jest za darmo, przy innych nie ma nic.
 - Wypisz się: przed potwierdzeniem pokazać skutki (Okres zwrotu) – AD-03.
 - Bez Terminu wpłaty (decyzja 151): Gracz płaci do rozpoczęcia Gry albo na miejscu.
 - Kwota (SG-06 – SG-10, decyzja 179): Cena Gracza, stała od zapisu, taka sama przed Grą i po jej rozpoczęciu. Z kartą Multisport to Cena dla posiadaczy karty.
@@ -315,7 +316,9 @@ Informacja, że Moje Gry są dostępne po zalogowaniu, i przycisk Zaloguj się.
 ## Panel Gry Organizatora
 
 ### OG-01 Panel Gry Organizatora
-**Kto:** Organizator. **Status:** Hi-fi, w MVP (Sprint 2).
+**Kto:** Organizator. **Status:** Hi-fi, w MVP, w dwóch etapach.
+**Etap 1 (Sprint 1, gotowy):** podgląd list i Wpłat, potwierdzanie Wpłaty i jego cofnięcie, „Udostępnij Grę”.
+**Etap 2 (Sprint 2):** „Przelew nie doszedł”, usunięcie Gracza, odwołanie Gry, Seria Gier.
 **Historie (priorytet wysoki):** HU-03, HU-04, HU-05, HU-06, HU-08, HU-11, HU-28.
 **WO:** WO-28-4, WO-08-1 … WO-08-4, WO-11-1 … WO-11-8, WO-06-1, WO-06-2, WO-06-9, WO-06-10, WO-04-2, WO-04-3, WO-04-7, WO-04-9 … WO-04-11, WO-05-2, WO-03-1, WO-03-5, WO-19-1.
 
@@ -334,9 +337,9 @@ Informacja, że Moje Gry są dostępne po zalogowaniu, i przycisk Zaloguj się.
 - włącza Serię Gier dla tej Gry albo ją wyłącza (HU-03).
 
 **Uwagi:**
-- Wejście z MG-03. Do ustalenia przed implementacją: osobny adres czy Strona Gry w wersji dla Organizatora (dziś widzi tam tylko „To Twoja Gra”).
-- Pliki: `panel-organizatora_01` przed Grą, `_02` arkusz Gracza z suwakiem, `_03` Wpłata potwierdzona i Cofnij, `_04` usunięcie Gracza, `_05` i `_06` odwołanie Gry, `_08` Gra rozpoczęta, `_09` Gra odwołana. Poza MVP: `_07` edycja Informacji dodatkowych, `_10` – `_13` płatność online.
-- Wzorce nie pokazują jeszcze: Listy rezerwowej, włączania i wyłączania Serii Gier oraz kopiowania treści posta. Zakres z „Widzi” i „Robi” obowiązuje mimo to.
+- Ten sam adres co Strona Gry (`/gra/[id]`): Organizator widzi panel, a Gracz swój widok (Rayan, 28.12). Wejście z MG-03 albo z linku.
+- Pliki: `panel-organizatora_01` przed Grą, `_02` arkusz Gracza z suwakiem, `_03` Wpłata potwierdzona i Cofnij, `_04` usunięcie Gracza, `_05` i `_06` odwołanie Gry, `_08` Gra rozpoczęta, `_09` Gra odwołana, `_14` pełna Gra z Listą rezerwową i Serią Gier, `_15` arkusz „Udostępnij Grę”. Poza MVP: `_07` edycja Informacji dodatkowych, `_10` – `_13` płatność online.
+- Układ całości według `_14`: Lista rezerwowa pod Listą Gry, Seria Gier nad „Odwołaj Grę”, wśród liczników Wpłat także „Do zapłaty BLIK-iem”. Wyłączania Serii Gier wzorce jeszcze nie pokazują.
 - Potwierdzenia według zasady gestów z MG-07: suwak dla Wpłaty, okno dla usunięcia Gracza i odwołania Gry.
 - Poza MVP (priorytet średni): edycja Informacji dodatkowych (HU-02), wiadomości o niepełnym składzie (HU-07), Wypłata (HU-09), zmiana Gry na publiczną (WO-28-9).
 

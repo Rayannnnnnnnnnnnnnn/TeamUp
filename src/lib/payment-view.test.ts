@@ -4,7 +4,7 @@ import { cleanBlikNumber, formatBlikNumber, paymentView, simplifyStatus, type Ow
 /** Twarde spacje w kwotach zamieniamy na zwykłe, żeby oczekiwane teksty dało się czytać. */
 const plain = <T,>(value: T): T => JSON.parse(JSON.stringify(value).replaceAll("\u00a0", " "));
 const view = (changes: Partial<OwnPayment> = {}, state: Parameters<typeof paymentView>[1] = "planned") =>
-  plain(paymentView({ method: "blik", status: "to_pay", amount: 3334, ...changes }, state, "Rayan"));
+  plain(paymentView({ method: "blik", status: "to_pay", amount: 3334, isFreeGame: false, ...changes }, state, "Rayan"));
 
 describe("Status Wpłaty innych Graczy (SG-06)", () => {
   test.each([
@@ -15,7 +15,12 @@ describe("Status Wpłaty innych Graczy (SG-06)", () => {
     [null, "to_pay"],
     ["confirmed", "confirmed"],
   ] as const)("%s: %s", (status, expected) => {
-    expect(simplifyStatus(status)).toBe(expected);
+    expect(simplifyStatus(status, false, false)).toBe(expected);
+  });
+
+  test("Wpłata 0 zł: karta Multisport zamiast „Do zapłaty”, a w darmowej Grze nic", () => {
+    expect(simplifyStatus("to_pay", true, false)).toBe("multisport");
+    expect(simplifyStatus("to_pay", true, true)).toBeNull();
   });
 });
 
@@ -49,8 +54,14 @@ describe("Do zapłaty (WO-12-1, WO-13-5)", () => {
     expect(view({ method: "cash" }, "started")).toEqual({ title, text: "Rozlicz się z Organizatorem na miejscu: 33,34 zł." });
   });
 
-  test.each(["blik", "cash"] as const)("0 zł (%s): nie ma czego płacić", (method) => {
-    expect(view({ method, amount: 0 })).toEqual({ title: "Nie masz nic do zapłaty" });
+  describe.each(["planned", "started", "finished"] as const)("0 zł (%s): sam tytuł, bez kwoty i numeru", (state) => {
+    test.each(["blik", "cash"] as const)("WO-15-8, z kartą Multisport (%s)", (method) => {
+      expect(view({ method, amount: 0 }, state)).toEqual({ title: "Z kartą Multisport grasz za darmo" });
+    });
+
+    test.each(["blik", "cash"] as const)("cała Gra za darmo (%s)", (method) => {
+      expect(view({ method, amount: 0, isFreeGame: true }, state)).toEqual({ title: "Ta Gra jest za darmo" });
+    });
   });
 });
 

@@ -12,6 +12,9 @@ Sprint 1 (od 24.12.2026). Cel: Gracz otwiera link do Gry i zapisuje się (HU-15)
    5b. Stała Cena przy płatności poza serwisem (decyzja 179) – gotowe: koszt wynajmu podzielony przez limit miejsc,
    taka sama przed Grą i po jej rozpoczęciu. Bez minimum Graczy, dopłat i zwrotów nadwyżki. Kolumna min_players
    zostaje w bazie dla płatności online.
+6. Panel Gry Organizatora (OG-01), etap 1 – gotowe: podgląd list i Wpłat, potwierdzanie Wpłaty suwakiem z „Cofnij”,
+   „Udostępnij Grę”. Odczyt w src/db/organizer-panel.ts, zmiana Wpłaty w src/db/payments.ts. Zostaje test na iPhonie
+   po wdrożeniu: schowek w Safari i Messengerze, suwak z VoiceOver.
 
 ## Cron
 Co minutę Supabase Cron woła POST /api/tasks, a serwer usuwa wygasłe Zapisy tymczasowe ze wszystkich Gier.
@@ -45,7 +48,12 @@ Sprint 0 – zakończony 23.12.2026:
 
 ## Następne
 Sprint 2:
-- Panel Gry Organizatora (OG-01): zrobić (wzorce hi-fi są w docs/ekrany/panel-organizatora_*). Zakres i kody historii w docs/ekrany.md.
+- Panel Gry Organizatora (OG-01), etap 2 (wzorce hi-fi są w docs/ekrany/panel-organizatora_*):
+  - „Przelew nie doszedł” z e-mailem do Gracza (HU-11),
+  - usunięcie Gracza z Listy Gry (HU-06),
+  - odwołanie Gry (HU-04),
+  - Seria Gier (HU-03).
+  Usunięcie i odwołanie po potwierdzonej Wpłacie muszą zapisać previous_status = confirmed (docs/model-danych.md).
 - Działania zapisanego Gracza na Stronie Gry (SG-06 – SG-10):
   - „BLIK wysłany”, jego cofnięcie i ponowne wysłanie (WO-12-3 – WO-12-5),
   - zmiana sposobu płatności (WO-12-7, WO-12-8),

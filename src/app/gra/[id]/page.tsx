@@ -6,8 +6,9 @@ import { linkPreview } from "@/lib/link-preview";
 import { GameSkeleton } from "./game-skeleton";
 import { GameView } from "./game-view";
 import { loadGame } from "./load-game";
+import { ShareIcon } from "./organizer-view";
 
-// Strona Gry (trasa "/gra/[id]") dla osoby niezapisanej. Pasek jest statyczny, a reszta dochodzi z bazy
+// Strona Gry (trasa "/gra/[id]"): dla Gracza, osoby niezapisanej i Organizatora. Pasek jest statyczny, a reszta dochodzi z bazy
 // przy każdym wejściu; do tego czasu widać szkielet w układzie SG-01.
 
 // Tytuł karty i podgląd linku w Messengerze (R15). Dla robota Facebooka Next czeka z odpowiedzią na te dane.
@@ -37,7 +38,16 @@ export async function generateMetadata({ params }: PageProps<"/gra/[id]">): Prom
 export default function GamePage({ params }: PageProps<"/gra/[id]">) {
   return (
     <main className="mx-auto flex min-h-dvh max-w-[430px] flex-col">
-      <TopBar backHref="/" />
+      <TopBar
+        backHref="/"
+        action={
+          <Suspense>
+            {params.then(({ id }) => (
+              <ShareIcon id={id} />
+            ))}
+          </Suspense>
+        }
+      />
       <Suspense fallback={<GameSkeleton />}>
         {params.then(({ id }) => (
           <GameView id={id} />

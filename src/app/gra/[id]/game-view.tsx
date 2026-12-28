@@ -12,8 +12,10 @@ import { ViewerNotice, type ViewerState } from "@/components/game/viewer-notice"
 import { formatDay, formatTime } from "@/lib/format";
 import { getGameState, getSignupTarget } from "@/lib/game-state";
 import { countRosterSpots, countSpots } from "@/lib/spots";
+import { LoadError } from "./load-error";
 import { loadGame } from "./load-game";
 import { loadViewer } from "./load-viewer";
+import { OrganizerView } from "./organizer-view";
 import { Signup } from "./signup";
 
 /**
@@ -28,28 +30,33 @@ export async function GameView({ id }: { id: string }) {
 
   const now = new Date();
   const [result, viewer] = await Promise.all([loadGame(id), loadViewer(id, now)]);
-  if (result === "error" || viewer === "error") {
+  if (result === "error" || viewer === "error") return <LoadError />;
+  if (result === null) notFound();
+
+  const heading = <h1 className="sr-only">Gra: {result.venue.name || result.venue.address}</h1>;
+  // Ten sam adres, inna treść: Organizator widzi panel w każdym stanie Gry (OG-01).
+  if (viewer.userId === result.organizerId) {
     return (
-      <p role="alert" className="px-4 pt-banner-pad-top type-body">
-        Nie udało się wczytać Gry. Spróbuj ponownie za chwilę.
-      </p>
+      <>
+        {heading}
+        <OrganizerView id={id} game={result} organizerId={viewer.userId} now={now} />
+      </>
     );
   }
-  if (result === null) notFound();
 
   const { signups, ...game } = result;
   const state = getGameState({ ...game, now });
   const spots = countSpots({ ...game, signups, now });
   const { roster } = viewer;
   const isOnRoster = viewer.ownStatus === "confirmed" || roster !== null;
-  const viewerState = state === "planned" && !isOnRoster ? getViewerState(viewer, game.organizerId) : null;
+  const viewerState = state === "planned" && !isOnRoster ? getViewerState(viewer) : null;
   const canSignUp = !isOnRoster && (viewerState === null || viewerState === "expired");
   // Kto ma trzymane miejsce, nie potrzebuje wolnego.
   const signupTarget = !canSignUp ? null : getSignupTarget(state, viewer.hold ? 1 : spots.free);
 
   return (
     <>
-      <h1 className="sr-only">Gra: {game.venue.name || game.venue.address}</h1>
+      {heading}
       <GameBanner state={state} startsAt={game.startsAt} endsAt={game.endsAt} venue={game.venue} />
       <div className="px-4 pb-6">
         {viewerState && <ViewerNotice state={viewerState} free={spots.free} />}
@@ -77,8 +84,7 @@ export async function GameView({ id }: { id: string }) {
             <PlayerList
               {...spots}
               signedUp={!canSignUp}
-              // Organizator, który gra, ma miejsce bez Zapisu (decyzja 152).
-              hasOwn={isOnRoster || (viewerState === "organizer" && game.organizerPlays)}
+              hasOwn={isOnRoster}
               maxPlayers={game.maxPlayers}
             />
           </>
@@ -129,9 +135,8 @@ export async function GameView({ id }: { id: string }) {
 type Viewer = Exclude<Awaited<ReturnType<typeof loadViewer>>, "error">;
 
 /** Osoba spoza Listy Gry. null: zwykła osoba niezapisana */
-function getViewerState({ userId, ownStatus, expired }: Viewer, organizerId: string): ViewerState | null {
+function getViewerState({ ownStatus, expired }: Viewer): ViewerState | null {
   if (ownStatus === "waitlist_confirmed") return "on_waitlist";
   if (ownStatus === "removed") return "removed";
-  if (userId === organizerId) return "organizer";
   return expired ? "expired" : null;
 }

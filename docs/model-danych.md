@@ -122,13 +122,18 @@ Wpłata powstaje, gdy Zapis przechodzi w stan confirmed: od razu, po kodzie albo
 - Czyj jest Zapis tymczasowy: ciasteczko `httpOnly` z id Zapisu, a przy potwierdzeniu także ten sam e-mail w sesji.
 - Kwota zapisanego Gracza to zawsze `payments.amount` (decyzja 179). Liczy ją raz `playerPrice` (`src/lib/price.ts`),
   gdy powstaje Wpłata; strona już jej nie przelicza.
-- Imiona z Listy Gry i `blik_number` czyta tylko `getRosterView` (`src/db/roster.ts`): jedno zapytanie, które wychodzi
-  od Zapisu confirmed osoby z sesji. Nikt inny nie dostaje żadnego wiersza.
+- Cudze imiona czytają tylko dwa zapytania i każde samo sprawdza, kto pyta; nikt inny nie dostaje żadnego wiersza:
+  - `getRosterView` (`src/db/roster.ts`) dla Gracza: wychodzi od Zapisu confirmed osoby z sesji; czyta też `blik_number`,
+  - `getOrganizerPanel` (`src/db/organizer-panel.ts`) dla Organizatora: warunek `organizer_id` jest w zapytaniu; bez e-maili.
 - Wyścigi o miejsce sprawdza `npm run test:db` na Postgresie w Dockerze.
 - Osoba niezalogowana może już mieć aktywny Zapis na tę Grę. Po wpisaniu kodu indeks odrzuci drugi:
   serwer usuwa wtedy Zapis tymczasowy i pokazuje istniejący.
 - `previous_status` pamięta jeden krok wstecz. Gdy przy cofaniu nie wiadomo, do czego wrócić (np. Gracz cofa
   „Wysłałem” po tym, jak Organizator cofnął swoją pomyłkę), Wpłata wraca do `to_pay`.
+- „Cofnij” przy potwierdzeniu działa tylko, gdy `previous_status` to status sprzed potwierdzenia (`to_pay`,
+  `awaiting_confirmation`, `not_confirmed`); po cofnięciu `previous_status` jest puste. Dlatego przejście z `confirmed`
+  do `to_refund` (wypisanie, usunięcie, odwołanie) zapisuje `previous_status = confirmed`: tego „Cofnij” nie rusza.
+  Reguły są w `src/lib/payment-confirm.ts`, wspólne dla ekranu i serwera.
 - `blik_number` serwer wysyła tylko Graczom z Listy Gry i Organizatorowi.
 
 ## Poza pierwszą migracją

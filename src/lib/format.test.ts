@@ -1,10 +1,15 @@
 import { describe, expect, test } from "vitest";
-import { formatDay, formatFreeSpots, formatMoney, formatTime, formatWaitlist } from "./format";
+import { formatDay, formatForPeople, formatFreeSpots, formatMoney, formatPrice, formatShortDate, formatTime, formatWaitlist } from "./format";
 
 describe("Kwoty", () => {
   test("WO-01-3 i WO-01-4: grosze i twarda spacja przed „zł”", () => {
     expect(formatMoney(1667)).toBe("16,67\u00a0zł");
     expect(formatMoney(2500)).toBe("25,00\u00a0zł");
+  });
+
+  test("Cena 0 zł to „za darmo”", () => {
+    expect(formatPrice(0)).toBe("za darmo");
+    expect(formatPrice(1500)).toBe("15,00\u00a0zł");
   });
 });
 
@@ -19,6 +24,7 @@ describe("Termin w czasie polskim", () => {
     const date = new Date("2026-07-14T22:05:00Z");
     expect(formatDay(date)).toBe("środa, 15 lipca");
     expect(formatTime(date)).toBe("00:05");
+    expect(formatShortDate(date)).toBe("15.07");
   });
 });
 
@@ -44,4 +50,12 @@ describe("Lista rezerwowa słowami", () => {
   ])("%i: %s", (count, text) => {
     expect(formatWaitlist(count)).toBe(text);
   });
+});
+
+test.each([
+  [1, "dla 1 osoby"],
+  [2, "dla 2 osób"],
+  [22, "dla 22 osób"],
+])("Do oddania, %i: %s", (count, text) => {
+  expect(formatForPeople(count)).toBe(text);
 });

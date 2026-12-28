@@ -121,6 +121,25 @@ describe("Czego nie ma w wyniku", () => {
     }
   });
 
+  test("kart Multisport innych, chyba że dzięki nim nic nie płacą; kwot nigdy", async () => {
+    const game = await newGame({ multisport_price: 0 });
+    await join(game.id, "Kasia", { amount: 0, hasMultisport: true });
+    const me = await join(game.id, "Ola");
+    const paying = await newGame({ multisport_price: 1500 });
+    await join(paying.id, "Kasia", { amount: 1500, hasMultisport: true });
+    const meToo = await join(paying.id, "Ela");
+    expect((await see(paying.id, meToo.playerId))?.players[1]).toEqual({ name: "Kasia", role: "player", paymentStatus: "to_pay" });
+
+    const view = await see(game.id, me.playerId);
+    expect(view?.players).toEqual([
+      { name: "Rayan", role: "organizer", paymentStatus: null },
+      { name: "Kasia", role: "player", paymentStatus: "multisport" },
+      { name: "Ty", role: "you", paymentStatus: "to_pay" },
+    ]);
+    expect(view?.payment).toMatchObject({ status: "to_pay", blikAmount: 3334, blikNumber: BLIK });
+    expect(JSON.stringify(view)).not.toMatch(/hasMultisport|amount/);
+  });
+
   test("WO-12-6: numeru przy gotówce, po zapłaceniu i w odwołanej Grze", async () => {
     const game = await newGame();
     const cash = await join(game.id, "Ola", { method: "cash" });
@@ -133,6 +152,24 @@ describe("Czego nie ma w wyniku", () => {
     const cancelled = await see(game.id, blik.playerId);
     expect(cancelled?.players).toEqual([]);
     expect(JSON.stringify(cancelled)).not.toContain(BLIK);
+  });
+});
+
+describe("Gracz z Wpłatą 0 zł", () => {
+  test.each([
+    ["WO-15-8, z kartą Multisport", { multisport_price: 0 }, true, "Z kartą Multisport grasz za darmo"],
+    ["cała Gra za darmo", { venue_cost: 0, multisport_price: null }, false, "Ta Gra jest za darmo"],
+    ["cała Gra za darmo, a Gracz ma kartę", { venue_cost: 0, multisport_price: 0 }, true, "Ta Gra jest za darmo"],
+  ])("%s: „za darmo” przy „Ty” i bez numeru do BLIK-a", async (_name, changes, hasMultisport, title) => {
+    const game = await newGame({ organizer_plays: false, ...changes });
+    const me = await join(game.id, "Ola", { amount: 0, hasMultisport });
+    await join(game.id, "Kasia", { amount: 0, hasMultisport });
+    const view = await see(game.id, me.playerId);
+    expect(view?.payment).toEqual({ title, status: "free", blikNumber: null });
+    expect(view?.players).toEqual([
+      { name: "Ty", role: "you", paymentStatus: "free" },
+      { name: "Kasia", role: "player", paymentStatus: title === "Ta Gra jest za darmo" ? null : "multisport" },
+    ]);
   });
 });
 
