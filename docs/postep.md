@@ -45,7 +45,7 @@ Sprint 0 – zakończony 23.12.2026:
 
 ## Następne
 Sprint 2:
-- Panel Gry Organizatora (OG-01): zaprojektować i zrobić. Zakres i kody historii w docs/ekrany.md.
+- Panel Gry Organizatora (OG-01): zrobić (wzorce hi-fi są w docs/ekrany/panel-organizatora_*). Zakres i kody historii w docs/ekrany.md.
 - Działania zapisanego Gracza na Stronie Gry (SG-06 – SG-10):
   - „BLIK wysłany”, jego cofnięcie i ponowne wysłanie (WO-12-3 – WO-12-5),
   - zmiana sposobu płatności (WO-12-7, WO-12-8),

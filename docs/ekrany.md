@@ -14,13 +14,8 @@ Każdy ekran ma kod (SG, DG, MG, OG, LG). Szukaj po kodzie albo po WO.
 - Błędy walidacji, stany ładowania i puste pola to warianty komponentów, nie osobne ekrany.
 
 > **Uwaga: nieaktualne we wzorcach hi-fi (decyzja 179).** Przy płatności poza serwisem nie ma minimum Graczy, a Cena jest stała.
-> Pola „Minimum Graczy”, tekstów „minimum 8 Graczy”, „może spaść do…” i „cena spadnie nawet do…, a nadwyżkę odda Ci Organizator”
-> **nie implementujemy**. Są w plikach:
-> - `dodaj-gre_02_krok2.html`, `dodaj-gre_10_krok5-podsumowanie.html`, `dodaj-gre_11_krok5-bez-konta.html`,
->   `dodaj-gre_12_krok5-kod.html`, `dodaj-gre_13_gra-utworzona.html`;
-> - `strona-gry_01_bazowy.html`, `strona-gry_02_pelna.html`, `strona-gry_03_zapis-dane.html`, `strona-gry_04_zapis-kod.html`,
->   `strona-gry_05_zapis-wygasl.html`, `strona-gry_06_blik-do-zaplaty.html`, `strona-gry_09_blik-potwierdzona.html`,
->   `strona-gry_11_rezerwa.html`, `strona-gry_12_wypisany.html`, `strona-gry_13_usuniety.html`.
+> Zaimplementowane już ekrany SG-01 – SG-05 (`strona-gry_01` – `strona-gry_05`) mają we wzorcach „minimum 8 Graczy” i „może spaść do…”.
+> Tych tekstów **nie implementujemy**: poprawny jest kod. Pozostałe wzorce mają stałą Cenę (28.12.2026).
 
 ## Spis
 
@@ -54,15 +49,15 @@ Każdy ekran ma kod (SG, DG, MG, OG, LG). Szukaj po kodzie albo po WO.
 | DG-10 | Dodaj Grę | Gra utworzona: link i treść posta | tak | Hi-fi | dodaj-gre_13_gra-utworzona.html |
 | DG-11 | Dodaj Grę | blokada tworzenia Gier | tak | Zweryfikowane | – |
 | DG-12 | Dodaj Grę | okno: porzucenie formularza | tak | Zweryfikowane | – |
-| MG-01 | Moje Gry | Gram: nadchodzące i minione | tak | Do weryfikacji | – |
-| MG-02 | Moje Gry | Gram: brak Gier | tak | Do weryfikacji | – |
-| MG-03 | Moje Gry | Organizuję: widok Gier | tak | Do weryfikacji | – |
-| MG-04 | Moje Gry | Organizuję: brak Gier | tak | Do weryfikacji | – |
-| MG-05 | Moje Gry | Organizuję: widok Serii Gier | tak | Do weryfikacji | – |
-| MG-06 | Moje Gry | Seria Gier: szczegóły | tak | Do weryfikacji | – |
-| MG-07 | Moje Gry | okno: wyłączenie Serii Gier | tak | Do weryfikacji | – |
-| MG-08 | Moje Gry | niezalogowany | tak | Do weryfikacji | – |
-| OG-01 | Panel Gry Organizatora | Lista Gry, Wpłaty i działania | tak | Do zaprojektowania | – |
+| MG-01 | Moje Gry | Gram: nadchodzące i minione | tak | Hi-fi | moje-gry_01_gram.html |
+| MG-02 | Moje Gry | Gram: brak Gier | tak | Hi-fi | moje-gry_02_gram-brak-gier.html |
+| MG-03 | Moje Gry | Organizuję: widok Gier | tak | Hi-fi | moje-gry_03_organizuje-gry.html |
+| MG-04 | Moje Gry | Organizuję: brak Gier | tak | Hi-fi | moje-gry_04_organizuje-brak-gier.html |
+| MG-05 | Moje Gry | Organizuję: widok Serii Gier | tak | Hi-fi | moje-gry_05_organizuje-serie.html |
+| MG-06 | Moje Gry | Seria Gier: szczegóły | tak | Hi-fi | moje-gry_06_seria-szczegoly.html |
+| MG-07 | Moje Gry | okno: wyłączenie Serii Gier | tak | Hi-fi | moje-gry_07_wylaczenie-serii.html |
+| MG-08 | Moje Gry | niezalogowany | tak | Hi-fi | moje-gry_08_niezalogowany.html |
+| OG-01 | Panel Gry Organizatora | Lista Gry, Wpłaty i działania | tak | Hi-fi | panel-organizatora_01 … _09 (poza MVP: _07, _10 … _13) |
 | LG-01 | Logowanie | podanie e-maila | tak | Do weryfikacji | – |
 | LG-02 | Logowanie | kod z e-maila | tak | Do weryfikacji | – |
 | LG-03 | Logowanie | e-mail bez Konta: założenie Konta | tak | Do weryfikacji | – |
@@ -223,7 +218,7 @@ Kroki 1–5 są dostępne bez Konta; Konto powstaje dopiero przy Utwórz Grę. B
 **Uwagi:** w MVP tylko płatność poza serwisem – przełącznik trybu ukryty albo z nieaktywnym „online”. Bez Terminu wpłaty (decyzja 151).
 
 ### DG-04 Krok 3: Płatność online (poza MVP)
-**WO:** WO-09-1, WO-10-4. Płatność online jako sugerowana; zamiast danych do przelewu i gotówki – warunki Wypłaty (24 h po rozpoczęciu Gry, najpóźniej 48 h). Rachunek do Wypłat podłącza się w formularzu Stripe osadzonym w TeamUp (kolejność: Konto → Rachunek do Wypłat → płatność online).
+**WO:** WO-09-1, WO-10-4. Minimum Graczy (opcjonalnie) jest we wzorcu tutaj, a nie w kroku 2, bo działa tylko przy płatności online (propozycja, do potwierdzenia). Płatność online jako sugerowana; zamiast danych do przelewu i gotówki – warunki Wypłaty (24 h po rozpoczęciu Gry, najpóźniej 48 h). Rachunek do Wypłat podłącza się w formularzu Stripe osadzonym w TeamUp (kolejność: Konto → Rachunek do Wypłat → płatność online).
 
 ### DG-05 Krok 3 online: brak Konta albo Rachunku do Wypłat (poza MVP)
 **WO:** WO-01-8, WO-01-9, WO-10-1, WO-10-2. Informacja, że płatność online wymaga Konta i Rachunku do Wypłat; bez Konta najpierw imię, e-mail i kod (komponent jak w DG-09), potem formularz Stripe w panelu.
@@ -320,7 +315,7 @@ Informacja, że Moje Gry są dostępne po zalogowaniu, i przycisk Zaloguj się.
 ## Panel Gry Organizatora
 
 ### OG-01 Panel Gry Organizatora
-**Kto:** Organizator. **Status:** Do zaprojektowania, w MVP (Sprint 2).
+**Kto:** Organizator. **Status:** Hi-fi, w MVP (Sprint 2).
 **Historie (priorytet wysoki):** HU-03, HU-04, HU-05, HU-06, HU-08, HU-11, HU-28.
 **WO:** WO-28-4, WO-08-1 … WO-08-4, WO-11-1 … WO-11-8, WO-06-1, WO-06-2, WO-06-9, WO-06-10, WO-04-2, WO-04-3, WO-04-7, WO-04-9 … WO-04-11, WO-05-2, WO-03-1, WO-03-5, WO-19-1.
 
@@ -339,7 +334,9 @@ Informacja, że Moje Gry są dostępne po zalogowaniu, i przycisk Zaloguj się.
 - włącza Serię Gier dla tej Gry albo ją wyłącza (HU-03).
 
 **Uwagi:**
-- Wejście z MG-03. Do ustalenia przy projektowaniu: osobny adres czy Strona Gry w wersji dla Organizatora (dziś widzi tam tylko „To Twoja Gra”).
+- Wejście z MG-03. Do ustalenia przed implementacją: osobny adres czy Strona Gry w wersji dla Organizatora (dziś widzi tam tylko „To Twoja Gra”).
+- Pliki: `panel-organizatora_01` przed Grą, `_02` arkusz Gracza z suwakiem, `_03` Wpłata potwierdzona i Cofnij, `_04` usunięcie Gracza, `_05` i `_06` odwołanie Gry, `_08` Gra rozpoczęta, `_09` Gra odwołana. Poza MVP: `_07` edycja Informacji dodatkowych, `_10` – `_13` płatność online.
+- Wzorce nie pokazują jeszcze: Listy rezerwowej, włączania i wyłączania Serii Gier oraz kopiowania treści posta. Zakres z „Widzi” i „Robi” obowiązuje mimo to.
 - Potwierdzenia według zasady gestów z MG-07: suwak dla Wpłaty, okno dla usunięcia Gracza i odwołania Gry.
 - Poza MVP (priorytet średni): edycja Informacji dodatkowych (HU-02), wiadomości o niepełnym składzie (HU-07), Wypłata (HU-09), zmiana Gry na publiczną (WO-28-9).
 
